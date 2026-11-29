@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Counter login - Bachhrawan Swad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --chai: #2b1a12;
+      --chai-2: #3b261a;
+      --saffron: #f28c1a;
+      --haldi: #ffc233;
+      --milk: #fff4e0;
+      --err: #ff8a7a;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      background: var(--chai);
+      color: var(--milk);
+      font-family: Nunito, system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--chai-2);
+      border: 3px solid var(--saffron);
+      border-radius: 28px;
+      padding: 36px 28px 30px;
+    }
+    h1 {
+      font-family: "Baloo 2", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 11vw, 3.4rem);
+      line-height: 1;
+      margin: 0 0 10px;
+      color: var(--haldi);
+    }
+    .sub { margin: 0 0 28px; opacity: .85; font-size: 1.02rem; }
+    label { display: block; font-weight: 800; margin: 0 0 6px; font-size: .95rem; }
+    .field { margin-bottom: 18px; position: relative; }
+    input {
+      width: 100%;
+      font: 600 1.1rem Nunito, system-ui, sans-serif;
+      color: var(--milk);
+      background: var(--chai);
+      border: 2px solid #6b4a36;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    input:focus-visible, button:focus-visible {
+      outline: 3px solid var(--haldi);
+      outline-offset: 2px;
+    }
+    input:focus { border-color: var(--saffron); }
+    .toggle {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: transparent;
+      border: 0;
+      color: var(--haldi);
+      font: 800 .9rem Nunito, system-ui, sans-serif;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    .go {
+      width: 100%;
+      font: 800 1.2rem "Baloo 2", system-ui, sans-serif;
+      background: var(--saffron);
+      color: var(--chai);
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      cursor: pointer;
+    }
+    .go:disabled { opacity: .55; cursor: wait; }
+    .msg { min-height: 1.4em; margin: 14px 0 0; color: var(--err); font-weight: 700; }
+    .ok { color: var(--haldi); }
+    .who { font-weight: 800; word-break: break-all; }
+    .out {
+      margin-top: 18px;
+      background: transparent;
+      border: 2px solid #6b4a36;
+      color: var(--milk);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font: 700 1rem Nunito, system-ui, sans-serif;
+      cursor: pointer;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      .go { transition: transform .12s ease; }
+      .go:active { transform: scale(.97); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <form id="login-form" novalidate>
+      <h1>Counter login</h1>
+      <p class="sub">Sirf dukaan ke admin ke liye.</p>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" inputmode="email" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button type="button" class="toggle" id="toggle" aria-controls="password">Dikhao</button>
+      </div>
+
+      <button class="go" id="btn" type="submit">Login karein</button>
+      <p class="msg" id="msg" role="alert" aria-live="polite"></p>
+    </form>
+
+    <section id="done" hidden>
+      <h1>Login ho gaya</h1>
+      <p class="sub">Admin pehchan liya gaya:</p>
+      <p class="who" id="who"></p>
+      <p class="msg ok">Counter panel agla step me jud jayega.</p>
+      <button class="out" id="logout" type="button">Logout karein</button>
+    </section>
+  </main>
+
+  <script type="module">
+    import { adminLogin, isAdmin, currentUserOnce, logout } from "/js/auth.js";
+
+    const $ = (id) => document.getElementById(id);
+    const form = $("login-form");
+    const msg = $("msg");
+    const btn = $("btn");
+    const done = $("done");
+
+    // ?next=/admin/... sirf apni site ke andar ke raste par jaane do (open redirect se bachav)
+    function safeNext() {
+      const n = new URLSearchParams(location.search).get("next");
+      if (!n || !n.startsWith("/") || n.startsWith("//")) return null;
+      if (n.startsWith("/admin/login")) return null;
+      return n;
+    }
+
+    function showDone(user) {
+      const next = safeNext();
+      if (next) { location.replace(next); return; }
+      form.hidden = true;
+      done.hidden = false;
+      $("who").textContent = user.email || user.uid;
+    }
+
+    const ERRORS = {
+      "auth/invalid-credential": "Email ya password galat hai.",
+      "auth/wrong-password": "Password galat hai.",
+      "auth/user-not-found": "Is email ka koi account nahi mila.",
+      "auth/invalid-email": "Email sahi format me likhiye.",
+      "auth/too-many-requests": "Bahut baar galat try hua. Kuch der baad dobara koshish karein.",
+      "auth/network-request-failed": "Internet check karein aur dobara try karein."
+    };
+
+    $("toggle").addEventListener("click", () => {
+      const p = $("password");
+      const show = p.type === "password";
+      p.type = show ? "text" : "password";
+      $("toggle").textContent = show ? "Chhupao" : "Dikhao";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = "";
+      const email = $("email").value.trim();
+      const password = $("password").value;
+      if (!email || !password) {
+        msg.textContent = "Email aur password dono bharein.";
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Ruko...";
+      try {
+        const user = await adminLogin(email, password);
+        showDone(user);
+      } catch (err) {
+        msg.textContent = err.message === "NOT_ADMIN"
+          ? "Ye account admin nahi hai."
+          : (ERRORS[err.code] || "Login nahi ho paya. Dobara koshish karein.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Login karein";
+      }
+    });
+
+    $("logout").addEventListener("click", async () => {
+      await logout();
+      location.reload();
+    });
+
+    // Pehle se login admin ho to seedha aage
+    (async () => {
+      const user = await currentUserOnce();
+      if (user && (await isAdmin(user.uid))) showDone(user);
+    })();
+  </script>
+</body>
+</html>
