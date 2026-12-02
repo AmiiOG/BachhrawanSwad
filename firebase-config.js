@@ -6,6 +6,5 @@ export const firebaseConfig = {
   projectId: "bachhrawan-swad",
   storageBucket: "bachhrawan-swad.firebasestorage.app",
   messagingSenderId: "441423564810",
-  appId: "1:441423564810:web:66a8f74eda05cd035a8ff3",
-  measurementId: "G-J7NP7R4CMC"
+  appId: "1:441423564810:web:66a8f74eda05cd035a8ff3"
 };
