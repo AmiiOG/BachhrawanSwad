@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Admin | Control Panel</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+
+    <style>
+        :root { --bg: #000; --card: #111; --green: #00ff00; --orange: #f97316; --red: #ff4444; }
+        
+        body { background: var(--bg); color: white; font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+
+        /* 🔐 LOCK SCREEN */
+        #lock-screen { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+        .pin-box { background: #1a1a1a; padding: 40px; border-radius: 30px; text-align: center; border: 2px solid #333; width: 90%; max-width: 350px; }
+        .pin-input { padding: 15px; font-size: 30px; text-align: center; border-radius: 15px; width: 150px; background: #000; color: var(--green); border: 2px solid var(--green); margin-bottom: 20px; letter-spacing: 5px; outline: none; }
+        .btn-unlock { padding: 15px 40px; background: var(--green); color: #000; border: none; border-radius: 50px; font-weight: 800; cursor: pointer; width: 100%; }
+
+        /* --- DASHBOARD --- */
+        #main-admin { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid #333; }
+        
+        .tab-btn-container { display: flex; gap: 10px; margin-bottom: 30px; overflow-x: auto; padding-bottom: 10px; }
+        .tab-btn { padding: 12px 25px; border-radius: 50px; background: #222; color: #888; border: 1px solid #333; cursor: pointer; font-weight: 600; white-space: nowrap; }
+        .tab-btn.active { background: var(--orange); color: white; border-color: var(--orange); }
+
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+
+        /* CARDS */
+        .admin-card { background: var(--card); border: 1px solid #333; padding: 20px; border-radius: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; border-left: 10px solid transparent; }
+        .card-info b { font-size: 20px; display: block; }
+        .card-info small { color: #888; }
+        
+        .btn-action { padding: 10px 20px; border-radius: 12px; border: none; font-weight: bold; cursor: pointer; font-size: 13px; }
+        .btn-approve { background: var(--green); color: #000; }
+        .btn-status { background: #333; color: white; }
+        .btn-delete { background: #222; color: var(--red); margin-left: 10px; }
+
+        /* BADGES */
+        .badge { padding: 4px 10px; border-radius: 5px; font-size: 10px; font-weight: 900; text-transform: uppercase; }
+        .bg-pending { background: #443300; color: #ffcc00; }
+        .bg-paid { background: #003300; color: #00ff00; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- Lock Screen -->
+    <div id="lock-screen">
+        <div class="pin-box">
+            <i class="fa-solid fa-shield-halved" style="font-size: 50px; color: var(--green); margin-bottom: 20px;"></i>
+            <h2 style="margin: 0 0 10px;">Security Lock</h2>
+            <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Papa, kripya apna PIN daalein</p>
+            <input type="password" id="admin-pin" class="pin-input" maxlength="4" placeholder="****">
+            <button class="btn-unlock" onclick="unlock()">UNLOCK PANEL</button>
+        </div>
+    </div>
+
+    <!-- Main Admin Panel -->
+    <div id="main-admin">
+        <header class="admin-header">
+            <div>
+                <h1 style="margin:0; font-size:24px; color:var(--orange);">Bachhrawan Admin</h1>
+                <small id="live-time" style="color:#666;"></small>
+            </div>
+            <button onclick="logout()" style="background:none; border:1px solid #333; color:#888; padding:8px 15px; border-radius:50px; cursor:pointer;">Logout</button>
+        </header>
+
+        <div class="tab-btn-container">
+            <button class="tab-btn active" onclick="switchTab('wallet', this)">Wallet Requests</button>
+            <button class="tab-btn" onclick="switchTab('tokens', this)">Local Tokens</button>
+            <button class="tab-btn" onclick="switchTab('orders', this)">Online Orders</button>
+        </div>
+
+        <!-- WALLET TAB -->
+        <section id="wallet-content" class="tab-content active">
+            <div id="wallet-list">Loading requests...</div>
+        </section>
+
+        <!-- TOKENS TAB -->
+        <section id="tokens-content" class="tab-content">
+            <div id="token-list">Loading local tokens...</div>
+        </section>
+
+        <!-- ORDERS TAB -->
+        <section id="orders-content" class="tab-content">
+            <div id="order-list">Loading online orders...</div>
+        </section>
+    </div>
+
+    <audio id="notif-sound" src="https://assets.mixkit.co/active_storage/sfx/571/571-preview.mp3" preload="auto"></audio>
+
+    <script type="module">
+        import { db } from "./firebase-config.js";
+        import { collection, query, orderBy, onSnapshot, doc, updateDoc, getDoc, setDoc, serverTimestamp, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // --- SECURITY ---
+        window.unlock = () => {
+            const pin = document.getElementById('admin-pin').value;
+            if(pin === "8363") { // AAPKA PIN
+                document.getElementById('lock-screen').style.display = 'none';
+                document.getElementById('main-admin').style.display = 'block';
+                sessionStorage.setItem('admin_auth', 'true');
+            } else { alert("Galat PIN!"); }
+        };
+
+        window.logout = () => { sessionStorage.clear(); location.reload(); };
+        if(sessionStorage.getItem('admin_auth') === 'true') { unlock(); }
+
+        // --- WALLET LOGIC ---
+        onSnapshot(query(collection(db, "wallet_requests"), orderBy("timestamp", "desc")), (snap) => {
+            const list = document.getElementById('wallet-list');
+            list.innerHTML = "";
+            snap.forEach(d => {
+                const data = d.data();
+                if(data.status === 'pending') {
+                    list.innerHTML += `
+                    <div class="admin-card" style="border-left-color: var(--orange)">
+                        <div class="card-info">
+                            <b>₹${data.amount}</b>
+                            <small>By: ${data.name} | UTR: ...${data.utrLast4}</small>
+                        </div>
+                        <button class="btn-action btn-approve" onclick="approveWallet('${d.id}', '${data.custId}', ${data.amount}, ${data.reward}, '${data.name}')">APPROVE</button>
+                    </div>`;
+                }
+            });
+        });
+
+        // --- TOKEN LOGIC ---
+        onSnapshot(query(collection(db, "daily_tokens"), orderBy("timestamp", "desc")), (snap) => {
+            const list = document.getElementById('token-list');
+            list.innerHTML = "";
+            snap.forEach(d => {
+                const data = d.data();
+                const isPaid = data.status === 'Paid';
+                list.innerHTML += `
+                <div class="admin-card" style="border-left-color: ${isPaid ? var(--green) : var(--red)}">
+                    <div class="card-info">
+                        <b>#${data.token}</b>
+                        <small>₹${data.amount} | ${data.name}</small>
+                    </div>
+                    <div>
+                        ${!isPaid ? `<button class="btn-action btn-approve" onclick="markTokenPaid('${d.id}')">MARK PAID</button>` : '<span class="badge bg-paid">PAID ✅</span>'}
+                        <button class="btn-action btn-delete" onclick="deleteEntry('daily_tokens', '${d.id}')"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>`;
+            });
+        });
+
+        // --- ONLINE ORDERS LOGIC ---
+        onSnapshot(query(collection(db, "orders"), orderBy("timestamp", "desc")), (snap) => {
+            const list = document.getElementById('order-list');
+            list.innerHTML = "";
+            snap.forEach(d => {
+                const data = d.data();
+                list.innerHTML += `
+                <div class="admin-card" style="border-left-color: #555">
+                    <div class="card-info">
+                        <b>#${data.orderId}</b>
+                        <small>₹${data.total} | Status: ${data.status}</small>
+                    </div>
+                    <select onchange="updateOrderStatus('${d.id}', this.value)" class="btn-action btn-status">
+                        <option value="">Update Status</option>
+                        <option value="Shipped">Shipped</option>
+                        <option value="Out for Delivery">Out for Delivery</option>
+                        <option value="Delivered">Delivered</option>
+                    </select>
+                </div>`;
+            });
+        });
+
+        // --- ACTIONS ---
+        window.approveWallet = async (reqId, custId, amount, reward, name) => {
+            if(!confirm("Receive payment for recharge?")) return;
+            const userRef = doc(db, "swad_wallets", custId);
+            const userSnap = await getDoc(userRef);
+            let currentBal = userSnap.exists() ? userSnap.data().balance : 0;
+            await updateDoc(doc(db, "wallet_requests", reqId), { status: "approved" });
+            await setDoc(userRef, { balance: currentBal + amount + reward, lastUpdate: serverTimestamp() }, { merge: true });
+            alert("Wallet Recharge Done!");
+        };
+
+        window.markTokenPaid = async (id) => {
+            await updateDoc(doc(db, "daily_tokens", id), { status: "Paid" });
+        };
+
+        window.updateOrderStatus = async (id, newStatus) => {
+            if(!newStatus) return;
+            await updateDoc(doc(db, "orders", id), { status: newStatus });
+            alert("Status Updated!");
+        };
+
+        window.deleteEntry = async (col, id) => {
+            if(confirm("Delete entry permanently?")) await deleteDoc(doc(db, col, id));
+        };
+
+        window.switchTab = (tab, btn) => {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tab + '-content').classList.add('active');
+            btn.classList.add('active');
+        };
+
+        setInterval(() => { document.getElementById('live-time').innerText = new Date().toLocaleString(); }, 1000);
+    </script>
+</body>
+</html>
