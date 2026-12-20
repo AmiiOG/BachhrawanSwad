@@ -5,279 +5,1678 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bachhrawan Swad | Pure & Traditional Delights</title>
     
-    <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
 
     <style>
-    
-   /* --- FIXED MASTER CSS --- */
+        :root {
+            --brand-orange: #d35400;
+            --brand-green: #27ae60;
+            --brand-gold: #c59b27;
+            --brand-dark: #231812;
+            --brand-maroon: #6e1a24;
+            --bg-cream: #fbf7ee;
+            --white: #ffffff;
+            --border-soft: #ebdccb;
+            --text-muted: #6e5e54;
+            --shadow-sm: 0 4px 15px rgba(43, 33, 24, 0.05);
+            --shadow-md: 0 10px 30px rgba(43, 33, 24, 0.08);
+            --shadow-lg: 0 20px 45px rgba(43, 33, 24, 0.12);
+        }
 
-:root {
-    --orange: #e67e22;
-    --green: #2e7d32;
-    --bg: #fcf8ed;
-    --header-h: 75px;
-}
+        /* --- 1. RESET & DEFAULTS --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+        }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Poppins', sans-serif; background: var(--bg); overflow-x: hidden; }
+        html {
+            scroll-behavior: smooth;
+        }
 
-/* 1. HEADER (Fixed) */
-header {
-    position: fixed; top: 0; left: 0; width: 100%; height: var(--header-h);
-    background: #fff; display: flex; justify-content: space-between;
-    align-items: center; padding: 0 5%; z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--brand-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
 
-/* 2. ANNOUNCEMENT BAR (Sahi Jagah) */
-.announcement-bar {
-    background: var(--orange); color: #fff;
-    padding: 10px 0; font-weight: 600; font-size: 14px;
-    width: 100%;
-}
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
 
-/* 3. HERO SLIDER (No Overlap) */
-.hero-slider {
-    width: 100%; min-height: 80vh; position: relative;
-    background: #fff; display: flex; align-items: center;
-    overflow: hidden; border-bottom: 1px solid #eee;
-}
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-.slide {
-    display: none; width: 100%; padding: 40px 10%;
-    align-items: center; justify-content: space-between;
-    flex-wrap: wrap; /* Mobile par upar niche karne ke liye */
-}
-.slide.active { display: flex; }
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+        }
 
-.slide-text { flex: 1; min-width: 300px; z-index: 2; }
-.slide-text h1 { font-size: clamp(35px, 6vw, 70px); line-height: 1.1; margin-bottom: 20px; color: #000; }
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
 
-.slide-img { 
-    flex: 1; min-width: 300px; text-align: center; 
-    position: relative; z-index: 1; 
-}
-.slide-img img { 
-    width: 100%; max-width: 500px; height: auto; 
-    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15)); 
-}
+        .section-padding {
+            padding: 70px 0;
+        }
 
-/* 4. CATEGORY SECTION (Standard Block) */
-.cat-section {
-    padding: 40px 5%; background: #fff;
-    text-align: center; width: 100%;
-}
-.cat-scroll {
-    display: flex; gap: 20px; overflow-x: auto; 
-    padding: 20px 0; scrollbar-width: none;
-    justify-content: center;
-}
-.cat-item { min-width: 110px; text-align: center; }
-.cat-img { 
-    width: 100px; height: 100px; border-radius: 50%; 
-    object-fit: cover; border: 3px solid var(--orange); 
-}
+        .section-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
 
-/* 5. SIDEBAR FIX */
-.sidebar {
-    position: fixed; left: -320px; top: 0; height: 100%; width: 300px;
-    background: #fff; z-index: 2000; transition: 0.4s;
-    padding: 60px 20px;
-}
-.sidebar.active { left: 0; }
-.sidebar-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
-    z-index: 1500; display: none;
-}
-.sidebar-overlay.active { display: block; }
+        .section-eyebrow {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--brand-orange);
+            margin-bottom: 8px;
+            display: inline-block;
+        }
 
-/* 📱 MOBILE FIXES */
-@media (max-width: 768px) {
-    .slide { 
-        flex-direction: column-reverse; /* Text niche, Image upar */
-        text-align: center; padding: 100px 5% 40px; 
-    }
-    .slide-img img { max-width: 280px; }
-    .slide-text h1 { font-size: 32px; margin-top: 20px; }
-    
-    .cat-scroll { justify-content: flex-start; } /* Mobile par left scroll */
-}
-</style>
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 900;
+            color: var(--brand-dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--brand-orange), var(--brand-gold));
+            border-radius: 3px;
+        }
+
+        /* --- 2. FIXED HEADER --- */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 72px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hamburger-btn {
+            background: none;
+            font-size: 22px;
+            color: var(--brand-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .hamburger-btn:hover {
+            background: rgba(0,0,0,0.04);
+            color: var(--brand-orange);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 50%;
+            border: 2px solid var(--brand-orange);
+        }
+
+        .brand-logo-text {
+            font-family: 'Cinzel', serif;
+            font-size: 19px;
+            font-weight: 900;
+            color: var(--brand-dark);
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .brand-logo-text span {
+            display: block;
+            font-size: 11px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--brand-orange);
+            letter-spacing: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-btn {
+            padding: 8px 18px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 50px;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--brand-dark);
+            border: 1.5px solid #dfd3c3;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--brand-orange);
+            color: var(--brand-orange);
+            background: #fff;
+        }
+
+        .cart-trigger {
+            background: var(--brand-dark);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 50px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .cart-trigger:hover {
+            background: var(--brand-orange);
+            transform: translateY(-2px);
+        }
+
+        .cart-badge {
+            background: var(--brand-orange);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 20px;
+        }
+
+        /* --- 3. SIDEBAR (STRICT OFF-CANVAS) --- */
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 12, 8, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 99998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar-panel {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100%;
+            background: var(--white);
+            z-index: 99999;
+            box-shadow: 10px 0 35px rgba(0, 0, 0, 0.15);
+            transition: left 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .sidebar-panel.active {
+            left: 0;
+        }
+
+        .sidebar-head {
+            padding: 22px 20px;
+            border-bottom: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-close {
+            background: none;
+            font-size: 24px;
+            color: var(--brand-dark);
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .sidebar-close:hover {
+            background: #f5ebe0;
+            color: var(--brand-orange);
+        }
+
+        .sidebar-menu {
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 18px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--brand-dark);
+            border-radius: 12px;
+            transition: 0.25s;
+        }
+
+        .sidebar-menu li a i {
+            width: 22px;
+            font-size: 16px;
+            color: var(--brand-orange);
+            text-align: center;
+        }
+
+        .sidebar-menu li a:hover {
+            background: #fdf5ea;
+            color: var(--brand-orange);
+            transform: translateX(4px);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid var(--border-soft);
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* --- 4. MAIN FLOW WRAPPER --- */
+        .main-wrapper {
+            margin-top: 72px; /* Push completely below fixed header */
+            width: 100%;
+        }
+
+        /* --- 5. ANNOUNCEMENT MARQUEE --- */
+        .announcement-ticker {
+            background: var(--brand-dark);
+            color: #fff;
+            padding: 10px 0;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: 2px solid var(--brand-gold);
+        }
+
+        .announcement-ticker marquee {
+            display: block;
+            width: 100%;
+        }
+
+        .ticker-highlight {
+            color: var(--brand-gold);
+            font-weight: 800;
+        }
+
+        /* --- 6. HERO SHOWCASE SLIDER --- */
+        .hero-section {
+            background: linear-gradient(180deg, #ffffff 0%, var(--bg-cream) 100%);
+            padding: 50px 0 60px;
+            border-bottom: 1px solid var(--border-soft);
+            overflow: hidden;
+        }
+
+        .hero-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 480px;
+        }
+
+        .hero-slide {
+            display: none;
+            width: 100%;
+        }
+
+        .hero-slide.active {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            animation: heroFadeIn 0.6s ease;
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 540px;
+        }
+
+        .hero-tag {
+            background: #faebe2;
+            color: var(--brand-orange);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(34px, 5.5vw, 62px);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--brand-dark);
+            margin-bottom: 18px;
+        }
+
+        .hero-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .hero-price {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--brand-maroon);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .hero-price small {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--brand-dark);
+            color: #fff;
+            padding: 14px 34px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-orange);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(211, 84, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: #25d366;
+            color: #fff;
+            padding: 14px 28px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #1eb956;
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-img-box {
+            width: 100%;
+            max-width: 440px;
+            aspect-ratio: 1 / 1;
+            border-radius: 36px;
+            background: #fff;
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 2px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: transform 0.4s ease;
+        }
+
+        .hero-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 26px;
+        }
+
+        .slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .dot-control {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot-control.active {
+            background: var(--brand-orange);
+            width: 32px;
+            border-radius: 10px;
+        }
+
+        /* --- 7. CATEGORIES CAROUSEL --- */
+        .category-section {
+            background: #ffffff;
+            padding: 50px 0;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .category-scroll-container {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding: 15px 5px 25px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .category-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-card-pill {
+            flex: 0 0 auto;
+            text-align: center;
+            width: 110px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .cat-card-pill:hover {
+            transform: translateY(-6px);
+        }
+
+        .cat-avatar {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            border: 3px solid var(--brand-orange);
+            padding: 4px;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .cat-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .cat-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--brand-dark);
+        }
+
+        /* --- 8. TRUST BADGES --- */
+        .trust-strip {
+            background: var(--brand-dark);
+            color: #fff;
+            padding: 40px 0;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .trust-item {
+            padding: 10px 15px;
+        }
+
+        .trust-icon {
+            font-size: 36px;
+            color: var(--brand-gold);
+            margin-bottom: 14px;
+        }
+
+        .trust-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .trust-desc {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        /* --- 9. PRODUCTS GRID --- */
+        .products-grid-section {
+            padding: 80px 0;
+            background: var(--bg-cream);
+        }
+
+        .product-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+        }
+
+        .p-card {
+            background: var(--white);
+            border: 1px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.35s ease;
+            position: relative;
+        }
+
+        .p-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--brand-orange);
+        }
+
+        .p-img-box {
+            width: 100%;
+            height: 220px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #f7efe4;
+            margin-bottom: 18px;
+        }
+
+        .p-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .p-card:hover .p-img-box img {
+            transform: scale(1.06);
+        }
+
+        .p-details {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .p-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-bottom: 6px;
+        }
+
+        .p-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .p-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .p-price {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--brand-maroon);
+        }
+
+        .p-tag {
+            font-size: 10px;
+            font-weight: 700;
+            background: #e8f5e9;
+            color: var(--brand-green);
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .p-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-card-cart {
+            width: 100%;
+            background: var(--brand-dark);
+            color: #fff;
+            padding: 11px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: 0.25s;
+        }
+
+        .btn-card-cart:hover {
+            background: var(--brand-orange);
+        }
+
+        .btn-card-wa {
+            width: 100%;
+            background: #25d366;
+            color: #fff;
+            padding: 10px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: 0.25s;
+        }
+
+        .btn-card-wa:hover {
+            background: #1eb956;
+        }
+
+        /* --- 10. CHEF'S KITCHEN STORY --- */
+        .chef-story-section {
+            background: #ffffff;
+            padding: 85px 0;
+            border-top: 1px solid var(--border-soft);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .chef-box-layout {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .chef-img-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .chef-img-frame {
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 4px solid #fff;
+            position: relative;
+        }
+
+        .chef-img-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .chef-badge {
+            position: absolute;
+            bottom: -20px;
+            right: 20px;
+            background: var(--brand-orange);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 13px;
+            box-shadow: var(--shadow-md);
+            letter-spacing: 1px;
+        }
+
+        .chef-content {
+            flex: 1.2;
+        }
+
+        .chef-quote {
+            font-size: 19px;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--brand-dark);
+            border-left: 4px solid var(--brand-orange);
+            padding-left: 20px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .chef-para {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        /* --- 11. FESTIVE GIFTING SHOWCASE --- */
+        .gifting-section {
+            padding: 80px 0;
+            background: var(--bg-cream);
+        }
+
+        .gifting-box {
+            background: linear-gradient(135deg, #441016 0%, #1a0a0d 100%);
+            border-radius: 36px;
+            padding: 60px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gifting-content {
+            flex: 1.2;
+        }
+
+        .gifting-tag {
+            background: var(--brand-gold);
+            color: var(--brand-dark);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .gifting-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .gifting-desc {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .gifting-visual {
+            flex: 1;
+            text-align: center;
+        }
+
+        .gifting-visual img {
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        /* --- 12. DELIVERY CITIES --- */
+        .cities-section {
+            background: #fff;
+            padding: 65px 0;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .cities-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .city-pill {
+            background: var(--bg-cream);
+            color: var(--brand-dark);
+            border: 1px solid var(--border-soft);
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .city-pill:hover {
+            background: var(--brand-dark);
+            color: #fff;
+            border-color: var(--brand-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- 13. FOOTER --- */
+        .site-footer {
+            background: var(--brand-dark);
+            color: #fff;
+            padding: 70px 0 25px;
+            border-top: 3px solid var(--brand-gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: var(--brand-gold);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            transition: 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--brand-orange);
+            padding-left: 4px;
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social-links a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .footer-social-links a:hover {
+            background: var(--brand-orange);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 25px;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.8;
+        }
+
+        /* --- 14. RESPONSIVE BREAKPOINTS (NO CRASH, NO OVERLAP) --- */
+        @media (max-width: 991px) {
+            .hero-card,
+            .hero-slide.active {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .hero-text {
+                max-width: 100%;
+            }
+
+            .hero-price {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-img-box {
+                max-width: 320px;
+            }
+
+            .chef-box-layout {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+
+            .chef-quote {
+                border-left: none;
+                border-top: 3px solid var(--brand-orange);
+                border-bottom: 3px solid var(--brand-orange);
+                padding: 16px 0;
+            }
+
+            .gifting-box {
+                flex-direction: column;
+                padding: 40px 25px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .site-header {
+                height: 64px;
+            }
+
+            .main-wrapper {
+                margin-top: 64px;
+            }
+
+            .brand-logo-text {
+                display: none; /* Keep clean on small mobile */
+            }
+
+            .header-btn span {
+                display: none; /* Icon only */
+            }
+
+            .header-btn {
+                padding: 8px 12px;
+            }
+
+            .hero-section {
+                padding: 30px 0 45px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .hero-img-box {
+                max-width: 260px;
+            }
+
+            .category-scroll-container {
+                gap: 16px;
+            }
+
+            .cat-card-pill {
+                width: 85px;
+            }
+
+            .cat-avatar {
+                width: 76px;
+                height: 76px;
+            }
+
+            .cat-label {
+                font-size: 12px;
+            }
+
+            .product-card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gifting-box {
+                padding: 30px 20px;
+                border-radius: 24px;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <header>
-        <div style="display:flex; align-items:center; gap:15px;">
-            <i class="fa-solid fa-bars-staggered" onclick="toggleSidebar()" style="font-size:24px; cursor:pointer;"></i>
-            <img src="YOUR_LOGO_URL" class="logo-img" alt="Bachhrawan Swad">
-        </div>
-        <div class="header-right">
-            <a href="auth.html" class="nav-btn">Sign In</a>
-            <a href="dashboard.html" class="nav-btn">Profile</a>
-            <a href="cart.html" class="nav-btn"><i class="fa-solid fa-bag-shopping"></i> Bag</a>
-        </div>
+    <!-- 1. FIXED TOP HEADER -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Open Menu">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                    <a href="index.html" class="brand-logo">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_0C_Y6X0fG6zR5iS3y_f-eN_9D7U5k2_mS6D4_w0E4j_o1_o_m-2k/s1600/logo.png" alt="Bachhrawan Swad" class="brand-logo-img">
+                        <div class="brand-logo-text">
+                            बछरावाँ स्वाद
+                            <span>PURE & FRESH</span>
+                        </div>
+                    </a>
+                </div>
 
-        <!-- Announcement Bar -->
-<div style="background: var(--brand-orange); color: white; padding: 10px 0; text-align: center; font-size: 13px; font-weight: 600; border-top: 1px solid rgba(255,255,255,0.1);">
-    <marquee behavior="scroll" direction="left" scrollamount="6">
-        Bachhrawan Swad | Pure Sweets, Beverages and Food & Snacks | 100% Fresh & Hygienic | Order Now & Get Fast Delivery!
-    </marquee>
-</div>
+                <div class="header-right">
+                    <a href="auth.html" class="header-btn btn-outline">
+                        <i class="fa-regular fa-user"></i> <span>Sign In</span>
+                    </a>
+                    <a href="dashboard.html" class="header-btn btn-outline">
+                        <i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span>
+                    </a>
+                    <a href="cart.html" class="cart-trigger">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="header-cart-count" class="cart-badge">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-    <nav class="sidebar" id="sidebar">
-        <span class="close-sidebar" onclick="toggleSidebar()">&times;</span>
-        <h2 style="font-family:'Cinzel'; color:var(--orange); margin-bottom:30px;">MENU</h2>
-        <a href="index.html" class="side-link"><i class="fa-solid fa-house"></i> Home</a>
-        <a href="daily-menu.html" class="side-link"><i class="fa-solid fa-utensils"></i> Daily Menu</a>
-        <a href="track-order.html" class="side-link"><i class="fa-solid fa-truck-fast"></i> Track Order</a>
-        <a href="dashboard.html" class="side-link"><i class="fa-solid fa-wallet"></i> My Wallet</a>
-    </nav>
-
-    <!-- SECTION 1: HERO -->
-    <section class="hero">
-        <div class="slide active">
-            <div class="slide-text">
-                <h1>Garma Garam <br> Pakode</h1>
-                <p>Experience the crunch of tradition with our special evening snacks.</p>
-                <div style="font-size:30px; font-weight:800; color:var(--orange); margin-bottom:20px;">₹40.00</div>
-                <button class="nav-btn" style="background:black; color:white; padding:15px 40px;">Add to Cart</button>
+    <!-- 2. OFF-CANVAS SIDEBAR -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar-panel" id="sidebarPanel">
+        <div class="sidebar-head">
+            <div style="font-family:'Cinzel', serif; font-weight:900; color:var(--brand-orange); font-size:18px;">
+                BACHHRAWAN SWAD
             </div>
-            <div class="slide-img" data-tilt><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700"></div>
+            <button class="sidebar-close" onclick="toggleSidebar()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
-    </section>
 
-<!-- Categories Section -->
-<section class="section" style="padding: 40px 5%; background: #fff;">
-    <h2 style="font-family: 'Cinzel'; text-align: center; margin-bottom: 30px; font-size: 28px;">What's on your mind?</h2>
-    <div style="display: flex; gap: 20px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; -ms-overflow-style: none;">
-        <!-- Item 1 -->
-        <div style="text-align: center; min-width: 110px; cursor: pointer;">
-            <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=200" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--brand-orange);">
-            <p style="font-weight: 700; margin-top: 10px; font-size: 14px;">Ladoo</p>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="daily-menu.html"><i class="fa-solid fa-utensils"></i> Daily Special Menu</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-wallet"></i> Swad Wallet</a></li>
+            <li><a href="track-order.html"><i class="fa-solid fa-truck-fast"></i> Track Your Order</a></li>
+            <li><a href="token.html"><i class="fa-solid fa-ticket"></i> Counter Token</a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> My Bag</a></li>
+            <li><a href="auth.html"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login / Register</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <p>100% Shuddh & Hygienic</p>
+            <p style="font-weight:700; color:var(--brand-dark); margin-top:4px;">Raebareli, Uttar Pradesh</p>
         </div>
-        <!-- Item 2 -->
-        <div style="text-align: center; min-width: 110px; cursor: pointer;">
-            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=200" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--brand-orange);">
-            <p style="font-weight: 700; margin-top: 10px; font-size: 14px;">Pakoda</p>
+    </aside>
+
+    <!-- 3. PAGE MAIN FLOW (NATURAL DOCUMENT FLOW) -->
+    <div class="main-wrapper">
+        
+        <!-- ANNOUNCEMENT BAR -->
+        <div class="announcement-ticker">
+            <marquee behavior="scroll" direction="left" scrollamount="6">
+                Bachhrawan Swad | <span class="ticker-highlight">100% Pure Desi Ghee & Fresh Homemade Snacks</span> | Garma Garam Samosa, Pakode & Traditional Mithai | Instant Local Delivery & Counter Pickup!
+            </marquee>
         </div>
-        <!-- Item 3 -->
-        <div style="text-align: center; min-width: 110px; cursor: pointer;">
-            <img src="https://images.unsplash.com/photo-1571934811356-5cc561b6821f?auto=format&fit=crop&w=200" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--brand-orange);">
-            <p style="font-weight: 700; margin-top: 10px; font-size: 14px;">Chai</p>
-        </div>
-        <!-- Aur items aise hi add kar sakte ho -->
+
+        <!-- HERO SHOWCASE SLIDER -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-card">
+                    
+                    <!-- Slide 1: Samosa & Pakode -->
+                    <div class="hero-slide active" id="slide-0">
+                        <div class="hero-text">
+                            <span class="hero-tag">Shaam Ka Asli Maza</span>
+                            <h1 class="hero-title">Garma Garam Desi Pakode</h1>
+                            <p class="hero-desc">Pure chane ke besan, taazi hari mirch aur adrak ke masalon se bane kurkure pakode. Saath me khas pudina chutney jo dil jeet le.</p>
+                            <div class="hero-price">
+                                ₹40.00 <small>/ Per Plate</small>
+                            </div>
+                            <div class="hero-buttons">
+                                <button class="btn-primary" onclick="quickAddToCart('Desi Mix Pakode', 40, 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600')">
+                                    <i class="fa-solid fa-bag-shopping"></i> Add to Bag
+                                </button>
+                                <a href="https://wa.me/919140743445?text=Namaste!%20Mujhe%20Garma%20Garam%20Pakode%20order%20karna%20hai" class="btn-secondary" target="_blank">
+                                    <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="hero-img-box">
+                                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700" alt="Pakode">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Desi Ghee Ladoo -->
+                    <div class="hero-slide" id="slide-1">
+                        <div class="hero-text">
+                            <span class="hero-tag">Shuddh Desi Ghee</span>
+                            <h1 class="hero-title">Shahi Boondi Ladoo</h1>
+                            <p class="hero-desc">Bina kisi milawat ke, 100% pure desi ghee me bani boondi aur kaju-elaichi ki sugandh. Tyohar ho ya mehmaannawazi, swad lajawab.</p>
+                            <div class="hero-price">
+                                ₹450.00 <small>/ 1 Kg Box</small>
+                            </div>
+                            <div class="hero-buttons">
+                                <button class="btn-primary" onclick="quickAddToCart('Desi Ghee Ladoo', 450, 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600')">
+                                    <i class="fa-solid fa-bag-shopping"></i> Add to Bag
+                                </button>
+                                <a href="https://wa.me/919140743445?text=Namaste!%20Mujhe%20Desi%20Ghee%20Ladoo%20order%20karna%20hai" class="btn-secondary" target="_blank">
+                                    <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="hero-img-box">
+                                <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=700" alt="Ladoo">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Desi Chowmein -->
+                    <div class="hero-slide" id="slide-2">
+                        <div class="hero-text">
+                            <span class="hero-tag">Street Style Swad</span>
+                            <h1 class="hero-title">Spicy Desi Chowmein</h1>
+                            <p class="hero-desc">Taazi shimla mirch, pyaz aur authentic desi sauces ka dumdar tadka. Bachhrawan ki sabse pasandeeda street style chowmein.</p>
+                            <div class="hero-price">
+                                ₹60.00 <small>/ Full Plate</small>
+                            </div>
+                            <div class="hero-buttons">
+                                <button class="btn-primary" onclick="quickAddToCart('Desi Chowmein', 60, 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600')">
+                                    <i class="fa-solid fa-bag-shopping"></i> Add to Bag
+                                </button>
+                                <a href="https://wa.me/919140743445?text=Namaste!%20Mujhe%20Spicy%20Chowmein%20order%20karna%20hai" class="btn-secondary" target="_blank">
+                                    <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <div class="hero-img-box">
+                                <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700" alt="Chowmein">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Slider Indicators -->
+                <div class="slider-controls">
+                    <span class="dot-control active" onclick="setSlide(0)"></span>
+                    <span class="dot-control" onclick="setSlide(1)"></span>
+                    <span class="dot-control" onclick="setSlide(2)"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT'S ON YOUR MIND (CATEGORIES) -->
+        <section class="category-section">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 25px;">
+                    <span class="section-eyebrow">Quick Browse</span>
+                    <h2 class="section-title">What's On Your Mind?</h2>
+                </div>
+                <div class="category-scroll-container">
+                    <div class="cat-card-pill">
+                        <div class="cat-avatar">
+                            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=200" alt="Pakoda">
+                        </div>
+                        <div class="cat-label">Pakoda</div>
+                    </div>
+                    <div class="cat-card-pill">
+                        <div class="cat-avatar">
+                            <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=200" alt="Samosa">
+                        </div>
+                        <div class="cat-label">Samosa</div>
+                    </div>
+                    <div class="cat-card-pill">
+                        <div class="cat-avatar">
+                            <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=200" alt="Sweets">
+                        </div>
+                        <div class="cat-label">Mithai</div>
+                    </div>
+                    <div class="cat-card-pill">
+                        <div class="cat-avatar">
+                            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=200" alt="Chowmein">
+                        </div>
+                        <div class="cat-label">Chowmein</div>
+                    </div>
+                    <div class="cat-card-pill">
+                        <div class="cat-avatar">
+                            <img src="https://images.unsplash.com/photo-1571934811356-5cc561b6821f?auto=format&fit=crop&w=200" alt="Chai">
+                        </div>
+                        <div class="cat-label">Kulhad Chai</div>
+                    </div>
+                    <div class="cat-card-pill">
+                        <div class="cat-avatar">
+                            <img src="https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=200" alt="Namkeen">
+                        </div>
+                        <div class="cat-label">Namak Pare</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST BADGES STRIP -->
+        <section class="trust-strip">
+            <div class="container">
+                <div class="trust-grid">
+                    <div class="trust-item">
+                        <div class="trust-icon"><i class="fa-solid fa-leaf"></i></div>
+                        <h4 class="trust-title">100% Shuddh & Veg</h4>
+                        <p class="trust-desc">Shuddh desi ghee aur taze masalon ka pramanik upyog.</p>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon"><i class="fa-solid fa-hands-bubbles"></i></div>
+                        <h4 class="trust-title">Ultra Clean Kitchen</h4>
+                        <p class="trust-desc">Saaf-safai aur hygiene hamari sabse pehli prathmikta hai.</p>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon"><i class="fa-solid fa-fire-burner"></i></div>
+                        <h4 class="trust-title">Fresh Daily Batches</h4>
+                        <p class="trust-desc">Basi khana bilkul nahi. Har roz garma garam banaya jata hai.</p>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h4 class="trust-title">Fast Counter & Delivery</h4>
+                        <p class="trust-desc">Turant order tracking aur garma garam packing ki suvidha.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS GRID SECTION -->
+        <section class="products-grid-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Our Specialties</span>
+                    <h2 class="section-title">Aapke Pasandeeda Swad</h2>
+                </div>
+
+                <div class="product-card-grid">
+                    
+                    <!-- Product 1 -->
+                    <div class="p-card">
+                        <div class="p-img-box">
+                            <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500" alt="Mix Namak Pare">
+                        </div>
+                        <div class="p-details">
+                            <h3 class="p-title">Khasta Namak Pare</h3>
+                            <p class="p-desc">Crispy, ajwain aur kalonji ka swadishth tadka. Chai ke saath sabse behtareen साथी.</p>
+                            <div class="p-price-row">
+                                <span class="p-price">₹40.00</span>
+                                <span class="p-tag">Crispy</span>
+                            </div>
+                            <div class="p-actions">
+                                <button class="btn-card-cart" onclick="quickAddToCart('Khasta Namak Pare', 40, 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500')">
+                                    Add to Cart
+                                </button>
+                                <a href="https://wa.me/919140743445?text=Namaste!%20Mujhe%20Khasta%20Namak%20Pare%20chahiye" class="btn-card-wa" target="_blank">
+                                    <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="p-card">
+                        <div class="p-img-box">
+                            <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=500" alt="Samosa">
+                        </div>
+                        <div class="p-details">
+                            <h3 class="p-title">Special Masala Samosa</h3>
+                            <p class="p-desc">Garma garam crispy patti me kaju, kishmish aur aalu ka shandaar masaledar bharav.</p>
+                            <div class="p-price-row">
+                                <span class="p-price">₹15.00</span>
+                                <span class="p-tag">Hot & Fresh</span>
+                            </div>
+                            <div class="p-actions">
+                                <button class="btn-card-cart" onclick="quickAddToCart('Masala Samosa', 15, 'https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=500')">
+                                    Add to Cart
+                                </button>
+                                <a href="https://wa.me/919140743445?text=Namaste!%20Mujhe%20Masala%20Samosa%20chahiye" class="btn-card-wa" target="_blank">
+                                    <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="p-card">
+                        <div class="p-img-box">
+                            <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500" alt="Ladoo">
+                        </div>
+                        <div class="p-details">
+                            <h3 class="p-title">Desi Ghee Boondi Ladoo</h3>
+                            <p class="p-desc">Shuddh ghee me duba mithaas ka anokha anubhav. Har tyohar ki shaan.</p>
+                            <div class="p-price-row">
+                                <span class="p-price">₹450.00</span>
+                                <span class="p-tag">100% Pure</span>
+                            </div>
+                            <div class="p-actions">
+                                <button class="btn-card-cart" onclick="quickAddToCart('Desi Ghee Boondi Ladoo', 450, 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=500')">
+                                    Add to Cart
+                                </button>
+                                <a href="https://wa.me/919140743445?text=Namaste!%20Mujhe%20Desi%20Ghee%20Boondi%20Ladoo%20chahiye" class="btn-card-wa" target="_blank">
+                                    <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="p-card">
+                        <div class="p-img-box">
+                            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500" alt="Chowmein">
+                        </div>
+                        <div class="p-details">
+                            <h3 class="p-title">Desi Veg Chowmein</h3>
+                            <p class="p-desc">Taza sabziyon, paneer aur spicy sauce ka zabardast combination.</p>
+                            <div class="p-price-row">
+                                <span class="p-price">₹60.00</span>
+                                <span class="p-tag">Street Special</span>
+                            </div>
+                            <div class="p-actions">
+                                <button class="btn-card-cart" onclick="quickAddToCart('Desi Veg Chowmein', 60, 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=500')">
+                                    Add to Cart
+                                </button>
+                                <a href="https://wa.me/919140743445?text=Namaste!%20Mujhe%20Veg%20Chowmein%20order%20karna%20hai" class="btn-card-wa" target="_blank">
+                                    <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CHEF & KITCHEN HERITAGE -->
+        <section class="chef-story-section">
+            <div class="container">
+                <div class="chef-box-layout">
+                    <div class="chef-img-wrapper">
+                        <div class="chef-img-frame">
+                            <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=800" alt="Chef">
+                        </div>
+                        <div class="chef-badge">
+                            <i class="fa-solid fa-award"></i> 25+ Saal Ki Parampara
+                        </div>
+                    </div>
+                    <div class="chef-content">
+                        <span class="section-eyebrow">Handcrafted With Pride</span>
+                        <h2 class="section-title" style="text-align:left;">Paramparik Rasoi Ka Asli Swad</h2>
+                        <div class="chef-quote">
+                            "Humare liye swad sirf ek khana nahi, balki Bachhrawan ki mitti aur parivaar ke prem ki khushbu hai."
+                        </div>
+                        <p class="chef-para">
+                            Bachhrawan Swad me hum kisi factory ki tarah machines par nirbhar nahi rehte. Yahan har kachori, samosa aur ladoo hamare anubhavi karigaron dwara shuddh ghee aur taaze masalon ke saath hath se banaya jata hai.
+                        </p>
+                        <a href="about.html" class="btn-primary" style="display:inline-flex;">
+                            Hamari Kahani Padhein
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FESTIVE GIFTING PROMO -->
+        <section class="gifting-section">
+            <div class="container">
+                <div class="gifting-box">
+                    <div class="gifting-content">
+                        <span class="gifting-tag">Special Occasions</span>
+                        <h2 class="gifting-title">Utsav Gifting Boxes</h2>
+                        <p class="gifting-desc">
+                            Shubh avsaron aur tyoharon par doston aur parivaar ke chehre par muskaan laayein. Hamare customized premium sweet boxes shuddh desi ghee ki mithaiyon aur namkeen ke sang.
+                        </p>
+                        <a href="https://wa.me/919140743445?text=Namaste!%20Mujhe%20Gift%20Box%20order%20karna%20hai" class="btn-primary" style="background:var(--brand-gold); color:var(--brand-dark);" target="_blank">
+                            <i class="fa-solid fa-gift"></i> Book Gift Boxes
+                        </a>
+                    </div>
+                    <div class="gifting-visual">
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600" alt="Gift Box">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CITIES DELIVERY LIST -->
+        <section class="cities-section">
+            <div class="container" style="text-align:center;">
+                <span class="section-eyebrow">Local Network</span>
+                <h2 class="section-title">Delivery & Pickup Available In</h2>
+                <div class="cities-grid">
+                    <span class="city-pill"><i class="fa-solid fa-location-dot" style="color:var(--brand-orange)"></i> Bachhrawan City</span>
+                    <span class="city-pill"><i class="fa-solid fa-location-dot" style="color:var(--brand-orange)"></i> Raebareli Main</span>
+                    <span class="city-pill"><i class="fa-solid fa-location-dot" style="color:var(--brand-orange)"></i> Lucknow Highway</span>
+                    <span class="city-pill"><i class="fa-solid fa-location-dot" style="color:var(--brand-orange)"></i> Harchandpur</span>
+                    <span class="city-pill"><i class="fa-solid fa-location-dot" style="color:var(--brand-orange)"></i> Maharajganj Link</span>
+                    <span class="city-pill"><i class="fa-solid fa-location-dot" style="color:var(--brand-orange)"></i> Mohanlalganj Road</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4>Bachhrawan Swad</h4>
+                        <p>Bachhrawan ki dharohar, shuddh desi ghee aur taze masalon ki pramanikta. Hum har grahak tak shuddh aur swasth swad pahunchane ke liye pratibaddh hain.</p>
+                        <div class="footer-social-links">
+                            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://wa.me/919140743445" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Quick Navigation</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="daily-menu.html">Today's Special Menu</a></li>
+                            <li><a href="dashboard.html">Swad Digital Wallet</a></li>
+                            <li><a href="track-order.html">Track Your Order</a></li>
+                            <li><a href="token.html">Local Counter Token</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Policies & Safety</h4>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                            <li><a href="#">Shipping & Delivery</a></li>
+                            <li><a href="#">Refund & Returns</a></li>
+                            <li><a href="#">Kitchen Hygiene Standards</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Reach Our Counter</h4>
+                        <p><i class="fa-solid fa-location-dot" style="color:var(--brand-orange); margin-right:8px;"></i> Main Bazaar, Bachhrawan, Raebareli, UP - 229301</p>
+                        <p style="margin-top:10px;"><i class="fa-solid fa-phone" style="color:var(--brand-orange); margin-right:8px;"></i> +91 9140743445</p>
+                        <p style="margin-top:10px;"><i class="fa-solid fa-envelope" style="color:var(--brand-orange); margin-right:8px;"></i> contact@bachhrawanswad.com</p>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>© 2026 Bachhrawan Swad. All Rights Reserved. Handcrafted with pride in Raebareli, Uttar Pradesh.</p>
+                    <p style="font-size:11px; margin-top:5px; opacity:0.6;">All images are for representative presentation. Prices subject to market ingredients.</p>
+                </div>
+            </div>
+        </footer>
+
     </div>
-</section>
-    
-    <!-- SECTION 2: CHEF -->
-    <section class="section reveal">
-        <div class="chef-box">
-            <div class="chef-img"><img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=800"></div>
-            <div class="chef-info">
-                <span style="color:var(--orange); font-weight:bold;">HANDCRAFTED WITH LOVE</span>
-                <h2>Master Chef's Selection</h2>
-                <p style="font-style:italic; font-size:18px; margin:15px 0; color:#555;">"Humara swad humari pehchan hai. Har pakode mein prem hai."</p>
-                <p>At Bachhrawan Swad, we follow generational recipes to ensure that every bite takes you back to your roots.</p>
-                <button class="nav-btn" style="margin-top:20px;">Read Our Story</button>
-            </div>
-        </div>
-    </section>
 
-    <!-- SECTION 3: PRODUCTS -->
-    <section class="section reveal">
-        <h2 style="font-family:'Cinzel'; text-align:center; font-size:35px; margin-bottom:40px;">Best Sellers</h2>
-        <div class="grid">
-            <!-- Product Card -->
-            <div class="p-card" data-tilt>
-                <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=400">
-                <h3>Desi Ghee Ladoo</h3>
-                <div style="color:var(--orange); font-weight:800; font-size:20px; margin:10px 0;">₹450.00</div>
-                <button class="nav-btn" style="width:100%; background:black; color:white;">Add to Bag</button>
-                <a href="#" class="btn-wa"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Partners Section -->
-<section class="section reveal" style="text-align: center; padding: 60px 5%; background: var(--bg-lite);">
-    <h3 style="font-family: 'Cinzel'; margin-bottom: 30px; color: #888;">ALSO AVAILABLE ON</h3>
-    <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; align-items: center; filter: grayscale(100%); opacity: 0.6;">
-        <span style="font-weight: 900; font-size: 20px;"><i class="fa-solid fa-utensils"></i> ZOMATO</span>
-        <span style="font-weight: 900; font-size: 20px;"><i class="fa-solid fa-burger"></i> SWIGGY</span>
-        <span style="font-weight: 900; font-size: 20px;"><i class="fa-brands fa-amazon"></i> AMAZON</span>
-    </div>
-</section>
-
-<!-- Delivery Cities Section -->
-<section class="section reveal" style="padding: 60px 5%; background: #fff; border-radius: 40px 40px 0 0;">
-    <h2 style="font-family: 'Cinzel'; text-align: center; margin-bottom: 30px;">Cities with Food Delivery</h2>
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
-        <a href="#" style="text-decoration: none; color: #333; padding: 12px 25px; border: 1px solid #eee; border-radius: 12px; font-weight: 600; background: #fafafa;">Order in Bachhrawan</a>
-        <a href="#" style="text-decoration: none; color: #333; padding: 12px 25px; border: 1px solid #eee; border-radius: 12px; font-weight: 600; background: #fafafa;">Order in Raebareli</a>
-        <a href="#" style="text-decoration: none; color: #333; padding: 12px 25px; border: 1px solid #eee; border-radius: 12px; font-weight: 600; background: #fafafa;">Order in Lucknow</a>
-        <a href="#" style="text-decoration: none; color: #333; padding: 12px 25px; border: 1px solid #eee; border-radius: 12px; font-weight: 600; background: #fafafa;">Order in Amethi</a>
-    </div>
-</section>
-
-    <!-- Gallery Section -->
-<section class="section reveal" style="padding: 80px 5%; text-align: center;">
-    <h2 style="font-family: 'Cinzel'; margin-bottom: 40px;">Glimpses of Bachhrawan Swad</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
-        <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?auto=format&fit=crop&w=400" style="width:100%; height:200px; object-fit:cover; border-radius:15px;" data-tilt>
-        <img src="https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=400" style="width:100%; height:200px; object-fit:cover; border-radius:15px;" data-tilt>
-        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=400" style="width:100%; height:200px; object-fit:cover; border-radius:15px;" data-tilt>
-        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400" style="width:100%; height:200px; object-fit:cover; border-radius:15px;" data-tilt>
-    </div>
-</section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h4>Bachhrawan Swad</h4>
-                <p>Authentic taste from the heart of Bachhrawan. Shuddhta ki pehchan.</p>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <ul><li>Home</li><li>Daily Menu</li><li>Track Order</li><li>About Us</li></ul>
-            </div>
-            <div class="footer-col">
-                <h4>Legal</h4>
-                <ul><li>Privacy Policy</li><li>Terms & Conditions</li><li>Refund Policy</li><li>Disclaimer</li></ul>
-            </div>
-            <div class="footer-col">
-                <h4>Contact</h4>
-                <p>Raebareli, UP</p>
-                <p>+91 9140743445</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            © 2025 Bachhrawan Swad. All Rights Reserved. | Premium Traditional Food
-        </div>
-    </footer>
-
+    <!-- SCRIPTS -->
     <script>
+        // --- 1. SIDEBAR TOGGLE ---
         function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('active');
-            document.getElementById('overlay').classList.toggle('active');
+            const panel = document.getElementById('sidebarPanel');
+            const overlay = document.getElementById('sidebarOverlay');
+            panel.classList.toggle('active');
+            overlay.classList.toggle('active');
         }
 
-        // Scroll Reveal
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        // --- 2. HERO SLIDER AUTO-PLAY & CONTROLS ---
+        let currentSlide = 0;
+        const totalSlides = 3;
+        let slideTimer = null;
 
-        // Tilt
-        VanillaTilt.init(document.querySelectorAll("[data-tilt]"), { max: 15, speed: 400, glare: true, "max-glare": 0.2 });
+        function setSlide(index) {
+            currentSlide = index;
+            document.querySelectorAll('.hero-slide').forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === index);
+            });
+            document.querySelectorAll('.dot-control').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === index);
+            });
+            resetAutoSlide();
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % totalSlides;
+            setSlide(next);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(slideTimer);
+            slideTimer = setInterval(nextSlide, 5000);
+        }
+
+        resetAutoSlide();
+
+        // --- 3. QUICK ADD TO CART & BADGE UPDATE ---
+        function updateCartBadge() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('myCart')) || [];
+                const totalCount = cart.reduce((acc, item) => acc + (item.qty || 1), 0);
+                const badge = document.getElementById('header-cart-count');
+                if (badge) badge.innerText = totalCount;
+            } catch (e) {
+                console.error("Cart error", e);
+            }
+        }
+
+        function quickAddToCart(name, price, img) {
+            let cart = JSON.parse(localStorage.getItem('myCart')) || [];
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty = (existing.qty || 1) + 1;
+            } else {
+                cart.push({ name, price: Number(price), img, qty: 1 });
+            }
+            localStorage.setItem('myCart', JSON.stringify(cart));
+            updateCartBadge();
+            alert(`✅ ${name} bag me add ho gaya!`);
+        }
+
+        // Initialize cart badge on load
+        updateCartBadge();
     </script>
 </body>
 </html>
