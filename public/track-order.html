@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | Bachhrawan Swad</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --brand-green: #2e7d32;
+            --brand-orange: #e67e22;
+            --bg-lite: #fcf8ed;
+            --white: #ffffff;
+            --grey: #eee;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg-lite); color: #333; min-height: 100vh; }
+
+        .track-wrapper { max-width: 600px; margin: 80px auto; padding: 40px 25px; background: var(--white); border-radius: 30px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); text-align: center; }
+
+        .title { font-family: 'Cinzel'; font-size: 28px; color: var(--brand-green); margin-bottom: 10px; }
+        .sub-title { font-size: 14px; color: #888; margin-bottom: 30px; }
+
+        /* SEARCH BOX */
+        .search-container { display: flex; gap: 10px; margin-bottom: 40px; }
+        .search-container input { flex: 1; padding: 15px 20px; border: 2px solid var(--grey); border-radius: 50px; outline: none; transition: 0.3s; font-family: inherit; }
+        .search-container input:focus { border-color: var(--brand-orange); }
+        .track-btn { background: var(--brand-orange); color: white; border: none; padding: 0 25px; border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .track-btn:hover { transform: scale(1.05); }
+
+        /* TRACKER VISUALS */
+        #status-area { display: none; animation: fadeIn 0.5s ease; }
+        
+        .status-header { margin-bottom: 40px; padding: 15px; background: var(--bg-lite); border-radius: 15px; }
+        .current-status { font-size: 20px; font-weight: 800; color: var(--brand-green); text-transform: uppercase; letter-spacing: 1px; }
+
+        .progress-track { display: flex; justify-content: space-between; position: relative; margin: 40px 0; }
+        .progress-track::before { content: ''; position: absolute; top: 15px; left: 10%; right: 10%; height: 3px; background: var(--grey); z-index: 1; }
+        .progress-line { position: absolute; top: 15px; left: 10%; width: 0%; height: 3px; background: var(--brand-green); z-index: 2; transition: 1.5s ease; }
+
+        .step { z-index: 3; width: 25%; text-align: center; }
+        .dot { width: 35px; height: 35px; background: var(--grey); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; transition: 0.5s; color: #bbb; }
+        .step.active .dot { background: var(--brand-green); color: white; box-shadow: 0 0 15px rgba(46, 125, 50, 0.3); }
+        .step-label { font-size: 11px; font-weight: 700; color: #aaa; text-transform: uppercase; }
+        .step.active .step-label { color: var(--brand-green); }
+
+        /* DETAILS BOX */
+        .order-details { text-align: left; border-top: 1px dashed #ddd; padding-top: 25px; margin-top: 25px; }
+        .detail-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; }
+        .detail-row span:first-child { color: #888; }
+        .detail-row b { color: #333; }
+
+        .error-msg { color: #e74c3c; margin-top: 20px; display: none; }
+        
+        .back-home { margin-top: 40px; display: inline-block; text-decoration: none; color: #bbb; font-size: 13px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 480px) {
+            .track-wrapper { margin: 40px 15px; padding: 30px 15px; }
+            .title { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="track-wrapper">
+        <h1 class="title">Track Order</h1>
+        <p class="sub-title">Enter your Order ID (Example: ORD-12345)</p>
+
+        <div class="search-container">
+            <input type="text" id="order-id-input" placeholder="ORD-XXXXXX">
+            <button class="track-btn" id="search-btn">TRACK</button>
+        </div>
+
+        <div id="error-box" class="error-msg">Order ID nahi mila. Kripya sahi ID daalein!</div>
+
+        <!-- TRACKING RESULT AREA -->
+        <div id="status-area">
+            <div class="status-header">
+                <p style="font-size: 12px; color: #888; margin-bottom: 5px;">CURRENT STATUS</p>
+                <div class="current-status" id="status-text">Processing</div>
+            </div>
+
+            <!-- Visual Progress Bar -->
+            <div class="progress-track">
+                <div class="progress-line" id="progress-bar-line"></div>
+                
+                <div class="step" id="step-placed">
+                    <div class="dot"><i class="fa-solid fa-check"></i></div>
+                    <div class="step-label">Placed</div>
+                </div>
+                <div class="step" id="step-shipped">
+                    <div class="dot"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div class="step-label">Shipped</div>
+                </div>
+                <div class="step" id="step-out">
+                    <div class="dot"><i class="fa-solid fa-house-chimney"></i></div>
+                    <div class="step-label">Out for Delivery</div>
+                </div>
+                <div class="step" id="step-delivered">
+                    <div class="dot"><i class="fa-solid fa-gift"></i></div>
+                    <div class="step-label">Delivered</div>
+                </div>
+            </div>
+
+            <!-- Detailed Info -->
+            <div class="order-details">
+                <div class="detail-row"><span>Order ID:</span> <b id="res-id">---</b></div>
+                <div class="detail-row"><span>Date:</span> <b id="res-date">---</b></div>
+                <div class="detail-row"><span>Total Amount:</span> <b id="res-total" style="color: var(--brand-green); font-size: 18px;">₹0.00</b></div>
+                <div class="detail-row" style="margin-top: 10px;"><span>Items:</span> <b id="res-items" style="text-align: right; max-width: 60%;">---</b></div>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <!-- JS MODULES -->
+    <script type="module">
+        import { db } from "./firebase-config.js";
+        import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const searchBtn = document.getElementById('search-btn');
+        const inputField = document.getElementById('order-id-input');
+        const statusArea = document.getElementById('status-area');
+        const errorBox = document.getElementById('error-box');
+
+        searchBtn.onclick = async () => {
+            const orderId = inputField.value.trim();
+            if(!orderId) { alert("Please enter Order ID"); return; }
+
+            searchBtn.innerText = "WAIT...";
+            searchBtn.disabled = true;
+            statusArea.style.display = 'none';
+            errorBox.style.display = 'none';
+
+            try {
+                const q = query(collection(db, "orders"), where("orderId", "==", orderId));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    errorBox.style.display = 'block';
+                } else {
+                    const data = querySnapshot.docs[0].data();
+                    updateUI(data);
+                }
+            } catch (e) {
+                console.error(e);
+                alert("System Error!");
+            } finally {
+                searchBtn.innerText = "TRACK";
+                searchBtn.disabled = false;
+            }
+        };
+
+        function updateUI(data) {
+            statusArea.style.display = 'block';
+            document.getElementById('status-text').innerText = data.status || "Processing";
+            document.getElementById('res-id').innerText = "#" + data.orderId;
+            document.getElementById('res-date').innerText = data.date;
+            document.getElementById('res-total').innerText = "₹" + data.total + ".00";
+            
+            const itemNames = data.items.map(i => `${i.name} (x${i.qty})`).join(", ");
+            document.getElementById('res-items').innerText = itemNames;
+
+            // Reset Steps
+            const steps = ['step-placed', 'step-shipped', 'step-out', 'step-delivered'];
+            steps.forEach(s => document.getElementById(s).classList.remove('active'));
+            const bar = document.getElementById('progress-bar-line');
+            bar.style.width = '0%';
+
+            // Status Logic
+            const status = data.status.toLowerCase();
+            
+            document.getElementById('step-placed').classList.add('active');
+            
+            if(status === 'shipped' || status === 'out for delivery' || status === 'delivered') {
+                document.getElementById('step-shipped').classList.add('active');
+                bar.style.width = '33%';
+            }
+            if(status === 'out for delivery' || status === 'delivered') {
+                document.getElementById('step-out').classList.add('active');
+                bar.style.width = '66%';
+            }
+            if(status === 'delivered') {
+                document.getElementById('step-delivered').classList.add('active');
+                bar.style.width = '100%';
+            }
+        }
+    </script>
+</body>
+</html>
