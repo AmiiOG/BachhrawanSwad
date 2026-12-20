@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | Bachhrawan Swad</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --brand-green: #2e7d32;
+            --brand-orange: #e67e22;
+            --bg-cream: #fcf8ed;
+            --white: #ffffff;
+            --border: #eee;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg-cream); color: #333; overflow-x: hidden; }
+
+        /* DASHBOARD LAYOUT */
+        .dash-wrapper { display: flex; min-height: 100vh; }
+
+        /* SIDEBAR */
+        .dash-sidebar { 
+            flex: 0 0 280px; background: var(--white); 
+            padding: 40px 20px; border-right: 1px solid var(--border); 
+            transition: 0.3s;
+        }
+        .user-profile-header { text-align: center; margin-bottom: 35px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+        
+        .pic-box { 
+            width: 100px; height: 100px; margin: 0 auto 15px; position: relative; 
+            border-radius: 50%; border: 3px solid var(--brand-green); padding: 3px;
+        }
+        .pic-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .edit-pic { 
+            position: absolute; bottom: 0; right: 0; background: var(--brand-orange); 
+            color: white; width: 30px; height: 30px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid white; font-size: 12px;
+        }
+
+        .nav-item { 
+            padding: 14px 18px; border-radius: 12px; cursor: pointer; font-weight: 500; color: #555; 
+            display: flex; align-items: center; gap: 15px; transition: 0.3s; margin-bottom: 8px;
+        }
+        .nav-item i { width: 20px; font-size: 18px; }
+        .nav-item:hover, .nav-item.active { background: #f0f7f0; color: var(--brand-green); }
+
+        /* CONTENT AREA */
+        .dash-content { flex: 1; padding: 50px; background: var(--white); }
+        .tab-panel { display: none; max-width: 800px; animation: fadeInUp 0.4s ease; }
+        .tab-panel.active { display: block; }
+
+        /* WALLET CARD */
+        .wallet-card { 
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); 
+            border-radius: 25px; padding: 35px; color: white; margin-bottom: 30px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .bal-amt { font-size: 42px; font-weight: 800; color: #f39c12; margin: 10px 0; }
+
+        /* LIST CARDS */
+        .item-row { 
+            background: var(--white); border: 1px solid var(--border); 
+            padding: 18px; border-radius: 15px; margin-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-left: 5px solid #ddd;
+        }
+        .status-badge { padding: 4px 12px; border-radius: 50px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+        .st-paid { background: #e8f5e9; color: #2e7d32; }
+        .st-pending { background: #fff3e0; color: #e67e22; }
+
+        /* MOBILE HEADER */
+        .mobile-bar { 
+            display: none; background: #fff; padding: 15px 20px; 
+            border-bottom: 1px solid #eee; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .dash-sidebar { position: fixed; left: -100%; top: 0; z-index: 1000; height: 100%; width: 280px; }
+            .dash-sidebar.open { left: 0; }
+            .mobile-bar { display: flex; }
+            .dash-content { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="mobile-bar">
+        <i class="fa-solid fa-bars-staggered" onclick="toggleSide()" style="font-size: 22px; cursor: pointer;"></i>
+        <div style="font-family: 'Cinzel'; font-weight: 900; color: var(--brand-green);">DASHBOARD</div>
+        <i class="fa-solid fa-house" onclick="location.href='index.html'"></i>
+    </div>
+
+    <div class="dash-wrapper">
+        <!-- Sidebar -->
+        <nav class="dash-sidebar" id="sidebar">
+            <div class="user-profile-header">
+                <div class="pic-box">
+                    <img id="user-pic" src="https://cdn-icons-png.flaticon.com/512/149/149071.png"/>
+                    <label class="edit-pic" for="upload-pic"><i class="fa-solid fa-camera"></i></label>
+                    <input type="file" id="upload-pic" hidden accept="image/*" onchange="previewImg(this)"/>
+                </div>
+                <h3 id="user-name-side" style="font-size: 18px;">नमस्ते!</h3>
+                <p id="user-id-side" style="font-size: 11px; color: var(--brand-orange); font-weight: 700; margin-top: 5px;"></p>
+            </div>
+
+            <div class="dash-nav">
+                <div class="nav-item active" onclick="showTab('profile', this)"><i class="fa-solid fa-user-circle"></i> My Profile</div>
+                <div class="nav-item" onclick="showTab('wallet', this)"><i class="fa-solid fa-wallet"></i> Swad Wallet</div>
+                <div class="nav-item" onclick="showTab('tokens', this)"><i class="fa-solid fa-ticket"></i> My Tokens</div>
+                <div class="nav-item" onclick="showTab('orders', this)"><i class="fa-solid fa-box-open"></i> Product Orders</div>
+                <div class="nav-item" style="color: #e74c3c; margin-top: 30px;" onclick="handleLogout()"><i class="fa-solid fa-power-off"></i> Sign Out</div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dash-content">
+            
+            <!-- PROFILE TAB -->
+            <section id="tab-profile" class="tab-panel active">
+                <h2 style="font-family: 'Cinzel'; margin-bottom: 25px;">Profile Settings</h2>
+                <div style="max-width: 450px;">
+                    <label style="font-size: 12px; font-weight: 700; color: #888;">FULL NAME</label>
+                    <input type="text" id="name-in" style="width:100%; padding:14px; margin:8px 0 20px; border:1px solid #ddd; border-radius:12px; font-family: inherit;">
+                    
+                    <label style="font-size: 12px; font-weight: 700; color: #888;">PHONE NUMBER</label>
+                    <input type="tel" id="phone-in" style="width:100%; padding:14px; margin:8px 0 20px; border:1px solid #ddd; border-radius:12px;">
+                    
+                    <label style="font-size: 12px; font-weight: 700; color: #888;">EMAIL ID</label>
+                    <input type="text" id="email-view" readonly style="width:100%; padding:14px; margin:8px 0 30px; border:1px solid #eee; background: #f9f9f9; border-radius:12px; color: #aaa;">
+                    
+                    <button onclick="updateProfile()" style="width:100%; padding:15px; background: var(--brand-green); color: white; border: none; border-radius: 50px; font-weight: 700; cursor: pointer;">Save Changes</button>
+                </div>
+            </section>
+
+            <!-- WALLET TAB -->
+            <section id="tab-wallet" class="tab-panel">
+                <h2 style="font-family: 'Cinzel'; margin-bottom: 25px;">Swad Wallet</h2>
+                <div class="wallet-card">
+                    <p style="font-size: 12px; opacity: 0.8; letter-spacing: 1px;">AVAILABLE BALANCE</p>
+                    <div class="bal-amt">₹<span id="bal-val">0.00</span></div>
+                    <p style="font-size: 11px; margin-top: 10px;">User ID: <span id="uid-val">---</span></p>
+                </div>
+                <button onclick="location.href='wallet-recharge.html'" style="width:100%; max-width: 400px; padding: 16px; background: var(--brand-orange); color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">+ Add Money / Recharge</button>
+            </section>
+
+            <!-- TOKENS TAB -->
+            <section id="tab-tokens" class="tab-panel">
+                <h2 style="font-family: 'Cinzel'; margin-bottom: 25px;">My Local Tokens</h2>
+                <div id="token-list-container">
+                    <!-- Dynamic Tokens will load here -->
+                    <p style="color: #999; text-align: center; padding: 40px;">No tokens found.</p>
+                </div>
+            </section>
+
+            <!-- ORDERS TAB -->
+            <section id="tab-orders" class="tab-panel">
+                <h2 style="font-family: 'Cinzel'; margin-bottom: 25px;">Recent Orders</h2>
+                <div id="order-list-container">
+                    <!-- Dynamic Orders will load here -->
+                    <p style="color: #999; text-align: center; padding: 40px;">No orders found.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JS MODULES -->
+    <script type="module">
+        import { auth, db } from "./firebase-config.js";
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { doc, getDoc, updateDoc, setDoc, collection, query, where, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        let currentUID = null;
+
+        // 1. AUTH CHECK
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUID = user.uid;
+                loadUserData(user);
+                loadWallet(user.uid);
+                loadHistory("daily_tokens", "token-list-container", "userId");
+                loadHistory("orders", "order-list-container", "userId");
+            } else {
+                location.href = "auth.html";
+            }
+        });
+
+        // 2. LOAD USER PROFILE
+        async function loadUserData(user) {
+            const docSnap = await getDoc(doc(db, "users", user.uid));
+            const data = docSnap.exists() ? docSnap.data() : {};
+            
+            // Smart ID Logic
+            const uName = (data.name || user.displayName || "GUEST").substring(0,3).toUpperCase();
+            const uPhone = (data.phone || "0000").slice(-4);
+            const smartID = `BS-${uName}-${uPhone}`;
+
+            document.getElementById('user-name-side').innerText = data.name || "Bachhrawan User";
+            document.getElementById('user-id-side').innerText = "ID: " + smartID;
+            document.getElementById('uid-val').innerText = smartID;
+            document.getElementById('user-pic').src = data.photoURL || "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+            
+            document.getElementById('name-in').value = data.name || "";
+            document.getElementById('phone-in').value = data.phone || "";
+            document.getElementById('email-view').value = user.email || "Phone Login";
+        }
+
+        // 3. REAL-TIME WALLET
+        function loadWallet(uid) {
+            onSnapshot(doc(db, "swad_wallets", uid), (doc) => {
+                if(doc.exists()) {
+                    document.getElementById('bal-val').innerText = doc.data().balance.toFixed(2);
+                }
+            });
+        }
+
+        // 4. LOAD HISTORY (Tokens & Orders)
+        function loadHistory(colName, containerId, field) {
+            const q = query(collection(db, colName), where(field, "==", currentUID), orderBy("timestamp", "desc"));
+            onSnapshot(q, (snapshot) => {
+                const container = document.getElementById(containerId);
+                container.innerHTML = "";
+                if(snapshot.empty) { container.innerHTML = "<p style='text-align:center;color:#999;padding:20px;'>Kucch nahi mila.</p>"; return; }
+                
+                snapshot.forEach(d => {
+                    const data = d.data();
+                    const statusClass = data.status === 'Paid' ? 'st-paid' : 'st-pending';
+                    container.innerHTML += `
+                        <div class="item-row" style="border-left-color: ${data.status === 'Paid' ? '#2e7d32' : '#e67e22'}">
+                            <div>
+                                <b style="font-size: 16px;">#${data.token || data.orderId}</b><br>
+                                <small style="color:#888;">${data.date || 'Recent'}</small>
+                            </div>
+                            <div style="text-align:right">
+                                <div style="font-weight:700;">₹${data.amount || data.total}</div>
+                                <span class="status-badge ${statusClass}">${data.status}</span>
+                            </div>
+                        </div>`;
+                });
+            });
+        }
+
+        // 5. UPDATE PROFILE
+        window.updateProfile = async () => {
+            const name = document.getElementById('name-in').value;
+            const phone = document.getElementById('phone-in').value;
+            await setDoc(doc(db, "users", currentUID), { name, phone }, { merge: true });
+            alert("Profile Updated! ✅");
+        };
+
+        // 6. PHOTO PREVIEW & UPLOAD
+        window.previewImg = (input) => {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    const base64 = e.target.result;
+                    document.getElementById('user-pic').src = base64;
+                    await updateDoc(doc(db, "users", currentUID), { photoURL: base64 });
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        };
+
+        // UI HELPERS
+        window.showTab = (name, el) => {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('tab-' + name).classList.add('active');
+            el.classList.add('active');
+            if(window.innerWidth <= 768) toggleSide(); // Close sidebar on mobile after selection
+        };
+
+        window.toggleSide = () => document.getElementById('sidebar').classList.toggle('open');
+        window.handleLogout = () => signOut(auth).then(() => location.href = "index.html");
+
+    </script>
+</body>
+</html>
