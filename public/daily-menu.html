@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Special Menu | Bachhrawan Swad</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --primary: #e67e22;
+            --secondary: #2e7d32;
+            --dark: #3e3026;
+            --bg: #fcf8ed;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--dark); }
+
+        .menu-wrapper { max-width: 800px; margin: 0 auto; padding: 60px 20px; text-align: center; }
+
+        /* HEADER */
+        .menu-header { margin-bottom: 50px; }
+        .menu-header h1 { font-family: 'Cinzel'; font-size: clamp(30px, 6vw, 45px); color: var(--primary); text-transform: uppercase; margin-bottom: 10px; }
+        .menu-date { font-size: 14px; color: #888; font-weight: 600; letter-spacing: 1px; }
+
+        /* CATEGORY TITLE */
+        .category-header { 
+            background: var(--dark); color: #fff; padding: 10px 25px; 
+            border-radius: 50px; display: inline-block; margin: 40px 0 20px; 
+            font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        /* MENU ITEM CARD */
+        .menu-item { 
+            background: #fff; padding: 20px; border-radius: 20px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 15px; text-align: left; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border-left: 6px solid var(--primary);
+            transition: 0.3s;
+        }
+        .menu-item:hover { transform: scale(1.02); box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+
+        .item-details h3 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 5px; }
+        .item-details p { font-size: 13px; color: #777; font-style: italic; }
+        
+        .item-price { font-size: 20px; font-weight: 800; color: var(--secondary); min-width: 90px; text-align: right; }
+
+        /* LOADING SPINNER */
+        .loader-box { padding: 100px 0; font-size: 18px; color: #aaa; }
+        .loader-box i { font-size: 40px; color: var(--primary); margin-bottom: 15px; }
+
+        /* ORDER BUTTON */
+        .order-btn-float {
+            position: fixed; bottom: 30px; right: 30px; 
+            background: #25d366; color: white; padding: 15px 30px; 
+            border-radius: 50px; font-weight: 800; text-decoration: none;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            display: flex; align-items: center; gap: 10px; z-index: 1000;
+            transition: 0.3s;
+        }
+        .order-btn-float:hover { transform: translateY(-5px); background: #128c7e; }
+
+        @media (max-width: 600px) {
+            .menu-item { padding: 15px; }
+            .item-details h3 { font-size: 16px; }
+            .item-price { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-wrapper">
+        <div class="menu-header">
+            <p style="color: var(--secondary); font-weight: 800; letter-spacing: 2px;">HANDCRAFTED TASTE</p>
+            <h1>Special Menu</h1>
+            <div class="menu-date" id="today-date">---</div>
+        </div>
+
+        <div id="menu-loading" class="loader-box">
+            <i class="fa-solid fa-utensils fa-spin"></i><br>
+            Preparing Today's Delights...
+        </div>
+
+        <div id="menu-container">
+            <!-- Data from Google Sheets will load here -->
+        </div>
+
+        <div style="margin-top: 60px; opacity: 0.5; font-size: 12px;">
+            <p>* Prices are inclusive of all taxes.</p>
+            <p>* Freshly prepared in our hygienic village kitchen.</p>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Order -->
+    <a href="https://wa.me/919140743445" class="order-btn-float" id="wa-link">
+        <i class="fa-brands fa-whatsapp" style="font-size: 24px;"></i> ORDER ON WHATSAPP
+    </a>
+
+    <script type="module">
+        import { scriptURL } from "./firebase-config.js";
+
+        // Set Real-time Date
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('today-date').innerText = new Date().toLocaleDateString('en-IN', dateOptions);
+
+        // Fetch Data from Google Sheet
+        async function fetchMenu() {
+            const container = document.getElementById('menu-container');
+            const loader = document.getElementById('menu-loading');
+
+            try {
+                // IMPORTANT: scriptURL comes from firebase-config.js
+                const response = await fetch(scriptURL);
+                const data = await response.json();
+
+                loader.style.display = 'none';
+                container.innerHTML = '';
+
+                // Group by Category
+                const groups = {};
+                data.forEach(item => {
+                    if (!groups[item.category]) groups[item.category] = [];
+                    groups[item.category].push(item);
+                });
+
+                // Generate HTML
+                for (const [category, items] of Object.entries(groups)) {
+                    // Category Header
+                    container.innerHTML += `<div class="category-header">${category}</div>`;
+                    
+                    // Items
+                    items.forEach(item => {
+                        container.innerHTML += `
+                            <div class="menu-item">
+                                <div class="item-details">
+                                    <h3>${item.name}</h3>
+                                    <p>${item.desc}</p>
+                                </div>
+                                <div class="item-price">₹${item.price}</div>
+                            </div>
+                        `;
+                    });
+                }
+
+                // Update WhatsApp Link with Menu Context
+                const waLink = document.getElementById('wa-link');
+                const menuUrl = window.location.href;
+                waLink.href = `https://wa.me/919140743445?text=Namaste Bachhrawan Swad! 🙏%0AMujhe aaj ke *Special Menu* se kuch order karna hai.%0A%0AMenu Link: ${menuUrl}`;
+
+            } catch (error) {
+                console.error("Menu Fetch Error:", error);
+                loader.innerHTML = `<p style="color:red;">Menu load nahi ho paya. Kripya refresh karein!</p>`;
+            }
+        }
+
+        fetchMenu();
+    </script>
+</body>
+</html>
