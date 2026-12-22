@@ -90,9 +90,74 @@
             .mobile-bar { display: flex; }
             .dash-content { padding: 25px; }
         }
+
+        /* Dashboard Top Header & Footer Alignment */
+.dash-top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #ffffff;
+    border-bottom: 1px solid #ebdccb;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+}
+
+.back-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #d35400;
+    background: #fbf7ee;
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1px solid #ebdccb;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.back-home-link:hover {
+    background: #d35400;
+    color: #ffffff;
+}
+
+/* Dashboard container ko header ke niche shift karo taaki dabe na */
+.dash-wrapper, .dash-container {
+    margin-top: 70px !important;
+    min-height: calc(100vh - 150px) !important;
+}
+
+/* Dashboard Bottom Footer */
+.dash-site-footer {
+    background: #231812;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 12px;
+    border-top: 3px solid #c59b27;
+}
     </style>
 </head>
 <body>
+
+    <!-- DASHBOARD TOP HEADER WITH BACK BUTTON -->
+<header class="dash-top-bar">
+    <a href="index.html" class="back-home-link">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+    </a>
+    <div style="font-family:'Cinzel', serif; font-weight:900; font-size:18px; color:#231812;">
+        BACHHRAWAN SWAD
+    </div>
+    <a href="cart.html" style="font-size:18px; color:#231812; text-decoration:none;">
+        <i class="fa-solid fa-bag-shopping"></i>
+    </a>
+</header>
 
     <!-- Mobile Navigation Bar -->
     <div class="mobile-bar">
@@ -285,5 +350,11 @@
         window.handleLogout = () => signOut(auth).then(() => location.href = "index.html");
 
     </script>
+
+    <!-- DASHBOARD FOOTER -->
+<footer class="dash-site-footer">
+    <p style="font-weight:700; margin-bottom:5px;">Bachhrawan Swad</p>
+    <p style="opacity:0.6;">© 2026 Bachhrawan Swad. All Rights Reserved. Pure & Traditional Delights.</p>
+</footer>
 </body>
 </html>
