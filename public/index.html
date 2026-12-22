@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bachhrawan Swad | Pure & Traditional Delights</title>
+
+    <!-- Favicon: Yahan apna logo image link daal do -->
+<link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_0C_Y6X0fG6zR5iS3y_f-eN_9D7U5k2_mS6D4_w0E4j_o1_o_m-2k/s1600/logo.png">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1145,6 +1149,62 @@
                 border-radius: 24px;
             }
         }
+
+
+        /* --- WHAT'S ON YOUR MIND: PERFECT CENTER FIX --- */
+.category-section {
+    text-align: center !important;
+    width: 100% !important;
+    padding: 50px 20px !important;
+}
+
+.category-section .section-header, 
+.category-section .section-title,
+.category-section .section-eyebrow {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block !important;
+}
+
+.category-scroll-container, .cat-scroll {
+    display: flex !important;
+    justify-content: center !important; /* PC aur Mobile dono pe center */
+    align-items: center !important;
+    flex-wrap: wrap !important; /* Screen ke hisaab se wrap hoke center rahenge */
+    gap: 25px !important;
+    max-width: 1100px !important;
+    margin: 30px auto 0 auto !important;
+    padding: 0 !important;
+}
+
+.cat-card-pill, .cat-item {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 105px !important;
+}
+
+.cat-avatar, .cat-img {
+    margin: 0 auto 10px auto !important;
+}
+
+@media (max-width: 768px) {
+    .category-scroll-container, .cat-scroll {
+        gap: 15px !important;
+    }
+    .cat-card-pill, .cat-item {
+        width: 80px !important;
+    }
+    .cat-avatar, .cat-img {
+        width: 70px !important;
+        height: 70px !important;
+    }
+    .cat-label, .cat-name {
+        font-size: 12px !important;
+    }
+} 
     </style>
 </head>
 <body>
@@ -1158,7 +1218,9 @@
                         <i class="fa-solid fa-bars-staggered"></i>
                     </button>
                     <a href="index.html" class="brand-logo">
-                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_0C_Y6X0fG6zR5iS3y_f-eN_9D7U5k2_mS6D4_w0E4j_o1_o_m-2k/s1600/logo.png" alt="Bachhrawan Swad" class="brand-logo-img">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_0C_Y6X0fG6zR5iS3y_f-eN_9D7U5k2_mS6D4_w0E4j_o1_o_m-2k/s1600/logo.png" 
+     alt="Bachhrawan Swad" 
+     style="height: 48px; width: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #d35400;">
                         <div class="brand-logo-text">
                             बछरावाँ स्वाद
                             <span>PURE & FRESH</span>
@@ -1351,7 +1413,7 @@
                     </div>
                     <div class="cat-card-pill">
                         <div class="cat-avatar">
-                            <img src="https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=200" alt="Namkeen">
+                           <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=200" alt="Kulhad Chai">
                         </div>
                         <div class="cat-label">Namak Pare</div>
                     </div>
