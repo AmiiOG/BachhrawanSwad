@@ -127,13 +127,14 @@
       <h1>Login ho gaya</h1>
       <p class="sub">Admin pehchan liya gaya:</p>
       <p class="who" id="who"></p>
-      <p class="msg ok">Counter panel agla step me jud jayega.</p>
+      <p class="msg ok">Counter panel kholne ke liye neeche click karein.</p>
+      <button class="go" id="open-admin" type="button" style="margin-top:10px">Admin Panel Kholein</button>
       <button class="out" id="logout" type="button">Logout karein</button>
     </section>
   </main>
 
   <script type="module">
-    import { adminLogin, isAdmin, currentUserOnce, logout } from "/js/auth.js";
+    import { adminLogin, isAdmin, currentUserOnce, logout } from "./auth.js";
 
     const $ = (id) => document.getElementById(id);
     const form = $("login-form");
@@ -141,11 +142,11 @@
     const btn = $("btn");
     const done = $("done");
 
-    // ?next=/admin/... sirf apni site ke andar ke raste par jaane do (open redirect se bachav)
+    // ?next=/... sirf apni site ke andar ke raste par jaane do (open redirect se bachav)
     function safeNext() {
       const n = new URLSearchParams(location.search).get("next");
       if (!n || !n.startsWith("/") || n.startsWith("//")) return null;
-      if (n.startsWith("/admin/login")) return null;
+      if (n.startsWith("/login") || n.startsWith("/admin/login")) return null;
       return n;
     }
 
@@ -156,6 +157,10 @@
       done.hidden = false;
       $("who").textContent = user.email || user.uid;
     }
+
+    $("open-admin").addEventListener("click", () => {
+      location.href = "/master-admin";
+    });
 
     const ERRORS = {
       "auth/invalid-credential": "Email ya password galat hai.",

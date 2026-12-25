@@ -103,6 +103,7 @@
 
     <script type="module">
         import { scriptURL } from "./firebase-config.js";
+        import { esc, whatsappLink } from "./utils.js";
 
         // Set Real-time Date
         const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
@@ -131,17 +132,17 @@
                 // Generate HTML
                 for (const [category, items] of Object.entries(groups)) {
                     // Category Header
-                    container.innerHTML += `<div class="category-header">${category}</div>`;
+                    container.innerHTML += `<div class="category-header">${esc(category)}</div>`;
                     
                     // Items
                     items.forEach(item => {
                         container.innerHTML += `
                             <div class="menu-item">
                                 <div class="item-details">
-                                    <h3>${item.name}</h3>
-                                    <p>${item.desc}</p>
+                                    <h3>${esc(item.name)}</h3>
+                                    <p>${esc(item.desc)}</p>
                                 </div>
-                                <div class="item-price">₹${item.price}</div>
+                                <div class="item-price">₹${esc(item.price)}</div>
                             </div>
                         `;
                     });
@@ -150,7 +151,10 @@
                 // Update WhatsApp Link with Menu Context
                 const waLink = document.getElementById('wa-link');
                 const menuUrl = window.location.href;
-                waLink.href = `https://wa.me/919140743445?text=Namaste Bachhrawan Swad! 🙏%0AMujhe aaj ke *Special Menu* se kuch order karna hai.%0A%0AMenu Link: ${menuUrl}`;
+                waLink.href = whatsappLink(
+                    "919140743445",
+                    `Namaste Bachhrawan Swad! 🙏\nMujhe aaj ke *Special Menu* se kuch order karna hai.\n\nMenu Link: ${menuUrl}`
+                );
 
             } catch (error) {
                 console.error("Menu Fetch Error:", error);

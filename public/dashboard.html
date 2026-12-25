@@ -74,21 +74,92 @@
         .st-paid { background: #e8f5e9; color: #2e7d32; }
         .st-pending { background: #fff3e0; color: #e67e22; }
 
-        /* MOBILE HEADER */
-        .mobile-bar { 
-            display: none; background: #fff; padding: 15px 20px; 
-            border-bottom: 1px solid #eee; justify-content: space-between; align-items: center;
-            position: sticky; top: 0; z-index: 100;
+        /* MOBILE SIDEBAR OVERLAY & CONTROLS (MATCHING HOMEPAGE) */
+        .dash-hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: #231812;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
         }
+        .dash-hamburger-btn:hover {
+            background: rgba(0,0,0,0.04);
+            color: var(--brand-orange);
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 12, 8, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 99998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar-mobile-head {
+            display: none;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sidebar-close {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: #231812;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .sidebar-close:hover {
+            background: #f5ebe0;
+            color: var(--brand-orange);
+        }
+        .mobile-home-item { display: none; }
 
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
         /* RESPONSIVE */
         @media (max-width: 768px) {
-            .dash-sidebar { position: fixed; left: -100%; top: 0; z-index: 1000; height: 100%; width: 280px; }
+            .dash-hamburger-btn { display: flex; }
+            .back-home-link { display: none; }
+            .sidebar-mobile-head { display: flex; }
+            .mobile-home-item { display: flex; }
+            .dash-sidebar {
+                position: fixed;
+                left: -320px;
+                top: 0;
+                z-index: 99999;
+                height: 100%;
+                width: 300px;
+                max-width: 85vw;
+                padding: 20px;
+                box-shadow: 10px 0 35px rgba(0, 0, 0, 0.15);
+                overflow-y: auto;
+                transition: left 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
             .dash-sidebar.open { left: 0; }
-            .mobile-bar { display: flex; }
-            .dash-content { padding: 25px; }
+            .dash-content { padding: 25px 20px; }
         }
 
         /* Dashboard Top Header & Footer Alignment */
@@ -146,29 +217,38 @@
 </head>
 <body>
 
-    <!-- DASHBOARD TOP HEADER WITH BACK BUTTON -->
+    <!-- DASHBOARD TOP HEADER WITH BACK BUTTON & MOBILE MENU -->
 <header class="dash-top-bar">
-    <a href="index.html" class="back-home-link">
-        <i class="fa-solid fa-arrow-left"></i> Back to Home
-    </a>
+    <div style="display:flex; align-items:center; gap:10px;">
+        <button class="dash-hamburger-btn" type="button" onclick="toggleSide()" aria-label="Open Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="index.html" class="back-home-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </a>
+    </div>
     <div style="font-family:'Cinzel', serif; font-weight:900; font-size:18px; color:#231812;">
         BACHHRAWAN SWAD
     </div>
-    <a href="cart.html" style="font-size:18px; color:#231812; text-decoration:none;">
+    <a href="cart.html" style="font-size:18px; color:#231812; text-decoration:none;" aria-label="Cart">
         <i class="fa-solid fa-bag-shopping"></i>
     </a>
 </header>
 
-    <!-- Mobile Navigation Bar -->
-    <div class="mobile-bar">
-        <i class="fa-solid fa-bars-staggered" onclick="toggleSide()" style="font-size: 22px; cursor: pointer;"></i>
-        <div style="font-family: 'Cinzel'; font-weight: 900; color: var(--brand-green);">DASHBOARD</div>
-        <i class="fa-solid fa-house" onclick="location.href='index.html'"></i>
-    </div>
+    <!-- OFF-CANVAS OVERLAY (MOBILE) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSide(false)"></div>
 
     <div class="dash-wrapper">
         <!-- Sidebar -->
         <nav class="dash-sidebar" id="sidebar">
+            <div class="sidebar-mobile-head">
+                <div style="font-family:'Cinzel', serif; font-weight:900; color:var(--brand-orange); font-size:17px;">
+                    BACHHRAWAN SWAD
+                </div>
+                <button class="sidebar-close" type="button" onclick="toggleSide(false)" aria-label="Close Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
             <div class="user-profile-header">
                 <div class="pic-box">
                     <img id="user-pic" src="https://cdn-icons-png.flaticon.com/512/149/149071.png"/>
@@ -184,6 +264,7 @@
                 <div class="nav-item" onclick="showTab('wallet', this)"><i class="fa-solid fa-wallet"></i> Swad Wallet</div>
                 <div class="nav-item" onclick="showTab('tokens', this)"><i class="fa-solid fa-ticket"></i> My Tokens</div>
                 <div class="nav-item" onclick="showTab('orders', this)"><i class="fa-solid fa-box-open"></i> Product Orders</div>
+                <a class="nav-item mobile-home-item" href="index.html" style="text-decoration:none;"><i class="fa-solid fa-house"></i> Back to Home</a>
                 <div class="nav-item" style="color: #e74c3c; margin-top: 30px;" onclick="handleLogout()"><i class="fa-solid fa-power-off"></i> Sign Out</div>
             </div>
         </nav>
@@ -243,6 +324,7 @@
     <!-- JS MODULES -->
     <script type="module">
         import { auth, db } from "./firebase-config.js";
+        import { esc } from "./utils.js";
         import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
         import { doc, getDoc, updateDoc, setDoc, collection, query, where, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
@@ -304,12 +386,12 @@
                     container.innerHTML += `
                         <div class="item-row" style="border-left-color: ${data.status === 'Paid' ? '#2e7d32' : '#e67e22'}">
                             <div>
-                                <b style="font-size: 16px;">#${data.token || data.orderId}</b><br>
-                                <small style="color:#888;">${data.date || 'Recent'}</small>
+                                <b style="font-size: 16px;">#${esc(data.token || data.orderId)}</b><br>
+                                <small style="color:#888;">${esc(data.date || 'Recent')}</small>
                             </div>
                             <div style="text-align:right">
-                                <div style="font-weight:700;">₹${data.amount || data.total}</div>
-                                <span class="status-badge ${statusClass}">${data.status}</span>
+                                <div style="font-weight:700;">₹${esc(data.amount || data.total)}</div>
+                                <span class="status-badge ${statusClass}">${esc(data.status)}</span>
                             </div>
                         </div>`;
                 });
@@ -343,10 +425,21 @@
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             document.getElementById('tab-' + name).classList.add('active');
             el.classList.add('active');
-            if(window.innerWidth <= 768) toggleSide(); // Close sidebar on mobile after selection
+            if (window.innerWidth <= 768) toggleSide(false); // Close sidebar on mobile after selection
         };
 
-        window.toggleSide = () => document.getElementById('sidebar').classList.toggle('open');
+        window.toggleSide = (forceOpen) => {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const open = typeof forceOpen === 'boolean' ? forceOpen : !sidebar.classList.contains('open');
+            sidebar.classList.toggle('open', open);
+            overlay.classList.toggle('active', open);
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleSide(false);
+        });
+
         window.handleLogout = () => signOut(auth).then(() => location.href = "index.html");
 
     </script>

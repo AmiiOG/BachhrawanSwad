@@ -3,7 +3,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebas
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-const firebaseConfig = {
+export const firebaseConfig = {
     apiKey: "AIzaSyCwRty43MIDS2T1BjyVbSP2rwJf7dL-Zdk",
     authDomain: "bachhrawan-swad.firebaseapp.com",
     projectId: "bachhrawan-swad",

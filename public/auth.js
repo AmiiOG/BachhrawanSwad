@@ -27,7 +27,7 @@ export async function isAdmin(uid) {
 }
 
 // Customer pages ke liye: login nahi hai to login page par bhejo.
-export async function requireLogin(loginUrl = "/login") {
+export async function requireLogin(loginUrl = "/auth") {
   const user = await currentUserOnce();
   if (!user) {
     location.replace(loginUrl + "?next=" + encodeURIComponent(location.pathname));
@@ -37,7 +37,7 @@ export async function requireLogin(loginUrl = "/login") {
 }
 
 // Admin pages ke liye: admin nahi hai to admin login par bhejo.
-export async function requireAdmin(loginUrl = "/admin/login") {
+export async function requireAdmin(loginUrl = "/login") {
   const user = await currentUserOnce();
   if (!user || !(await isAdmin(user.uid))) {
     location.replace(loginUrl + "?next=" + encodeURIComponent(location.pathname));

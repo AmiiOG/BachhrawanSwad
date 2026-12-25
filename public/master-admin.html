@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Master Admin | Control Panel</title>
     
     <!-- Fonts & Icons -->
@@ -51,14 +52,12 @@
 </head>
 <body>
 
-    <!-- Lock Screen -->
+    <!-- Auth Check Overlay -->
     <div id="lock-screen">
         <div class="pin-box">
             <i class="fa-solid fa-shield-halved" style="font-size: 50px; color: var(--green); margin-bottom: 20px;"></i>
-            <h2 style="margin: 0 0 10px;">Security Lock</h2>
-            <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Papa, kripya apna PIN daalein</p>
-            <input type="password" id="admin-pin" class="pin-input" maxlength="4" placeholder="****">
-            <button class="btn-unlock" onclick="unlock()">UNLOCK PANEL</button>
+            <h2 style="margin: 0 0 10px;">Checking Admin Access...</h2>
+            <p style="color: #888; font-size: 14px; margin: 0;">Kripya intezar karein</p>
         </div>
     </div>
 
@@ -69,7 +68,7 @@
                 <h1 style="margin:0; font-size:24px; color:var(--orange);">Bachhrawan Admin</h1>
                 <small id="live-time" style="color:#666;"></small>
             </div>
-            <button onclick="logout()" style="background:none; border:1px solid #333; color:#888; padding:8px 15px; border-radius:50px; cursor:pointer;">Logout</button>
+            <button id="logout-btn" style="background:none; border:1px solid #333; color:#888; padding:8px 15px; border-radius:50px; cursor:pointer;">Logout</button>
         </header>
 
         <div class="tab-btn-container">
@@ -97,108 +96,157 @@
     <audio id="notif-sound" src="https://assets.mixkit.co/active_storage/sfx/571/571-preview.mp3" preload="auto"></audio>
 
     <script type="module">
-        import { db } from "./firebase-config.js";
+        import { db } from "./firebase.js";
+        import { requireAdmin, logout } from "./auth.js";
+        import { esc } from "./utils.js";
         import { collection, query, orderBy, onSnapshot, doc, updateDoc, getDoc, setDoc, serverTimestamp, deleteDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-        // --- SECURITY ---
-        window.unlock = () => {
-            const pin = document.getElementById('admin-pin').value;
-            if(pin === "8363") { // AAPKA PIN
-                document.getElementById('lock-screen').style.display = 'none';
-                document.getElementById('main-admin').style.display = 'block';
-                sessionStorage.setItem('admin_auth', 'true');
-            } else { alert("Galat PIN!"); }
-        };
+        // --- SECURITY: Firebase Auth + admins/{uid} check ---
+        const adminUser = await requireAdmin("/login");
+        if (adminUser) {
+            document.getElementById('lock-screen').style.display = 'none';
+            document.getElementById('main-admin').style.display = 'block';
+            startListeners();
+        }
 
-        window.logout = () => { sessionStorage.clear(); location.reload(); };
-        if(sessionStorage.getItem('admin_auth') === 'true') { unlock(); }
+        document.getElementById('logout-btn').addEventListener('click', async () => {
+            await logout();
+            location.replace("/login");
+        });
 
-        // --- WALLET LOGIC ---
-        onSnapshot(query(collection(db, "wallet_requests"), orderBy("timestamp", "desc")), (snap) => {
-            const list = document.getElementById('wallet-list');
-            list.innerHTML = "";
-            snap.forEach(d => {
-                const data = d.data();
-                if(data.status === 'pending') {
-                    list.innerHTML += `
-                    <div class="admin-card" style="border-left-color: var(--orange)">
-                        <div class="card-info">
-                            <b>₹${data.amount}</b>
-                            <small>By: ${data.name} | UTR: ...${data.utrLast4}</small>
-                        </div>
-                        <button class="btn-action btn-approve" onclick="approveWallet('${d.id}', '${data.custId}', ${data.amount}, ${data.reward}, '${data.name}')">APPROVE</button>
-                    </div>`;
+        function startListeners() {
+            // --- WALLET LOGIC ---
+            onSnapshot(query(collection(db, "wallet_requests"), orderBy("timestamp", "desc")), (snap) => {
+                const list = document.getElementById('wallet-list');
+                list.innerHTML = "";
+                snap.forEach(d => {
+                    const data = d.data();
+                    if (data.status === 'pending') {
+                        const card = document.createElement('div');
+                        card.className = 'admin-card';
+                        card.style.borderLeftColor = 'var(--orange)';
+                        card.innerHTML = `
+                            <div class="card-info">
+                                <b>₹${esc(data.amount)}</b>
+                                <small>By: ${esc(data.name)} | UTR: ...${esc(data.utrLast4)}</small>
+                            </div>
+                        `;
+                        const btn = document.createElement('button');
+                        btn.className = 'btn-action btn-approve';
+                        btn.textContent = 'APPROVE';
+                        btn.addEventListener('click', () => {
+                            approveWallet(d.id, data.userId || data.custId, Number(data.amount || 0), Number(data.reward || 0));
+                        });
+                        card.appendChild(btn);
+                        list.appendChild(card);
+                    }
+                });
+                if (!list.children.length) {
+                    list.innerHTML = `<p style="color:#666;">Koi pending request nahi hai.</p>`;
                 }
             });
-        });
 
-        // --- TOKEN LOGIC ---
-        onSnapshot(query(collection(db, "daily_tokens"), orderBy("timestamp", "desc")), (snap) => {
-            const list = document.getElementById('token-list');
-            list.innerHTML = "";
-            snap.forEach(d => {
-                const data = d.data();
-                const isPaid = data.status === 'Paid';
-                list.innerHTML += `
-                <div class="admin-card" style="border-left-color: ${isPaid ? var(--green) : var(--red)}">
-                    <div class="card-info">
-                        <b>#${data.token}</b>
-                        <small>₹${data.amount} | ${data.name}</small>
-                    </div>
-                    <div>
-                        ${!isPaid ? `<button class="btn-action btn-approve" onclick="markTokenPaid('${d.id}')">MARK PAID</button>` : '<span class="badge bg-paid">PAID ✅</span>'}
-                        <button class="btn-action btn-delete" onclick="deleteEntry('daily_tokens', '${d.id}')"><i class="fa-solid fa-trash"></i></button>
-                    </div>
-                </div>`;
-            });
-        });
+            // --- TOKEN LOGIC ---
+            onSnapshot(query(collection(db, "daily_tokens"), orderBy("timestamp", "desc")), (snap) => {
+                const list = document.getElementById('token-list');
+                list.innerHTML = "";
+                snap.forEach(d => {
+                    const data = d.data();
+                    const isPaid = data.status === 'Paid';
+                    const card = document.createElement('div');
+                    card.className = 'admin-card';
+                    card.style.borderLeftColor = isPaid ? 'var(--green)' : 'var(--red)';
+                    card.innerHTML = `
+                        <div class="card-info">
+                            <b>#${esc(data.token)}</b>
+                            <small>₹${esc(data.amount)} | ${esc(data.name)}</small>
+                        </div>
+                    `;
+                    const actions = document.createElement('div');
+                    if (!isPaid) {
+                        const payBtn = document.createElement('button');
+                        payBtn.className = 'btn-action btn-approve';
+                        payBtn.textContent = 'MARK PAID';
+                        payBtn.addEventListener('click', () => markTokenPaid(d.id));
+                        actions.appendChild(payBtn);
+                    } else {
+                        const badge = document.createElement('span');
+                        badge.className = 'badge bg-paid';
+                        badge.textContent = 'PAID ✅';
+                        actions.appendChild(badge);
+                    }
+                    const delBtn = document.createElement('button');
+                    delBtn.className = 'btn-action btn-delete';
+                    delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+                    delBtn.addEventListener('click', () => deleteEntry('daily_tokens', d.id));
+                    actions.appendChild(delBtn);
 
-        // --- ONLINE ORDERS LOGIC ---
-        onSnapshot(query(collection(db, "orders"), orderBy("timestamp", "desc")), (snap) => {
-            const list = document.getElementById('order-list');
-            list.innerHTML = "";
-            snap.forEach(d => {
-                const data = d.data();
-                list.innerHTML += `
-                <div class="admin-card" style="border-left-color: #555">
-                    <div class="card-info">
-                        <b>#${data.orderId}</b>
-                        <small>₹${data.total} | Status: ${data.status}</small>
-                    </div>
-                    <select onchange="updateOrderStatus('${d.id}', this.value)" class="btn-action btn-status">
-                        <option value="">Update Status</option>
-                        <option value="Shipped">Shipped</option>
-                        <option value="Out for Delivery">Out for Delivery</option>
-                        <option value="Delivered">Delivered</option>
-                    </select>
-                </div>`;
+                    card.appendChild(actions);
+                    list.appendChild(card);
+                });
+                if (!list.children.length) {
+                    list.innerHTML = `<p style="color:#666;">Koi token nahi mila.</p>`;
+                }
             });
-        });
+
+            // --- ONLINE ORDERS LOGIC ---
+            onSnapshot(query(collection(db, "orders"), orderBy("timestamp", "desc")), (snap) => {
+                const list = document.getElementById('order-list');
+                list.innerHTML = "";
+                snap.forEach(d => {
+                    const data = d.data();
+                    const card = document.createElement('div');
+                    card.className = 'admin-card';
+                    card.style.borderLeftColor = '#555';
+                    card.innerHTML = `
+                        <div class="card-info">
+                            <b>#${esc(data.orderId)}</b>
+                            <small>₹${esc(data.total)} | Status: ${esc(data.status)}</small>
+                        </div>
+                    `;
+                    const sel = document.createElement('select');
+                    sel.className = 'btn-action btn-status';
+                    ['', 'Shipped', 'Out for Delivery', 'Delivered'].forEach((val) => {
+                        const opt = document.createElement('option');
+                        opt.value = val;
+                        opt.textContent = val || 'Update Status';
+                        sel.appendChild(opt);
+                    });
+                    sel.addEventListener('change', () => updateOrderStatus(d.id, sel.value));
+                    card.appendChild(sel);
+                    list.appendChild(card);
+                });
+                if (!list.children.length) {
+                    list.innerHTML = `<p style="color:#666;">Koi order nahi mila.</p>`;
+                }
+            });
+        }
 
         // --- ACTIONS ---
-        window.approveWallet = async (reqId, custId, amount, reward, name) => {
-            if(!confirm("Receive payment for recharge?")) return;
-            const userRef = doc(db, "swad_wallets", custId);
+        async function approveWallet(reqId, targetUid, amount, reward) {
+            if (!targetUid) { alert("User ID missing hai!"); return; }
+            if (!confirm("Receive payment for recharge?")) return;
+            const userRef = doc(db, "swad_wallets", targetUid);
             const userSnap = await getDoc(userRef);
-            let currentBal = userSnap.exists() ? userSnap.data().balance : 0;
+            const currentBal = userSnap.exists() ? Number(userSnap.data().balance || 0) : 0;
             await updateDoc(doc(db, "wallet_requests", reqId), { status: "approved" });
             await setDoc(userRef, { balance: currentBal + amount + reward, lastUpdate: serverTimestamp() }, { merge: true });
             alert("Wallet Recharge Done!");
-        };
+        }
 
-        window.markTokenPaid = async (id) => {
+        async function markTokenPaid(id) {
             await updateDoc(doc(db, "daily_tokens", id), { status: "Paid" });
-        };
+        }
 
-        window.updateOrderStatus = async (id, newStatus) => {
-            if(!newStatus) return;
+        async function updateOrderStatus(id, newStatus) {
+            if (!newStatus) return;
             await updateDoc(doc(db, "orders", id), { status: newStatus });
             alert("Status Updated!");
-        };
+        }
 
-        window.deleteEntry = async (col, id) => {
-            if(confirm("Delete entry permanently?")) await deleteDoc(doc(db, col, id));
-        };
+        async function deleteEntry(col, id) {
+            if (confirm("Delete entry permanently?")) await deleteDoc(doc(db, col, id));
+        }
 
         window.switchTab = (tab, btn) => {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
