@@ -227,6 +227,21 @@
             background: #fff;
         }
 
+        .header-btn.logged-in {
+            padding: 4px 14px 4px 5px;
+            border-color: var(--brand-green);
+            background: #f5fbf5;
+        }
+
+        .header-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--brand-green);
+            display: block;
+        }
+
         .cart-trigger {
             background: var(--brand-dark);
             color: #fff;
@@ -1111,6 +1126,10 @@
                 padding: 8px 12px;
             }
 
+            .header-btn.logged-in {
+                padding: 3px;
+            }
+
             .hero-section {
                 padding: 30px 0 45px;
             }
@@ -1229,11 +1248,10 @@
                 </div>
 
                 <div class="header-right">
-                    <a href="auth.html" class="header-btn btn-outline">
-                        <i class="fa-regular fa-user"></i> <span>Sign In</span>
-                    </a>
-                    <a href="dashboard.html" class="header-btn btn-outline">
-                        <i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span>
+                    <a href="auth.html" id="header-auth-btn" class="header-btn btn-outline">
+                        <i class="fa-regular fa-user" id="header-auth-icon"></i>
+                        <img id="header-auth-avatar" class="header-avatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile" style="display:none;">
+                        <span id="header-auth-text">Sign In</span>
                     </a>
                     <a href="cart.html" class="cart-trigger">
                         <i class="fa-solid fa-bag-shopping"></i>
@@ -1263,7 +1281,7 @@
             <li><a href="track-order.html"><i class="fa-solid fa-truck-fast"></i> Track Your Order</a></li>
             <li><a href="token.html"><i class="fa-solid fa-ticket"></i> Counter Token</a></li>
             <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> My Bag</a></li>
-            <li><a href="auth.html"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login / Register</a></li>
+            <li><a href="auth.html" id="sidebar-auth-link"><i class="fa-solid fa-arrow-right-to-bracket"></i> <span>Login / Register</span></a></li>
         </ul>
 
         <div class="sidebar-footer">
@@ -1739,6 +1757,63 @@
 
         // Initialize cart badge on load
         updateCartBadge();
+    </script>
+
+    <script type="module">
+        import { auth, db } from "./firebase-config.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const DEFAULT_AVATAR = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+        const authBtn = document.getElementById("header-auth-btn");
+        const authIcon = document.getElementById("header-auth-icon");
+        const authAvatar = document.getElementById("header-auth-avatar");
+        const authText = document.getElementById("header-auth-text");
+        const sidebarAuthLink = document.getElementById("sidebar-auth-link");
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                let photoURL = user.photoURL || "";
+                let displayName = user.displayName || "";
+                try {
+                    const snap = await getDoc(doc(db, "users", user.uid));
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data.photoURL) photoURL = data.photoURL;
+                        if (data.name) displayName = data.name;
+                    }
+                } catch (e) {
+                    console.warn("Profile fetch skipped:", e);
+                }
+
+                authBtn.href = "dashboard.html";
+                authBtn.classList.add("logged-in");
+                authBtn.title = displayName ? `${displayName} — Dashboard` : "My Dashboard";
+                authIcon.style.display = "none";
+                authAvatar.src = photoURL || DEFAULT_AVATAR;
+                authAvatar.style.display = "block";
+                authText.textContent = displayName ? displayName.split(" ")[0] : "Dashboard";
+
+                if (sidebarAuthLink) {
+                    sidebarAuthLink.href = "dashboard.html";
+                    const span = sidebarAuthLink.querySelector("span");
+                    if (span) span.textContent = "My Dashboard";
+                }
+            } else {
+                authBtn.href = "auth.html";
+                authBtn.classList.remove("logged-in");
+                authBtn.title = "Sign In";
+                authIcon.style.display = "";
+                authAvatar.style.display = "none";
+                authText.textContent = "Sign In";
+
+                if (sidebarAuthLink) {
+                    sidebarAuthLink.href = "auth.html";
+                    const span = sidebarAuthLink.querySelector("span");
+                    if (span) span.textContent = "Login / Register";
+                }
+            }
+        });
     </script>
 </body>
 </html>

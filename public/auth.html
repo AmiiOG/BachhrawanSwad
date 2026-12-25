@@ -152,11 +152,20 @@
             createUserWithEmailAndPassword, 
             GoogleAuthProvider, 
             signInWithPopup,
-            updateProfile 
+            updateProfile,
+            onAuthStateChanged
         } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
         import { doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const provider = new GoogleAuthProvider();
+        let authInProgress = false;
+
+        // Agar user pehle se logged in hai to seedha dashboard bhejo
+        onAuthStateChanged(auth, (user) => {
+            if (user && !authInProgress) {
+                location.replace("dashboard.html");
+            }
+        });
 
         // --- 1. EMAIL REGISTER ---
         document.getElementById('register-btn').onclick = async () => {
@@ -167,6 +176,7 @@
 
             if(!name || !email || !pass) { alert("Sari details bhariye!"); return; }
 
+            authInProgress = true;
             try {
                 const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
                 const user = userCredential.user;
@@ -174,11 +184,12 @@
                 await updateProfile(user, { displayName: name });
                 
                 // Firestore mein user document banana
-                await saveUserToDB(user.uid, name, email, phone);
+                await saveUserToDB(user.uid, name, email, phone, "");
                 
                 alert("Account ban gaya! Swagat hai.");
                 location.href = "dashboard.html";
             } catch (error) {
+                authInProgress = false;
                 alert("Registration Error: " + error.message);
             }
         };
@@ -188,16 +199,19 @@
             const email = document.getElementById('login-email').value;
             const pass = document.getElementById('login-pass').value;
 
+            authInProgress = true;
             try {
                 await signInWithEmailAndPassword(auth, email, pass);
                 location.href = "dashboard.html";
             } catch (error) {
+                authInProgress = false;
                 alert("Login Fail: Sahi email/password daalein.");
             }
         };
 
         // --- 3. GOOGLE LOGIN ---
         document.getElementById('google-login').onclick = async () => {
+            authInProgress = true;
             try {
                 const result = await signInWithPopup(auth, provider);
                 const user = result.user;
@@ -205,23 +219,26 @@
                 // Check if user document already exists
                 const userDoc = await getDoc(doc(db, "users", user.uid));
                 if (!userDoc.exists()) {
-                    await saveUserToDB(user.uid, user.displayName, user.email, "");
+                    await saveUserToDB(user.uid, user.displayName, user.email, "", user.photoURL || "");
+                } else if (user.photoURL && !userDoc.data().photoURL) {
+                    await setDoc(doc(db, "users", user.uid), { photoURL: user.photoURL }, { merge: true });
                 }
                 
                 location.href = "dashboard.html";
             } catch (error) {
+                authInProgress = false;
                 alert("Google Login Error: " + error.message);
             }
         };
 
         // Helper: Firestore Save User
-        async function saveUserToDB(uid, name, email, phone) {
+        async function saveUserToDB(uid, name, email, phone, photoURL = "") {
             await setDoc(doc(db, "users", uid), {
                 name: name,
                 email: email,
                 phone: phone,
                 createdAt: serverTimestamp(),
-                photoURL: ""
+                photoURL: photoURL
             });
             // Initial Wallet Setup
             await setDoc(doc(db, "swad_wallets", uid), {
