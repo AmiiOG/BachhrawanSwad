@@ -11,4 +11,4 @@ export const BUSINESS = {
 };
 
 // Live Menu ("आज क्या मिलेगा?") ke liye published Google Sheet CSV link yahan paste karein
-export const SHEET_URL = "";
+export const SHEET_URL = "https://docs.google.com/spreadsheets/d/1C1ll2gHyGXHzTD2wd9CGXss7p9jHwoGtM0YWDtSknYo/export?format=csv";
