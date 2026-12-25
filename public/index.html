@@ -1223,7 +1223,359 @@
     .cat-label, .cat-name {
         font-size: 12px !important;
     }
-} 
+}
+
+/* --- LIVE MENU ("आज क्या मिलेगा?") --- */
+.live-menu-section {
+    padding: 28px 0 10px;
+}
+
+.live-menu-banner {
+    background: var(--white);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+}
+
+.live-menu-banner::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, var(--brand-orange), var(--brand-gold));
+}
+
+.live-menu-banner-left {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 6px;
+}
+
+.live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    background: #eafaf1;
+    color: #1e8449;
+    border: 1px solid #bce8ce;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand-green);
+    box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.55);
+    animation: livePulse 1.8s infinite;
+}
+
+@keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(39, 174, 96, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+}
+
+.live-menu-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--brand-dark);
+    line-height: 1.25;
+}
+
+.live-menu-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.live-summary-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.live-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 50px;
+    background: var(--bg-cream);
+    border: 1px solid var(--border-soft);
+    color: var(--brand-dark);
+}
+
+.live-chip.is-avail { background: #eafaf1; border-color: #bce8ce; color: #1e8449; }
+.live-chip.is-cook { background: #fff4e6; border-color: #f5cba7; color: #b94a00; }
+.live-chip.is-soon { background: #fef9e7; border-color: #f1dfa0; color: #8a6d16; }
+
+.live-open-btn {
+    background: linear-gradient(135deg, var(--brand-orange), #e67e22);
+    color: var(--white);
+    padding: 13px 24px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    box-shadow: 0 8px 20px rgba(211, 84, 0, 0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+}
+
+.live-open-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(211, 84, 0, 0.32);
+}
+
+/* Floating Button */
+.live-float-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    z-index: 9990;
+    background: var(--brand-dark);
+    color: var(--white);
+    border: 2px solid var(--brand-gold);
+    border-radius: 50px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.live-float-btn:hover {
+    background: var(--brand-orange);
+    border-color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* Modal */
+.live-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 12, 8, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 100000;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+}
+
+.live-modal-overlay.open {
+    display: flex;
+}
+
+.live-modal {
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    background: var(--bg-cream);
+    border-radius: 24px 24px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+    animation: liveSlideUp 0.25s ease;
+}
+
+@keyframes liveSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.live-modal-head {
+    background: var(--white);
+    padding: 16px 20px;
+    border-bottom: 1.5px solid var(--border-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.live-modal-title {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--brand-dark);
+}
+
+.live-last-seen {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.live-modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.live-icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-cream);
+    border: 1px solid var(--border-soft);
+    color: var(--brand-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.live-icon-btn:hover {
+    background: var(--brand-orange);
+    color: var(--white);
+    border-color: var(--brand-orange);
+}
+
+.live-modal-body {
+    padding: 16px 18px 26px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.live-sec-card {
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.live-sec-head {
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.live-sec-avail .live-sec-head { background: #eafaf1; color: #1e8449; }
+.live-sec-cook .live-sec-head { background: #fff4e6; color: #b94a00; }
+.live-sec-soon .live-sec-head { background: #fef9e7; color: #8a6d16; }
+.live-sec-done .live-sec-head { background: #f6eff0; color: var(--brand-maroon); }
+
+.live-sec-count {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.live-item-list {
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.live-item {
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--bg-cream);
+    border: 1px solid var(--border-soft);
+}
+
+.live-item-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brand-dark);
+}
+
+.live-item-time {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-orange);
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.live-item-note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+.live-empty-sec {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.live-state-box {
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+@media (min-width: 769px) {
+    .live-modal-overlay {
+        align-items: center;
+        padding: 20px;
+    }
+    .live-modal {
+        border-radius: 24px;
+        max-height: 85vh;
+    }
+}
+
+@media (max-width: 600px) {
+    .live-menu-banner {
+        padding: 18px 16px;
+    }
+    .live-menu-heading {
+        font-size: 20px;
+    }
+    .live-open-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .live-float-btn {
+        right: 14px;
+        bottom: 14px;
+        padding: 10px 15px;
+        font-size: 12.5px;
+    }
+}
     </style>
 </head>
 <body>
@@ -1387,6 +1739,23 @@
                     <span class="dot-control active" onclick="setSlide(0)"></span>
                     <span class="dot-control" onclick="setSlide(1)"></span>
                     <span class="dot-control" onclick="setSlide(2)"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE MENU BANNER ("आज क्या मिलेगा?") -->
+        <section class="live-menu-section" aria-label="आज क्या मिलेगा">
+            <div class="container">
+                <div class="live-menu-banner">
+                    <div class="live-menu-banner-left">
+                        <span class="live-pill"><span class="live-dot"></span> लाइव मेन्यू</span>
+                        <h2 class="live-menu-heading">आज क्या मिलेगा?</h2>
+                        <p class="live-menu-sub" id="live-banner-sub">ताज़ा स्थिति देखने के लिए लाइव मेन्यू खोलें।</p>
+                        <div class="live-summary-chips" id="live-summary-chips"></div>
+                    </div>
+                    <button type="button" class="live-open-btn" id="live-banner-open">
+                        <i class="fa-solid fa-bowl-food"></i> लाइव मेन्यू देखें
+                    </button>
                 </div>
             </div>
         </section>
@@ -1814,6 +2183,280 @@
                 }
             }
         });
+    </script>
+
+    <!-- LIVE MENU FLOATING BUTTON -->
+    <button type="button" class="live-float-btn" id="live-float-open" aria-label="आज क्या मिलेगा?">
+        <span class="live-dot"></span>
+        <span>आज क्या मिलेगा?</span>
+    </button>
+
+    <!-- LIVE MENU POPUP MODAL -->
+    <div class="live-modal-overlay" id="live-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="live-modal-title">
+        <div class="live-modal">
+            <div class="live-modal-head">
+                <div>
+                    <h2 class="live-modal-title" id="live-modal-title">आज क्या मिलेगा?</h2>
+                    <p class="live-last-seen" id="live-last-seen">आख़िरी बार देखा: —</p>
+                </div>
+                <div class="live-modal-actions">
+                    <button type="button" class="live-icon-btn" id="live-refresh-btn" title="ताज़ा करें" aria-label="ताज़ा करें">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                    <button type="button" class="live-icon-btn" id="live-close-btn" title="बंद करें" aria-label="बंद करें">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="live-modal-body" id="live-modal-body">
+                <div class="live-state-box">मेन्यू लोड हो रहा है...</div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { SHEET_URL } from "./app-config.js";
+        import { esc } from "./utils.js";
+
+        const modalOverlay = document.getElementById("live-modal-overlay");
+        const modalBody = document.getElementById("live-modal-body");
+        const lastSeenEl = document.getElementById("live-last-seen");
+        const bannerSub = document.getElementById("live-banner-sub");
+        const summaryChips = document.getElementById("live-summary-chips");
+        const refreshBtn = document.getElementById("live-refresh-btn");
+
+        function openLiveModal() {
+            modalOverlay.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLiveModal() {
+            modalOverlay.classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        document.getElementById("live-banner-open").addEventListener("click", openLiveModal);
+        document.getElementById("live-float-open").addEventListener("click", openLiveModal);
+        document.getElementById("live-close-btn").addEventListener("click", closeLiveModal);
+        modalOverlay.addEventListener("click", (e) => {
+            if (e.target === modalOverlay) closeLiveModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modalOverlay.classList.contains("open")) {
+                closeLiveModal();
+            }
+        });
+        refreshBtn.addEventListener("click", () => loadLiveMenu(true));
+
+        function getISTNow() {
+            const now = new Date();
+            const parts = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Asia/Kolkata",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            }).formatToParts(now);
+            const map = {};
+            parts.forEach((p) => { map[p.type] = p.value; });
+            const h = parseInt(map.hour, 10) % 24;
+            const m = parseInt(map.minute, 10);
+            const s = map.second || "00";
+            const pad = (n) => String(n).padStart(2, "0");
+            return {
+                minutes: h * 60 + m,
+                label: `${pad(h)}:${pad(m)}:${s} IST`
+            };
+        }
+
+        function parseHHMM(str) {
+            const m = String(str || "").trim().match(/^(\d{1,2}):(\d{2})$/);
+            if (!m) return null;
+            const hh = parseInt(m[1], 10);
+            const mm = parseInt(m[2], 10);
+            if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+            return hh * 60 + mm;
+        }
+
+        function parseCSV(text) {
+            const clean = String(text || "").replace(/^\uFEFF/, "");
+            const rows = [];
+            let row = [];
+            let field = "";
+            let inQuotes = false;
+
+            for (let i = 0; i < clean.length; i++) {
+                const ch = clean[i];
+                if (inQuotes) {
+                    if (ch === '"') {
+                        if (clean[i + 1] === '"') {
+                            field += '"';
+                            i++;
+                        } else {
+                            inQuotes = false;
+                        }
+                    } else {
+                        field += ch;
+                    }
+                } else {
+                    if (ch === '"') {
+                        inQuotes = true;
+                    } else if (ch === ",") {
+                        row.push(field.trim());
+                        field = "";
+                    } else if (ch === "\r" || ch === "\n") {
+                        if (ch === "\r" && clean[i + 1] === "\n") i++;
+                        row.push(field.trim());
+                        if (row.some((c) => c !== "")) rows.push(row);
+                        row = [];
+                        field = "";
+                    } else {
+                        field += ch;
+                    }
+                }
+            }
+            if (field !== "" || row.length > 0) {
+                row.push(field.trim());
+                if (row.some((c) => c !== "")) rows.push(row);
+            }
+            return rows;
+        }
+
+        function formatTimeRange(kabSe, kabTak) {
+            const start = String(kabSe || "").trim();
+            const end = String(kabTak || "").trim();
+            if (start && end) return `${start} से ${end} तक`;
+            if (start) return `${start} से`;
+            if (end) return `${end} तक`;
+            return "समय तय नहीं";
+        }
+
+        function categorizeItem(row, nowMinutes) {
+            const statusNorm = String(row.status || "").trim().toLowerCase();
+            const startMin = parseHHMM(row.kabSe);
+            const endMin = parseHHMM(row.kabTak);
+
+            if (statusNorm === "khatam" || statusNorm === "खत्म" || (endMin !== null && nowMinutes > endMin)) {
+                return "done";
+            }
+            if (startMin !== null && nowMinutes < startMin) {
+                return "soon";
+            }
+            if (statusNorm === "ban raha hai" || statusNorm === "बन रहा है") {
+                return "cook";
+            }
+            return "avail";
+        }
+
+        function renderSection(title, cls, items) {
+            const listHtml = items.length
+                ? `<div class="live-item-list">${items.map((it) => `
+                    <div class="live-item">
+                        <div class="live-item-name">${esc(it.item)}</div>
+                        <div class="live-item-time"><i class="fa-regular fa-clock"></i> ${esc(formatTimeRange(it.kabSe, it.kabTak))}</div>
+                        ${it.note ? `<div class="live-item-note">${esc(it.note)}</div>` : ""}
+                    </div>
+                `).join("")}</div>`
+                : `<div class="live-empty-sec">इस श्रेणी में अभी कोई आइटम नहीं है।</div>`;
+
+            return `
+                <div class="live-sec-card ${cls}">
+                    <div class="live-sec-head">
+                        <span>${esc(title)}</span>
+                        <span class="live-sec-count">${items.length}</span>
+                    </div>
+                    ${listHtml}
+                </div>
+            `;
+        }
+
+        async function loadLiveMenu(isManual = false) {
+            const ist = getISTNow();
+            const url = String(SHEET_URL || "").trim();
+
+            if (!url) {
+                lastSeenEl.textContent = `आख़िरी बार देखा: ${ist.label}`;
+                bannerSub.textContent = "लाइव मेन्यू लिंक अभी सेट नहीं है।";
+                summaryChips.innerHTML = "";
+                modalBody.innerHTML = `<div class="live-state-box">लाइव मेन्यू अभी जुड़ा नहीं है। कृपया बाद में देखें।</div>`;
+                return;
+            }
+
+            if (isManual) {
+                refreshBtn.querySelector("i").classList.add("fa-spin");
+            }
+
+            try {
+                const sep = url.includes("?") ? "&" : "?";
+                const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const csvText = await res.text();
+                const rows = parseCSV(csvText);
+
+                if (rows.length < 2) {
+                    lastSeenEl.textContent = `आख़िरी बार देखा: ${ist.label}`;
+                    bannerSub.textContent = `आख़िरी बार देखा: ${ist.label}`;
+                    summaryChips.innerHTML = "";
+                    modalBody.innerHTML = `<div class="live-state-box">अभी मेन्यू में कोई आइटम दर्ज नहीं है।</div>`;
+                    return;
+                }
+
+                const headers = rows[0].map((h) => h.toLowerCase().replace(/\s+/g, " ").trim());
+                const idx = {
+                    item: headers.indexOf("item"),
+                    status: headers.indexOf("status"),
+                    kabSe: headers.indexOf("kab se"),
+                    kabTak: headers.indexOf("kab tak"),
+                    note: headers.indexOf("note")
+                };
+
+                if (idx.item === -1) {
+                    throw new Error("Missing Item column");
+                }
+
+                const groups = { avail: [], cook: [], soon: [], done: [] };
+                for (let i = 1; i < rows.length; i++) {
+                    const r = rows[i];
+                    const itemName = (r[idx.item] || "").trim();
+                    if (!itemName) continue;
+                    const entry = {
+                        item: itemName,
+                        status: idx.status !== -1 ? (r[idx.status] || "") : "",
+                        kabSe: idx.kabSe !== -1 ? (r[idx.kabSe] || "") : "",
+                        kabTak: idx.kabTak !== -1 ? (r[idx.kabTak] || "") : "",
+                        note: idx.note !== -1 ? (r[idx.note] || "") : ""
+                    };
+                    groups[categorizeItem(entry, ist.minutes)].push(entry);
+                }
+
+                lastSeenEl.textContent = `आख़िरी बार देखा: ${ist.label}`;
+                bannerSub.textContent = `आख़िरी बार देखा: ${ist.label} (हर 60 सेकंड में अपने आप अपडेट)`;
+                summaryChips.innerHTML = `
+                    <span class="live-chip is-avail">अभी मिल रहा है: ${groups.avail.length}</span>
+                    <span class="live-chip is-cook">बन रहा है: ${groups.cook.length}</span>
+                    <span class="live-chip is-soon">आगे मिलेगा: ${groups.soon.length}</span>
+                    <span class="live-chip">खत्म / समय पूरा: ${groups.done.length}</span>
+                `;
+
+                modalBody.innerHTML = [
+                    renderSection("अभी मिल रहा है", "live-sec-avail", groups.avail),
+                    renderSection("बन रहा है", "live-sec-cook", groups.cook),
+                    renderSection("आगे मिलेगा", "live-sec-soon", groups.soon),
+                    renderSection("खत्म / समय पूरा", "live-sec-done", groups.done)
+                ].join("");
+            } catch (err) {
+                console.error("Live Menu load error:", err);
+                lastSeenEl.textContent = `आख़िरी बार देखा: ${ist.label}`;
+                bannerSub.textContent = "मेन्यू लोड नहीं हो सका।";
+                summaryChips.innerHTML = "";
+                modalBody.innerHTML = `<div class="live-state-box">मेन्यू लोड नहीं हो पाया। कृपया इंटरनेट जांचें या थोड़ी देर बाद दोबारा कोशिश करें।</div>`;
+            } finally {
+                refreshBtn.querySelector("i").classList.remove("fa-spin");
+            }
+        }
+
+        loadLiveMenu(false);
+        setInterval(() => loadLiveMenu(false), 60000);
     </script>
 </body>
 </html>

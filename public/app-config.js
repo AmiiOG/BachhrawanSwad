@@ -9,3 +9,6 @@ export const BUSINESS = {
   tokenOptions: [10, 20, 50, 100, 200],
   maxAmount: 5000                    // firestore.rules ke 5000 se match rakhna
 };
+
+// Live Menu ("आज क्या मिलेगा?") ke liye published Google Sheet CSV link yahan paste karein
+export const SHEET_URL = "";
