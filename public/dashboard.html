@@ -74,6 +74,41 @@
         .st-paid { background: #e8f5e9; color: #2e7d32; }
         .st-pending { background: #fff3e0; color: #e67e22; }
 
+        /* CHAI PASS (7-STAMP CARD) */
+        .chai-pass-card {
+            background: linear-gradient(135deg, #fffdf8 0%, #f8ebd5 100%);
+            border: 1.5px solid #ebdccb;
+            border-radius: 24px;
+            padding: 28px 24px;
+            box-shadow: 0 12px 30px rgba(43, 33, 24, 0.08);
+            margin-bottom: 24px;
+        }
+        .chai-pass-head {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            margin-bottom: 18px;
+        }
+        .chai-pass-badge {
+            background: #eafaf1; color: #1e8449; border: 1px solid #bce8ce;
+            padding: 5px 12px; border-radius: 50px; font-size: 12px; font-weight: 700;
+        }
+        .chai-stamps-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 18px 0;
+        }
+        .chai-stamp {
+            aspect-ratio: 1; border-radius: 50%; border: 2px dashed #d7c3aa;
+            background: #ffffff; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+            color: #b59a7b; transition: 0.3s;
+        }
+        .chai-stamp.filled {
+            border: 2px solid #d35400; background: linear-gradient(135deg, #d35400, #e67e22);
+            color: #ffffff; box-shadow: 0 6px 14px rgba(211, 84, 0, 0.25);
+        }
+        .chai-stamp i { font-size: 18px; margin-bottom: 2px; }
+        @media (max-width: 600px) {
+            .chai-stamps-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        }
+
         /* MOBILE SIDEBAR OVERLAY & CONTROLS (MATCHING HOMEPAGE) */
         .dash-hamburger-btn {
             display: none;
@@ -261,6 +296,7 @@
 
             <div class="dash-nav">
                 <div class="nav-item active" onclick="showTab('profile', this)"><i class="fa-solid fa-user-circle"></i> My Profile</div>
+                <div class="nav-item" onclick="showTab('chaipass', this)"><i class="fa-solid fa-mug-hot"></i> Chai Pass</div>
                 <div class="nav-item" onclick="showTab('wallet', this)"><i class="fa-solid fa-wallet"></i> Swad Wallet</div>
                 <div class="nav-item" onclick="showTab('tokens', this)"><i class="fa-solid fa-ticket"></i> My Tokens</div>
                 <div class="nav-item" onclick="showTab('orders', this)"><i class="fa-solid fa-box-open"></i> Product Orders</div>
@@ -286,6 +322,27 @@
                     <input type="text" id="email-view" readonly style="width:100%; padding:14px; margin:8px 0 30px; border:1px solid #eee; background: #f9f9f9; border-radius:12px; color: #aaa;">
                     
                     <button onclick="updateProfile()" style="width:100%; padding:15px; background: var(--brand-green); color: white; border: none; border-radius: 50px; font-weight: 700; cursor: pointer;">Save Changes</button>
+                </div>
+            </section>
+
+            <!-- CHAI PASS TAB -->
+            <section id="tab-chaipass" class="tab-panel">
+                <h2 style="font-family: 'Cinzel', 'Rozha One', serif; margin-bottom: 20px;">डिजिटल चाय पास (Chai Pass)</h2>
+                <div class="chai-pass-card">
+                    <div class="chai-pass-head">
+                        <div>
+                            <h3 style="font-family: 'Cinzel', 'Rozha One', serif; font-size:20px; color:#231812;">7-विज़िट चाय कार्ड</h3>
+                            <p style="font-size:12.5px; color:#6e5e54;">आपकी ID: <strong id="chai-pass-id">---</strong></p>
+                        </div>
+                        <span class="chai-pass-badge" id="chai-pass-count">0 / 7 पूरे</span>
+                    </div>
+                    <div class="chai-stamps-grid" id="chai-stamps-grid"></div>
+                    <p id="chai-pass-msg" style="font-size:14px; font-weight:600; color:#231812; margin-top:8px;">
+                        काउंटर पर अपनी ID बताकर चाय स्टैम्प जुड़वाएं ☕
+                    </p>
+                    <p style="font-size:12px; color:#6e5e54; margin-top:6px;">
+                        कुल विज़िट: <strong id="chai-total-visits">0</strong>
+                    </p>
                 </div>
             </section>
 
@@ -336,6 +393,7 @@
                 currentUID = user.uid;
                 loadUserData(user);
                 loadWallet(user.uid);
+                loadChaiPass(user.uid);
                 loadHistory("daily_tokens", "token-list-container", "userId");
                 loadHistory("orders", "order-list-container", "userId");
             } else {
@@ -356,6 +414,7 @@
             document.getElementById('user-name-side').innerText = data.name || "Bachhrawan User";
             document.getElementById('user-id-side').innerText = "ID: " + smartID;
             document.getElementById('uid-val').innerText = smartID;
+            document.getElementById('chai-pass-id').innerText = smartID;
             document.getElementById('user-pic').src = data.photoURL || "https://cdn-icons-png.flaticon.com/512/149/149071.png";
             
             document.getElementById('name-in').value = data.name || "";
@@ -368,6 +427,47 @@
             onSnapshot(doc(db, "swad_wallets", uid), (doc) => {
                 if(doc.exists()) {
                     document.getElementById('bal-val').innerText = doc.data().balance.toFixed(2);
+                }
+            });
+        }
+
+        // 3B. REAL-TIME CHAI PASS (7-STAMP CARD)
+        function renderChaiStamps(stamps, totalVisits) {
+            const clamped = Math.max(0, Math.min(7, Number(stamps) || 0));
+            const grid = document.getElementById('chai-stamps-grid');
+            const countEl = document.getElementById('chai-pass-count');
+            const msgEl = document.getElementById('chai-pass-msg');
+            const totalEl = document.getElementById('chai-total-visits');
+
+            countEl.textContent = `${clamped} / 7 पूरे`;
+            totalEl.textContent = String(Number(totalVisits) || 0);
+
+            grid.innerHTML = '';
+            for (let i = 1; i <= 7; i++) {
+                const filled = i <= clamped;
+                const slot = document.createElement('div');
+                slot.className = `chai-stamp${filled ? ' filled' : ''}`;
+                slot.innerHTML = filled
+                    ? `<i class="fa-solid fa-mug-hot"></i><span>✓</span>`
+                    : `<i class="fa-solid fa-mug-saucer"></i><span>${i}</span>`;
+                grid.appendChild(slot);
+            }
+
+            if (clamped >= 7) {
+                msgEl.textContent = "7 / 7 पूरे हुए! काउंटर पर अपना चाय पास दिखाएं ☕❤️";
+            } else {
+                msgEl.textContent = `आपके ${clamped} / 7 चाय विज़िट पूरे हुए — ${7 - clamped} और बाकी!`;
+            }
+        }
+
+        function loadChaiPass(uid) {
+            renderChaiStamps(0, 0);
+            onSnapshot(doc(db, "chai_passes", uid), (snap) => {
+                if (snap.exists()) {
+                    const d = snap.data();
+                    renderChaiStamps(d.stamps || 0, d.totalVisits || 0);
+                } else {
+                    renderChaiStamps(0, 0);
                 }
             });
         }

@@ -50,6 +50,13 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // ---------- chai_passes (monthly chai pass) ----------
+    // Customer sirf apna pass padh sakta hai. Pass banana/badalna sirf admin.
+    match /chai_passes/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if isAdmin();
+    }
+
     // ---------- wallet_requests (recharge / redeem request) ----------
     match /wallet_requests/{id} {
       allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
