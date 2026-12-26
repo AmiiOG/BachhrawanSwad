@@ -9,7 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
 
     <style>
@@ -30,12 +30,15 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
         html { scroll-behavior: smooth; }
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
             background-color: var(--bg-cream);
             color: var(--brand-dark);
             line-height: 1.6;
             overflow-x: hidden;
             width: 100%;
+        }
+        h1, h2, h3, h4, .brand-logo-text, .menu-title, .menu-sec-title, .m-name {
+            font-family: 'Cinzel', 'Rozha One', serif;
         }
         a { text-decoration: none; color: inherit; }
         button { font-family: inherit; cursor: pointer; border: none; }
@@ -59,11 +62,11 @@
         .hamburger-btn:hover { background: rgba(0,0,0,0.04); color: var(--brand-orange); }
         .brand-logo { display: flex; align-items: center; gap: 12px; }
         .brand-logo-text {
-            font-family: 'Cinzel', serif; font-size: 19px; font-weight: 900;
+            font-family: 'Cinzel', 'Rozha One', serif; font-size: 19px; font-weight: 900;
             color: var(--brand-dark); letter-spacing: 1px; line-height: 1.1;
         }
         .brand-logo-text span {
-            display: block; font-size: 11px; font-family: 'Poppins', sans-serif;
+            display: block; font-size: 11px; font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
             font-weight: 600; color: var(--brand-orange); letter-spacing: 2px;
         }
         .header-right { display: flex; align-items: center; gap: 12px; }
@@ -144,7 +147,7 @@
             margin-bottom: 8px;
         }
         .menu-title {
-            font-family: 'Cinzel', serif; font-size: clamp(24px, 5vw, 34px); font-weight: 900;
+            font-family: 'Cinzel', 'Rozha One', serif; font-size: clamp(24px, 5vw, 34px); font-weight: 900;
             color: var(--brand-dark); line-height: 1.2;
         }
         .menu-sub { font-size: 13.5px; color: var(--text-muted); margin-top: 6px; }
@@ -206,7 +209,7 @@
             margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border-soft);
         }
         .menu-sec-title {
-            font-family: 'Cinzel', serif; font-size: 20px; font-weight: 900; color: var(--brand-dark);
+            font-family: 'Cinzel', 'Rozha One', serif; font-size: 20px; font-weight: 900; color: var(--brand-dark);
         }
         .menu-sec-badge {
             font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 50px;
@@ -227,7 +230,7 @@
         .m-card.is-soldout { border-left-color: var(--brand-maroon); opacity: 0.85; }
 
         .m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .m-name { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 800; color: var(--brand-dark); }
+        .m-name { font-family: 'Cinzel', 'Rozha One', serif; font-size: 18px; font-weight: 800; color: var(--brand-dark); }
         .m-status {
             font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 50px; white-space: nowrap;
         }
@@ -323,7 +326,7 @@
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
     <aside class="sidebar-panel" id="sidebarPanel">
         <div class="sidebar-head">
-            <div style="font-family:'Cinzel', serif; font-weight:900; color:var(--brand-orange); font-size:18px;">
+            <div style="font-family:'Cinzel', 'Rozha One', serif; font-weight:900; color:var(--brand-orange); font-size:18px;">
                 BACHHRAWAN SWAD
             </div>
             <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Close Menu">

@@ -6,7 +6,7 @@
     <title>My Dashboard | Bachhrawan Swad</title>
     
     <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
 
     <style>
@@ -19,7 +19,7 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Poppins', sans-serif; background: var(--bg-cream); color: #333; overflow-x: hidden; }
+        body { font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif; background: var(--bg-cream); color: #333; overflow-x: hidden; }
 
         /* DASHBOARD LAYOUT */
         .dash-wrapper { display: flex; min-height: 100vh; }
@@ -227,7 +227,7 @@
             <i class="fa-solid fa-arrow-left"></i> Back to Home
         </a>
     </div>
-    <div style="font-family:'Cinzel', serif; font-weight:900; font-size:18px; color:#231812;">
+    <div style="font-family:'Cinzel', 'Rozha One', serif; font-weight:900; font-size:18px; color:#231812;">
         BACHHRAWAN SWAD
     </div>
     <a href="cart.html" style="font-size:18px; color:#231812; text-decoration:none;" aria-label="Cart">
@@ -242,7 +242,7 @@
         <!-- Sidebar -->
         <nav class="dash-sidebar" id="sidebar">
             <div class="sidebar-mobile-head">
-                <div style="font-family:'Cinzel', serif; font-weight:900; color:var(--brand-orange); font-size:17px;">
+                <div style="font-family:'Cinzel', 'Rozha One', serif; font-weight:900; color:var(--brand-orange); font-size:17px;">
                     BACHHRAWAN SWAD
                 </div>
                 <button class="sidebar-close" type="button" onclick="toggleSide(false)" aria-label="Close Menu">
@@ -274,7 +274,7 @@
             
             <!-- PROFILE TAB -->
             <section id="tab-profile" class="tab-panel active">
-                <h2 style="font-family: 'Cinzel'; margin-bottom: 25px;">Profile Settings</h2>
+                <h2 style="font-family: 'Cinzel', 'Rozha One', serif; margin-bottom: 25px;">Profile Settings</h2>
                 <div style="max-width: 450px;">
                     <label style="font-size: 12px; font-weight: 700; color: #888;">FULL NAME</label>
                     <input type="text" id="name-in" style="width:100%; padding:14px; margin:8px 0 20px; border:1px solid #ddd; border-radius:12px; font-family: inherit;">
@@ -291,7 +291,7 @@
 
             <!-- WALLET TAB -->
             <section id="tab-wallet" class="tab-panel">
-                <h2 style="font-family: 'Cinzel'; margin-bottom: 25px;">Swad Wallet</h2>
+                <h2 style="font-family: 'Cinzel', 'Rozha One', serif; margin-bottom: 25px;">Swad Wallet</h2>
                 <div class="wallet-card">
                     <p style="font-size: 12px; opacity: 0.8; letter-spacing: 1px;">AVAILABLE BALANCE</p>
                     <div class="bal-amt">₹<span id="bal-val">0.00</span></div>
@@ -302,7 +302,7 @@
 
             <!-- TOKENS TAB -->
             <section id="tab-tokens" class="tab-panel">
-                <h2 style="font-family: 'Cinzel'; margin-bottom: 25px;">My Local Tokens</h2>
+                <h2 style="font-family: 'Cinzel', 'Rozha One', serif; margin-bottom: 25px;">My Local Tokens</h2>
                 <div id="token-list-container">
                     <!-- Dynamic Tokens will load here -->
                     <p style="color: #999; text-align: center; padding: 40px;">No tokens found.</p>
@@ -311,7 +311,7 @@
 
             <!-- ORDERS TAB -->
             <section id="tab-orders" class="tab-panel">
-                <h2 style="font-family: 'Cinzel'; margin-bottom: 25px;">Recent Orders</h2>
+                <h2 style="font-family: 'Cinzel', 'Rozha One', serif; margin-bottom: 25px;">Recent Orders</h2>
                 <div id="order-list-container">
                     <!-- Dynamic Orders will load here -->
                     <p style="color: #999; text-align: center; padding: 40px;">No orders found.</p>
