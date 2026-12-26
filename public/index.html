@@ -936,12 +936,15 @@
 
         .gifting-visual {
             flex: 1;
+            min-width: 0;
+            width: 100%;
             text-align: center;
         }
 
         .gifting-visual img {
             border-radius: 24px;
             box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            width: 100%;
             max-width: 420px;
             margin: 0 auto;
         }
@@ -1591,7 +1594,8 @@
                     <a href="index.html" class="brand-logo">
                         <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_0C_Y6X0fG6zR5iS3y_f-eN_9D7U5k2_mS6D4_w0E4j_o1_o_m-2k/s1600/logo.png" 
      alt="Bachhrawan Swad" 
-     style="height: 48px; width: 48px; border-radius: 50%; object-fit: cover; border: 2px solid #d35400;">
+     onerror="this.style.display='none';"
+     style="height: 46px; width: auto; max-width: 145px; object-fit: contain;">
                         <div class="brand-logo-text">
                             बछरावाँ स्वाद
                             <span>PURE & FRESH</span>
@@ -1864,7 +1868,8 @@
                 <div class="bs-kulhad-text">
                     <span class="bs-kulhad-eyebrow">जायका-ए-बछरावाँ</span>
                     <h2 class="bs-kulhad-title">Bachhrawan Swad</h2>
-                    <p class="bs-kulhad-tagline">“स्वाद है मिट्टी का, खुशबू है घर की और अंदाज़ है बिल्कुल अपना”</p>
+                    <p class="bs-kulhad-tagline">“स्वाद ऐसा जो दिल में बस जाए...”</p>
+                    <p style="font-size:13px; color:var(--text-muted, #6e5e54); margin-top:6px;">जहाँ हर कौर में अपनापन है</p>
                 </div>
             </div>
         </section>
@@ -2301,7 +2306,7 @@
                 (function () {
                     // Yahan apni published Google Sheet CSV link paste karein
                     // Columns: Title, Date, Details, Photo
-                    const BAATEIN_SHEET_URL = "";
+                    const BAATEIN_SHEET_URL = "https://docs.google.com/spreadsheets/d/1cWtq3wMhusZSGhWEhaCZQvXINsNUy8WqzYLFikiTXNw/export?format=csv";
 
                     const grid = document.getElementById("bs-baatein-grid");
 
@@ -2406,6 +2411,216 @@
             </script>
         </section>
 
+        <!-- === GUIDED ORDER & BULK / PARTY ORDER SECTION === -->
+        <section class="bs-inquiry-wrap" id="order-inquiry-section" aria-label="ऑर्डर और पार्टी बुकिंग">
+            <style>
+                .bs-inquiry-wrap { padding: 36px 20px; }
+                .bs-inquiry-grid {
+                    max-width: 1200px; margin: 0 auto;
+                    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+                }
+                .bs-inq-card {
+                    background: var(--white, #ffffff);
+                    border: 1.5px solid var(--border-soft, #ebdccb);
+                    border-radius: 22px; padding: 26px 24px;
+                    box-shadow: 0 10px 28px rgba(43, 33, 24, 0.06);
+                    display: flex; flex-direction: column; gap: 14px;
+                }
+                .bs-inq-badge {
+                    display: inline-block; width: fit-content;
+                    background: #fff4e6; color: var(--brand-orange, #d35400);
+                    border: 1px solid #f5cba7; padding: 4px 12px; border-radius: 50px;
+                    font-size: 11.5px; font-weight: 700;
+                }
+                .bs-inq-badge.is-party { background: #eafaf1; color: #1e8449; border-color: #bce8ce; }
+                .bs-inq-title {
+                    font-family: 'Cinzel', serif; font-size: 22px; font-weight: 900;
+                    color: var(--brand-dark, #231812); line-height: 1.25;
+                }
+                .bs-inq-sub { font-size: 13px; color: var(--text-muted, #6e5e54); }
+                .bs-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+                .bs-field { display: flex; flex-direction: column; gap: 5px; }
+                .bs-field.full { grid-column: 1 / -1; }
+                .bs-field label { font-size: 12px; font-weight: 600; color: var(--brand-dark, #231812); }
+                .bs-field input, .bs-field select, .bs-field textarea {
+                    width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-soft, #ebdccb);
+                    border-radius: 12px; font-family: inherit; font-size: 13px;
+                    background: var(--bg-cream, #fbf7ee); color: var(--brand-dark, #231812);
+                }
+                .bs-field input:focus, .bs-field select:focus, .bs-field textarea:focus {
+                    border-color: var(--brand-orange, #d35400); background: var(--white, #ffffff);
+                }
+                .bs-inq-note {
+                    background: var(--bg-cream, #fbf7ee); border-left: 4px solid var(--brand-gold, #c59b27);
+                    padding: 10px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+                    color: var(--brand-dark, #231812);
+                }
+                .bs-inq-btn {
+                    background: var(--brand-green, #27ae60); color: var(--white, #ffffff);
+                    padding: 12px 20px; border-radius: 50px; font-size: 13.5px; font-weight: 700;
+                    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+                    border: none; cursor: pointer; transition: 0.2s; margin-top: auto;
+                }
+                .bs-inq-btn:hover { background: #1e8449; transform: translateY(-1px); }
+                .bs-inq-btn.is-orange { background: var(--brand-orange, #d35400); }
+                .bs-inq-btn.is-orange:hover { background: #b94a00; }
+                .bs-inq-msg { font-size: 12.5px; color: var(--brand-maroon, #6e1a24); font-weight: 600; min-height: 18px; }
+                @media (max-width: 860px) {
+                    .bs-inquiry-grid { grid-template-columns: 1fr; }
+                }
+                @media (max-width: 520px) {
+                    .bs-form-grid { grid-template-columns: 1fr; }
+                    .bs-inq-card { padding: 20px 16px; }
+                }
+            </style>
+            <div class="bs-inquiry-grid">
+                <!-- 1. GUIDED ORDER FORM -->
+                <form class="bs-inq-card" id="bs-guided-order-form" novalidate>
+                    <span class="bs-inq-badge">🍽️ आसान ऑर्डर पूछताछ</span>
+                    <h2 class="bs-inq-title">सीधे ऑर्डर भेजें</h2>
+                    <p class="bs-inq-sub">अपनी जानकारी भरें — सारांश के साथ WhatsApp पर भेजें।</p>
+                    <div class="bs-form-grid">
+                        <div class="bs-field">
+                            <label for="go-name">आपका नाम *</label>
+                            <input type="text" id="go-name" placeholder="जैसे: अमित कुमार" required>
+                        </div>
+                        <div class="bs-field">
+                            <label for="go-time">किस समय चाहिए *</label>
+                            <input type="text" id="go-time" placeholder="जैसे: सुबह 9:30 बजे" required>
+                        </div>
+                        <div class="bs-field full">
+                            <label for="go-items">आइटम और मात्रा *</label>
+                            <input type="text" id="go-items" placeholder="जैसे: 4 समोसा, 2 कुल्हड़ चाय" required>
+                        </div>
+                        <div class="bs-field full">
+                            <label for="go-mode">Pickup या Delivery *</label>
+                            <select id="go-mode">
+                                <option value="Pickup (दुकान से)">Pickup (दुकान से लेंगे)</option>
+                                <option value="Delivery">Delivery (घर पर मंगवाना है)</option>
+                            </select>
+                        </div>
+                        <div class="bs-field" id="go-phone-wrap" style="display:none;">
+                            <label for="go-phone">मोबाइल नंबर *</label>
+                            <input type="tel" id="go-phone" placeholder="10 अंकों का नंबर">
+                        </div>
+                        <div class="bs-field" id="go-addr-wrap" style="display:none;">
+                            <label for="go-addr">पूरा पता *</label>
+                            <input type="text" id="go-addr" placeholder="बछरावाँ के पास का पता">
+                        </div>
+                    </div>
+                    <div class="bs-inq-note">नोट: टीम के कन्फ़र्म करने पर ही ऑर्डर पक्का होगा 😊</div>
+                    <div class="bs-inq-msg" id="go-msg" aria-live="polite"></div>
+                    <button type="submit" class="bs-inq-btn">
+                        <i class="fa-brands fa-whatsapp"></i> सारांश WhatsApp पर भेजें
+                    </button>
+                </form>
+
+                <!-- 2. BULK / PARTY ORDER FORM -->
+                <form class="bs-inq-card" id="bs-party-order-form" novalidate>
+                    <span class="bs-inq-badge is-party">🎉 शादी • जन्मदिन • ऑफ़िस</span>
+                    <h2 class="bs-inq-title">बल्क / पार्टी ऑर्डर</h2>
+                    <p class="bs-inq-sub">किसी भी खास मौके के लिए अपनी ज़रूरत बताएं।</p>
+                    <div class="bs-form-grid">
+                        <div class="bs-field">
+                            <label for="po-name">आपका नाम *</label>
+                            <input type="text" id="po-name" placeholder="नाम लिखें" required>
+                        </div>
+                        <div class="bs-field">
+                            <label for="po-phone">मोबाइल नंबर *</label>
+                            <input type="tel" id="po-phone" placeholder="10 अंकों का नंबर" required>
+                        </div>
+                        <div class="bs-field">
+                            <label for="po-date">तारीख़ *</label>
+                            <input type="date" id="po-date" required>
+                        </div>
+                        <div class="bs-field">
+                            <label for="po-guests">लोगों की संख्या *</label>
+                            <input type="number" id="po-guests" min="10" placeholder="जैसे: 50" required>
+                        </div>
+                        <div class="bs-field full">
+                            <label for="po-items">क्या-क्या आइटम चाहिए *</label>
+                            <textarea id="po-items" rows="2" placeholder="जैसे: समोसा, लड्डू, कुल्हड़ चाय या देसी थाली" required></textarea>
+                        </div>
+                    </div>
+                    <div class="bs-inq-note">नोट: हमारी टीम कॉल करके आपको बेस्ट रेट बताएगी ❤️</div>
+                    <div class="bs-inq-msg" id="po-msg" aria-live="polite"></div>
+                    <button type="submit" class="bs-inq-btn is-orange">
+                        <i class="fa-brands fa-whatsapp"></i> पार्टी ऑर्डर पूछताछ भेजें
+                    </button>
+                </form>
+            </div>
+            <script>
+                (function () {
+                    const WA_NUM = "919140743445";
+                    const modeEl = document.getElementById("go-mode");
+                    const phoneWrap = document.getElementById("go-phone-wrap");
+                    const addrWrap = document.getElementById("go-addr-wrap");
+
+                    modeEl.addEventListener("change", function () {
+                        const isDel = modeEl.value === "Delivery";
+                        phoneWrap.style.display = isDel ? "flex" : "none";
+                        addrWrap.style.display = isDel ? "flex" : "none";
+                    });
+
+                    document.getElementById("bs-guided-order-form").addEventListener("submit", function (e) {
+                        e.preventDefault();
+                        const name = document.getElementById("go-name").value.trim();
+                        const time = document.getElementById("go-time").value.trim();
+                        const items = document.getElementById("go-items").value.trim();
+                        const mode = modeEl.value;
+                        const phone = document.getElementById("go-phone").value.trim();
+                        const addr = document.getElementById("go-addr").value.trim();
+                        const msgEl = document.getElementById("go-msg");
+
+                        if (!name || !time || !items) {
+                            msgEl.textContent = "कृपया नाम, आइटम और समय भरें।";
+                            return;
+                        }
+                        if (mode === "Delivery" && (!phone || !addr)) {
+                            msgEl.textContent = "Delivery के लिए मोबाइल नंबर और पता दोनों भरें।";
+                            return;
+                        }
+                        msgEl.textContent = "";
+
+                        let text = "नमस्ते Bachhrawan Swad! 🙏\n*ऑर्डर पूछताछ (सारांश):*\n";
+                        text += "• नाम: " + name + "\n";
+                        text += "• आइटम व मात्रा: " + items + "\n";
+                        text += "• तरीका: " + mode + "\n";
+                        if (mode === "Delivery") {
+                            text += "• पता: " + addr + "\n";
+                            text += "• मोबाइल: " + phone + "\n";
+                        }
+                        text += "• समय: " + time + "\n\n(टीम के कन्फ़र्म करने पर ही ऑर्डर पक्का होगा)";
+                        window.open("https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+                    });
+
+                    document.getElementById("bs-party-order-form").addEventListener("submit", function (e) {
+                        e.preventDefault();
+                        const name = document.getElementById("po-name").value.trim();
+                        const phone = document.getElementById("po-phone").value.trim();
+                        const date = document.getElementById("po-date").value.trim();
+                        const guests = document.getElementById("po-guests").value.trim();
+                        const items = document.getElementById("po-items").value.trim();
+                        const msgEl = document.getElementById("po-msg");
+
+                        if (!name || !phone || !date || !guests || !items) {
+                            msgEl.textContent = "कृपया सभी ज़रूरी जानकारी भरें।";
+                            return;
+                        }
+                        msgEl.textContent = "";
+
+                        let text = "नमस्ते Bachhrawan Swad! 🙏\n*बल्क / पार्टी ऑर्डर पूछताछ:*\n";
+                        text += "• नाम: " + name + "\n";
+                        text += "• मोबाइल: " + phone + "\n";
+                        text += "• तारीख़: " + date + "\n";
+                        text += "• लोगों की संख्या: " + guests + "\n";
+                        text += "• आइटम: " + items + "\n\nकृपया कॉल करके रेट कन्फ़र्म करें।";
+                        window.open("https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+                    });
+                })();
+            </script>
+        </section>
+
         <!-- CITIES DELIVERY LIST -->
         <section class="cities-section">
             <div class="container" style="text-align:center;">
@@ -2461,7 +2676,7 @@
 
                     <div class="footer-col">
                         <h4>Reach Our Counter</h4>
-                        <p><i class="fa-solid fa-location-dot" style="color:var(--brand-orange); margin-right:8px;"></i> Main Bazaar, Bachhrawan, Raebareli, UP - 229301</p>
+                        <p><i class="fa-solid fa-location-dot" style="color:var(--brand-orange); margin-right:8px;"></i> लालगंज रोड, बछरावाँ, रायबरेली, उत्तर प्रदेश</p>
                         <p style="margin-top:10px;"><i class="fa-solid fa-phone" style="color:var(--brand-orange); margin-right:8px;"></i> +91 9140743445</p>
                         <p style="margin-top:10px;"><i class="fa-solid fa-envelope" style="color:var(--brand-orange); margin-right:8px;"></i> contact@bachhrawanswad.com</p>
                     </div>
