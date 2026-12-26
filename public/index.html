@@ -1673,6 +1673,158 @@
             </marquee>
         </div>
 
+        <!-- === TOP LIVE SHOP STATUS & BATCH TIMER BANNER === -->
+        <section class="bs-status-wrap" id="shop-status-banner" aria-label="दुकान का लाइव समय">
+            <style>
+                .bs-status-wrap { padding: 14px 20px 0; }
+                .bs-status-bar {
+                    max-width: 1200px; margin: 0 auto;
+                    background: var(--white, #ffffff);
+                    border: 1.5px solid var(--border-soft, #ebdccb);
+                    border-radius: 18px; padding: 14px 20px;
+                    box-shadow: 0 6px 20px rgba(43, 33, 24, 0.06);
+                    display: flex; align-items: center; justify-content: space-between;
+                    gap: 14px; flex-wrap: wrap;
+                }
+                .bs-status-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+                .bs-open-pill {
+                    display: inline-flex; align-items: center; gap: 7px;
+                    padding: 5px 12px; border-radius: 50px;
+                    font-size: 12px; font-weight: 700; white-space: nowrap;
+                    background: #eafaf1; color: #1e8449; border: 1px solid #bce8ce;
+                }
+                .bs-open-pill.is-closed {
+                    background: #f6eff0; color: var(--brand-maroon, #6e1a24); border-color: #e6c8cc;
+                }
+                .bs-status-dot {
+                    width: 8px; height: 8px; border-radius: 50%; background: #27ae60;
+                }
+                .bs-open-pill.is-closed .bs-status-dot { background: #6e1a24; }
+                .bs-status-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+                .bs-status-main {
+                    font-family: 'Cinzel', 'Rozha One', serif;
+                    font-size: 17px; font-weight: 700; color: var(--brand-dark, #231812); line-height: 1.3;
+                }
+                .bs-status-sub {
+                    font-size: 12.5px; color: var(--text-muted, #6e5e54); line-height: 1.45;
+                }
+                .bs-status-right {
+                    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+                }
+                .bs-timer-chip {
+                    background: #fff4e6; color: var(--brand-orange, #d35400);
+                    border: 1px solid #f5cba7; padding: 7px 14px; border-radius: 50px;
+                    font-size: 12.5px; font-weight: 700; white-space: nowrap;
+                    display: inline-flex; align-items: center; gap: 7px;
+                }
+                .bs-ist-chip {
+                    font-size: 11.5px; font-weight: 600; color: var(--text-muted, #6e5e54);
+                    background: var(--bg-cream, #fbf7ee); border: 1px solid var(--border-soft, #ebdccb);
+                    padding: 6px 11px; border-radius: 50px; white-space: nowrap;
+                }
+                @media (max-width: 700px) {
+                    .bs-status-wrap { padding: 12px 14px 0; }
+                    .bs-status-bar { padding: 13px 14px; gap: 10px; }
+                    .bs-status-main { font-size: 15.5px; }
+                    .bs-status-right { width: 100%; justify-content: space-between; }
+                    .bs-timer-chip { font-size: 12px; padding: 6px 12px; }
+                }
+            </style>
+            <div class="bs-status-bar">
+                <div class="bs-status-left">
+                    <span class="bs-open-pill" id="bs-open-pill">
+                        <span class="bs-status-dot"></span>
+                        <span id="bs-open-text">जांच हो रही है...</span>
+                    </span>
+                    <div class="bs-status-info">
+                        <div class="bs-status-main" id="bs-status-main">Bachhrawan Swad</div>
+                        <div class="bs-status-sub" id="bs-status-sub">ताज़ा नाश्ता व कुल्हड़ चाय</div>
+                    </div>
+                </div>
+                <div class="bs-status-right">
+                    <span class="bs-timer-chip" id="bs-timer-chip">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="bs-timer-text">—</span>
+                    </span>
+                    <span class="bs-ist-chip" id="bs-ist-clock">— IST</span>
+                </div>
+            </div>
+            <script>
+                (function () {
+                    const pill = document.getElementById("bs-open-pill");
+                    const openText = document.getElementById("bs-open-text");
+                    const mainEl = document.getElementById("bs-status-main");
+                    const subEl = document.getElementById("bs-status-sub");
+                    const timerText = document.getElementById("bs-timer-text");
+                    const clockEl = document.getElementById("bs-ist-clock");
+
+                    function getISTParts() {
+                        const parts = new Intl.DateTimeFormat("en-GB", {
+                            timeZone: "Asia/Kolkata",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            hour12: false
+                        }).formatToParts(new Date());
+                        const map = {};
+                        parts.forEach(function (p) { map[p.type] = p.value; });
+                        const h = parseInt(map.hour, 10) % 24;
+                        const m = parseInt(map.minute, 10);
+                        const pad = function (n) { return String(n).padStart(2, "0"); };
+                        return { minutes: h * 60 + m, label: pad(h) + ":" + pad(m) + " IST" };
+                    }
+
+                    function fmtDuration(mins) {
+                        const h = Math.floor(mins / 60);
+                        const m = mins % 60;
+                        if (h > 0 && m > 0) return h + " घंटे " + m + " मिनट";
+                        if (h > 0) return h + " घंटे";
+                        return m + " मिनट";
+                    }
+
+                    function updateStatus() {
+                        const ist = getISTParts();
+                        const now = ist.minutes;
+                        clockEl.textContent = ist.label;
+
+                        const GEND_START = 8 * 60;   // 08:00
+                        const GEND_END = 13 * 60;    // 13:00 (1:00 PM)
+                        const FAST_START = 14 * 60;  // 14:00 (2:00 PM)
+                        const CLOSE_TIME = 21 * 60 + 30; // 21:30 (9:30 PM)
+
+                        if (now >= GEND_START && now < GEND_END) {
+                            pill.classList.remove("is-closed");
+                            openText.textContent = "दुकान अभी खुली है";
+                            mainEl.textContent = "गेंद पकौड़ा का समय चल रहा है (सुबह 8 से दोपहर 1)";
+                            subEl.textContent = "गरमा-गरम गेंद पकौड़ा, कुल्हड़ चाय व नाश्ता तैयार है ☕";
+                            timerText.textContent = fmtDuration(GEND_END - now) + " बाकी";
+                        } else if (now >= GEND_END && now < FAST_START) {
+                            pill.classList.remove("is-closed");
+                            openText.textContent = "दुकान अभी खुली है";
+                            mainEl.textContent = "दोपहर के फ़ास्ट फ़ूड की तैयारी चल रही है";
+                            subEl.textContent = "2:00 बजे से अन्य फ़ास्ट फ़ूड मिलेंगे • कुल्हड़ चाय व मिठाई उपलब्ध ☕";
+                            timerText.textContent = "फ़ास्ट फ़ूड में " + fmtDuration(FAST_START - now) + " बाकी";
+                        } else if (now >= FAST_START && now < CLOSE_TIME) {
+                            pill.classList.remove("is-closed");
+                            openText.textContent = "दुकान अभी खुली है";
+                            mainEl.textContent = "फ़ास्ट फ़ूड व शाम का नाश्ता उपलब्ध है";
+                            subEl.textContent = "2:00 बजे से चाउमीन, मोमोस, स्प्रिंग रोल व कुल्हड़ चाय तैयार है 🍽️";
+                            timerText.textContent = "गेंद पकौड़ा कल सुबह 8 बजे";
+                        } else {
+                            pill.classList.add("is-closed");
+                            openText.textContent = "दुकान अभी बंद है";
+                            mainEl.textContent = "कल सुबह 8:00 बजे फिर मिलेंगे";
+                            subEl.textContent = "सुबह 8:00 से 1:00 तक गेंद पकौड़ा और 2:00 बजे से फ़ास्ट फ़ूड मिलता है 😊";
+                            const minsToOpen = now < GEND_START ? (GEND_START - now) : ((24 * 60 - now) + GEND_START);
+                            timerText.textContent = "खुलने में " + fmtDuration(minsToOpen);
+                        }
+                    }
+
+                    updateStatus();
+                    setInterval(updateStatus, 30000);
+                })();
+            </script>
+        </section>
+
         <!-- HERO SHOWCASE SLIDER -->
         <section class="hero-section">
             <div class="container">
