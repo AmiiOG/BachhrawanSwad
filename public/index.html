@@ -1761,6 +1761,114 @@
             </div>
         </section>
 
+        <!-- === CONTAINER 1: KULHAD CONTAINER (INDEPENDENT) === -->
+        <section class="bs-kulhad-wrap" id="kulhad-container" aria-label="Bachhrawan Swad Kulhad">
+            <style>
+                .bs-kulhad-wrap { padding: 24px 20px 10px; }
+                .bs-kulhad-card {
+                    max-width: 1200px; margin: 0 auto;
+                    background: linear-gradient(135deg, #fffdf8 0%, #f8ebd5 100%);
+                    border: 1.5px solid var(--border-soft, #ebdccb);
+                    border-radius: 24px; padding: 28px 24px;
+                    box-shadow: 0 12px 32px rgba(43, 33, 24, 0.08);
+                    display: flex; align-items: center; justify-content: center; gap: 32px;
+                    flex-wrap: wrap; position: relative; overflow: hidden;
+                }
+                .bs-kulhad-visual {
+                    position: relative; width: 170px; height: 175px; flex-shrink: 0;
+                    display: flex; align-items: flex-end; justify-content: center;
+                }
+                .bs-kulhad-svg { width: 155px; height: 165px; overflow: visible; }
+                .bs-steam {
+                    fill: none; stroke: rgba(140, 82, 40, 0.45); stroke-width: 3;
+                    stroke-linecap: round;
+                    animation: bsSteamRise 2.8s ease-in-out infinite;
+                }
+                .bs-steam-2 { animation-delay: 0.9s; stroke: rgba(211, 84, 0, 0.35); }
+                .bs-steam-3 { animation-delay: 1.7s; }
+                @keyframes bsSteamRise {
+                    0% { transform: translateY(8px) scaleX(0.9); opacity: 0; }
+                    35% { opacity: 0.85; }
+                    100% { transform: translateY(-24px) scaleX(1.15); opacity: 0; }
+                }
+                .bs-chai-stream {
+                    stroke: #b96022; stroke-width: 6; stroke-linecap: round;
+                    stroke-dasharray: 14 8;
+                    animation: bsChaiPour 0.9s linear infinite;
+                }
+                @keyframes bsChaiPour {
+                    from { stroke-dashoffset: 22; }
+                    to { stroke-dashoffset: 0; }
+                }
+                .bs-chai-ripple {
+                    transform-origin: 80px 92px;
+                    animation: bsRipple 1.6s ease-in-out infinite;
+                }
+                @keyframes bsRipple {
+                    0%, 100% { transform: scale(0.96); opacity: 0.75; }
+                    50% { transform: scale(1.04); opacity: 1; }
+                }
+                .bs-kulhad-text { max-width: 560px; text-align: left; }
+                .bs-kulhad-eyebrow {
+                    display: inline-block; background: #fce8d5; color: var(--brand-orange, #d35400);
+                    font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 50px;
+                    letter-spacing: 0.8px; margin-bottom: 10px;
+                }
+                .bs-kulhad-title {
+                    font-family: 'Cinzel', serif; font-size: 30px; font-weight: 900;
+                    color: var(--brand-dark, #231812); line-height: 1.2; margin-bottom: 10px;
+                }
+                .bs-kulhad-tagline {
+                    font-size: 16px; font-weight: 600; color: var(--brand-maroon, #6e1a24);
+                    line-height: 1.65;
+                }
+                @media (max-width: 700px) {
+                    .bs-kulhad-card { padding: 24px 18px; gap: 18px; text-align: center; }
+                    .bs-kulhad-text { text-align: center; }
+                    .bs-kulhad-title { font-size: 24px; }
+                    .bs-kulhad-tagline { font-size: 14.5px; }
+                }
+            </style>
+            <div class="bs-kulhad-card">
+                <div class="bs-kulhad-visual" aria-hidden="true">
+                    <svg class="bs-kulhad-svg" viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bsKulhadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#c96b32"/>
+                                <stop offset="55%" stop-color="#a85020"/>
+                                <stop offset="100%" stop-color="#7c3612"/>
+                            </linearGradient>
+                            <linearGradient id="bsChaiGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#d8863b"/>
+                                <stop offset="100%" stop-color="#9e4d16"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Bhaap (Steam) -->
+                        <path class="bs-steam bs-steam-1" d="M58 68 Q50 52 60 38 Q68 25 58 14"/>
+                        <path class="bs-steam bs-steam-2" d="M82 65 Q92 48 80 33 Q72 20 84 10"/>
+                        <path class="bs-steam bs-steam-3" d="M104 68 Q112 52 102 39 Q94 26 105 16"/>
+                        <!-- Chai girti hui -->
+                        <line class="bs-chai-stream" x1="80" y1="6" x2="80" y2="88"/>
+                        <!-- Kulhad Body -->
+                        <path d="M40 88 L120 88 L108 152 Q106 160 80 160 Q54 160 52 152 Z" fill="url(#bsKulhadGrad)"/>
+                        <!-- Kulhad Rim -->
+                        <ellipse cx="80" cy="88" rx="41" ry="11" fill="#d97d42" stroke="#7c3612" stroke-width="2"/>
+                        <!-- Chai Surface -->
+                        <ellipse class="bs-chai-ripple" cx="80" cy="90" rx="34" ry="8" fill="url(#bsChaiGrad)"/>
+                        <ellipse cx="80" cy="90" rx="16" ry="3.5" fill="rgba(255,235,205,0.45)"/>
+                        <!-- Kulhad Decorative Ridges -->
+                        <path d="M47 112 Q80 120 113 112" fill="none" stroke="rgba(60,24,8,0.3)" stroke-width="2"/>
+                        <path d="M50 132 Q80 139 110 132" fill="none" stroke="rgba(60,24,8,0.25)" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="bs-kulhad-text">
+                    <span class="bs-kulhad-eyebrow">जायका-ए-बछरावाँ</span>
+                    <h2 class="bs-kulhad-title">Bachhrawan Swad</h2>
+                    <p class="bs-kulhad-tagline">“स्वाद है मिट्टी का, खुशबू है घर की और अंदाज़ है बिल्कुल अपना”</p>
+                </div>
+            </div>
+        </section>
+
         <!-- WHAT'S ON YOUR MIND (CATEGORIES) -->
         <section class="category-section">
             <div class="container">
@@ -1948,6 +2056,128 @@
             </div>
         </section>
 
+        <!-- === CONTAINER 2: CHAI PAR SHAYARI CONTAINER (INDEPENDENT) === -->
+        <section class="bs-shayari-wrap" id="shayari-container" aria-label="चाय पर शायरी">
+            <style>
+                .bs-shayari-wrap { padding: 34px 20px; }
+                .bs-shayari-card {
+                    max-width: 860px; margin: 0 auto;
+                    background: var(--white, #ffffff);
+                    border: 1.5px solid var(--border-soft, #ebdccb);
+                    border-radius: 24px; padding: 30px 26px;
+                    box-shadow: 0 12px 32px rgba(43, 33, 24, 0.08);
+                    text-align: center; position: relative;
+                }
+                .bs-shayari-badge {
+                    display: inline-flex; align-items: center; gap: 7px;
+                    background: #fff4e6; color: var(--brand-orange, #d35400);
+                    border: 1px solid #f5cba7; padding: 5px 14px; border-radius: 50px;
+                    font-size: 12px; font-weight: 700; margin-bottom: 12px;
+                }
+                .bs-shayari-title {
+                    font-family: 'Cinzel', serif; font-size: 24px; font-weight: 900;
+                    color: var(--brand-dark, #231812); margin-bottom: 16px;
+                }
+                .bs-shayari-quote {
+                    background: var(--bg-cream, #fbf7ee);
+                    border: 1px dashed var(--brand-gold, #c59b27);
+                    border-radius: 18px; padding: 22px 20px;
+                    font-size: 17px; font-weight: 600; line-height: 1.85;
+                    color: var(--brand-dark, #231812);
+                    white-space: pre-line; margin-bottom: 20px;
+                }
+                .bs-shayari-actions {
+                    display: flex; align-items: center; justify-content: center;
+                    gap: 12px; flex-wrap: wrap;
+                }
+                .bs-shayari-btn-next {
+                    background: var(--brand-dark, #231812); color: var(--white, #ffffff);
+                    padding: 11px 22px; border-radius: 50px; font-size: 13.5px; font-weight: 700;
+                    display: inline-flex; align-items: center; gap: 8px;
+                    border: none; cursor: pointer; transition: 0.2s;
+                }
+                .bs-shayari-btn-next:hover { background: var(--brand-orange, #d35400); }
+                .bs-shayari-btn-wa {
+                    background: #eafaf1; color: #1e8449; border: 1.5px solid #bce8ce;
+                    padding: 10px 20px; border-radius: 50px; font-size: 13.5px; font-weight: 700;
+                    display: inline-flex; align-items: center; gap: 8px;
+                    text-decoration: none; transition: 0.2s;
+                }
+                .bs-shayari-btn-wa:hover { background: var(--brand-green, #27ae60); color: #ffffff; border-color: var(--brand-green, #27ae60); }
+                @media (max-width: 600px) {
+                    .bs-shayari-card { padding: 24px 16px; }
+                    .bs-shayari-title { font-size: 20px; }
+                    .bs-shayari-quote { font-size: 15.5px; padding: 18px 14px; }
+                    .bs-shayari-btn-next, .bs-shayari-btn-wa { width: 100%; justify-content: center; }
+                }
+            </style>
+            <div class="bs-shayari-card">
+                <span class="bs-shayari-badge">☕ आज की चाय शायरी</span>
+                <h2 class="bs-shayari-title">चाय पर शायरी</h2>
+                <blockquote class="bs-shayari-quote" id="bs-shayari-text"></blockquote>
+                <div class="bs-shayari-actions">
+                    <button type="button" class="bs-shayari-btn-next" id="bs-shayari-next">
+                        अगली शायरी ↻
+                    </button>
+                    <a href="#" class="bs-shayari-btn-wa" id="bs-shayari-wa" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp पर share करें
+                    </a>
+                </div>
+            </div>
+            <script>
+                (function () {
+                    const SHAYARIS = [
+                        "मिट्टी के कुल्हड़ में जब चाय मुस्कुराती है,\nसारी थकान एक घूंट में ही पिघल जाती है।",
+                        "अदरक की खुशबू और भाप की हल्की लकीर,\nचाय के साथ बन जाती है हर शाम बेनज़ीर।",
+                        "ना बड़ी महफ़िल चाहिए, ना कोई बहाना चाहिए,\nबस एक कुल्हड़ चाय और अपनों का ठिकाना चाहिए।",
+                        "सूरज ढले और बछरावाँ की हवा चल पड़े,\nएक गरम प्याली से दिल के सारे ग़म टल पड़े।",
+                        "चीनी कम हो या थोड़ी ज़्यादा भी चलेगी,\nचाय अगर दिल से बनी हो तो हर बात बनेगी।",
+                        "बारिश की बूंदें हों और हाथ में कुल्हड़ गरम,\nलगता है जैसे वक्त भी हो गया हो थोड़ा नरम।",
+                        "सुबह की पहली किरण भी तब खिलती है,\nजब इलायची वाली चाय होंठों से मिलती है।",
+                        "दोस्ती की असली पहचान यही तो होती है,\nआधी चाय में भी पूरी कहानी बयाँ होती है।",
+                        "भागती दुनिया में थोड़ा ठहराव ज़रूरी है,\nहर ज़रूरी बात से पहले एक चाय ज़रूरी है।",
+                        "कुल्हड़ की सोंधी खुशबू में गांव बसता है,\nचाय के हर घूंट में अपनापन हँसता है।",
+                        "लफ़्ज़ कम पड़ जाएं जब दिल की बात कहने में,\nदो घूंट चाय काफ़ी है हर ख़ामोशी सहने में।",
+                        "शाम की चौपाल पर जब केतली गुनगुनाती है,\nबिना बुलाए ही सारी रौनक लौट आती है।",
+                        "थकी हुई आँखों को बस इतना ही आराम दो,\nकाम थोड़ा रोको और हाथ में चाय का जाम दो।",
+                        "पत्ती, अदरक और दूध का संगम कमाल है,\nएक कप चाय हर उलझन का सीधा जवाब है।"
+                    ];
+
+                    function getISTDayIndex() {
+                        const istStr = new Intl.DateTimeFormat("en-CA", {
+                            timeZone: "Asia/Kolkata",
+                            year: "numeric",
+                            month: "2-digit",
+                            day: "2-digit"
+                        }).format(new Date());
+                        let hash = 0;
+                        for (let i = 0; i < istStr.length; i++) {
+                            hash = (hash * 31 + istStr.charCodeAt(i)) % 1000003;
+                        }
+                        return hash % SHAYARIS.length;
+                    }
+
+                    let idx = getISTDayIndex();
+                    const textEl = document.getElementById("bs-shayari-text");
+                    const nextBtn = document.getElementById("bs-shayari-next");
+                    const waBtn = document.getElementById("bs-shayari-wa");
+
+                    function render() {
+                        const line = SHAYARIS[idx];
+                        textEl.textContent = line;
+                        waBtn.href = "https://wa.me/?text=" + encodeURIComponent(line + "\n\n— जायका-ए-बछरावाँ");
+                    }
+
+                    nextBtn.addEventListener("click", function () {
+                        idx = (idx + 1) % SHAYARIS.length;
+                        render();
+                    });
+
+                    render();
+                })();
+            </script>
+        </section>
+
         <!-- CHEF & KITCHEN HERITAGE -->
         <section class="chef-story-section">
             <div class="container">
@@ -1996,6 +2226,184 @@
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- === CONTAINER 3: BACHHRAWAN KI BAATEIN CONTAINER (INDEPENDENT) === -->
+        <section class="bs-baatein-wrap" id="baatein-container" aria-label="बछरावाँ की बातें">
+            <style>
+                .bs-baatein-wrap { padding: 38px 20px; }
+                .bs-baatein-inner { max-width: 1200px; margin: 0 auto; }
+                .bs-baatein-head { text-align: center; margin-bottom: 24px; }
+                .bs-baatein-eyebrow {
+                    display: inline-block; background: #fce8d5; color: var(--brand-orange, #d35400);
+                    font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 50px;
+                    letter-spacing: 0.8px; margin-bottom: 8px;
+                }
+                .bs-baatein-title {
+                    font-family: 'Cinzel', serif; font-size: 28px; font-weight: 900;
+                    color: var(--brand-dark, #231812);
+                }
+                .bs-baatein-sub {
+                    font-size: 13.5px; color: var(--text-muted, #6e5e54); margin-top: 4px;
+                }
+                .bs-baatein-grid {
+                    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+                }
+                .bs-baatein-card {
+                    background: var(--white, #ffffff);
+                    border: 1px solid var(--border-soft, #ebdccb);
+                    border-radius: 18px; overflow: hidden;
+                    box-shadow: 0 6px 20px rgba(43, 33, 24, 0.06);
+                    display: flex; flex-direction: column;
+                }
+                .bs-baatein-photo {
+                    width: 100%; height: 175px; background: #f3eadb; overflow: hidden;
+                    display: flex; align-items: center; justify-content: center; color: #b59a7b; font-size: 32px;
+                }
+                .bs-baatein-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+                .bs-baatein-body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+                .bs-baatein-date {
+                    font-size: 11.5px; font-weight: 700; color: var(--brand-orange, #d35400);
+                }
+                .bs-baatein-card-title {
+                    font-family: 'Cinzel', serif; font-size: 17px; font-weight: 800;
+                    color: var(--brand-dark, #231812); line-height: 1.3;
+                }
+                .bs-baatein-desc {
+                    font-size: 13px; color: var(--text-muted, #6e5e54); line-height: 1.55;
+                    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+                }
+                .bs-baatein-empty {
+                    grid-column: 1 / -1; background: var(--white, #ffffff);
+                    border: 1.5px dashed var(--border-soft, #ebdccb); border-radius: 18px;
+                    padding: 34px 20px; text-align: center;
+                    font-size: 15px; font-weight: 600; color: var(--text-muted, #6e5e54);
+                }
+                @media (max-width: 900px) {
+                    .bs-baatein-grid { grid-template-columns: repeat(2, 1fr); }
+                }
+                @media (max-width: 600px) {
+                    .bs-baatein-title { font-size: 22px; }
+                    .bs-baatein-grid { grid-template-columns: 1fr; gap: 16px; }
+                }
+            </style>
+            <div class="bs-baatein-inner">
+                <div class="bs-baatein-head">
+                    <span class="bs-baatein-eyebrow">मेले • क्रिकेट मैच • त्यौहार</span>
+                    <h2 class="bs-baatein-title">बछरावाँ की बातें</h2>
+                    <p class="bs-baatein-sub">अपने शहर और आस-पास की ताज़ा हलचल</p>
+                </div>
+                <div class="bs-baatein-grid" id="bs-baatein-grid">
+                    <div class="bs-baatein-empty">जल्द नई बातें आएंगी</div>
+                </div>
+            </div>
+            <script>
+                (function () {
+                    // Yahan apni published Google Sheet CSV link paste karein
+                    // Columns: Title, Date, Details, Photo
+                    const BAATEIN_SHEET_URL = "";
+
+                    const grid = document.getElementById("bs-baatein-grid");
+
+                    function escText(val) {
+                        return String(val == null ? "" : val).replace(/[&<>"']/g, function (c) {
+                            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+                        });
+                    }
+
+                    function safePhoto(url) {
+                        const s = String(url || "").trim();
+                        if (/^https?:\/\//i.test(s) || (s.startsWith("/") && !s.startsWith("//"))) return s;
+                        return "";
+                    }
+
+                    function parseCSV(text) {
+                        const clean = String(text || "").replace(/^\uFEFF/, "");
+                        const rows = [];
+                        let row = [], field = "", inQuotes = false;
+                        for (let i = 0; i < clean.length; i++) {
+                            const ch = clean[i];
+                            if (inQuotes) {
+                                if (ch === '"') {
+                                    if (clean[i + 1] === '"') { field += '"'; i++; }
+                                    else { inQuotes = false; }
+                                } else { field += ch; }
+                            } else {
+                                if (ch === '"') { inQuotes = true; }
+                                else if (ch === ",") { row.push(field.trim()); field = ""; }
+                                else if (ch === "\r" || ch === "\n") {
+                                    if (ch === "\r" && clean[i + 1] === "\n") i++;
+                                    row.push(field.trim());
+                                    if (row.some(function (c) { return c !== ""; })) rows.push(row);
+                                    row = []; field = "";
+                                } else { field += ch; }
+                            }
+                        }
+                        if (field !== "" || row.length > 0) {
+                            row.push(field.trim());
+                            if (row.some(function (c) { return c !== ""; })) rows.push(row);
+                        }
+                        return rows;
+                    }
+
+                    function showEmpty() {
+                        grid.innerHTML = '<div class="bs-baatein-empty">जल्द नई बातें आएंगी</div>';
+                    }
+
+                    async function loadBaatein() {
+                        const url = String(BAATEIN_SHEET_URL || "").trim();
+                        if (!url) { showEmpty(); return; }
+                        try {
+                            const sep = url.includes("?") ? "&" : "?";
+                            const res = await fetch(url + sep + "_t=" + Date.now(), { cache: "no-store" });
+                            if (!res.ok) throw new Error("HTTP " + res.status);
+                            const rows = parseCSV(await res.text());
+                            if (rows.length < 2) { showEmpty(); return; }
+
+                            const headers = rows[0].map(function (h) { return h.toLowerCase().replace(/\s+/g, " ").trim(); });
+                            const iTitle = headers.indexOf("title");
+                            const iDate = headers.indexOf("date");
+                            const iDesc = headers.indexOf("details") !== -1 ? headers.indexOf("details") : (headers.indexOf("description") !== -1 ? headers.indexOf("description") : headers.indexOf("note"));
+                            const iPhoto = headers.indexOf("photo") !== -1 ? headers.indexOf("photo") : headers.indexOf("image");
+
+                            if (iTitle === -1) { showEmpty(); return; }
+
+                            const cards = [];
+                            for (let i = 1; i < rows.length; i++) {
+                                const r = rows[i];
+                                const title = (r[iTitle] || "").trim();
+                                if (!title) continue;
+                                const date = iDate !== -1 ? (r[iDate] || "").trim() : "";
+                                const desc = iDesc !== -1 ? (r[iDesc] || "").trim() : "";
+                                const photo = safePhoto(iPhoto !== -1 ? r[iPhoto] : "");
+
+                                cards.push(
+                                    '<article class="bs-baatein-card">' +
+                                        '<div class="bs-baatein-photo">' +
+                                            (photo
+                                                ? '<img src="' + escText(photo) + '" alt="' + escText(title) + '" loading="lazy">'
+                                                : '<i class="fa-regular fa-newspaper"></i>') +
+                                        '</div>' +
+                                        '<div class="bs-baatein-body">' +
+                                            (date ? '<div class="bs-baatein-date">' + escText(date) + '</div>' : '') +
+                                            '<h3 class="bs-baatein-card-title">' + escText(title) + '</h3>' +
+                                            (desc ? '<p class="bs-baatein-desc">' + escText(desc) + '</p>' : '') +
+                                        '</div>' +
+                                    '</article>'
+                                );
+                            }
+
+                            if (!cards.length) { showEmpty(); return; }
+                            grid.innerHTML = cards.join("");
+                        } catch (err) {
+                            console.error("Baatein load error:", err);
+                            showEmpty();
+                        }
+                    }
+
+                    loadBaatein();
+                })();
+            </script>
         </section>
 
         <!-- CITIES DELIVERY LIST -->
