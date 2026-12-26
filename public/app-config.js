@@ -12,3 +12,6 @@ export const BUSINESS = {
 
 // Live Menu ("आज क्या मिलेगा?") ke liye published Google Sheet CSV link yahan paste karein
 export const SHEET_URL = "https://docs.google.com/spreadsheets/d/1C1ll2gHyGXHzTD2wd9CGXss7p9jHwoGtM0YWDtSknYo/export?format=csv";
+
+// BS Daily Menu page (daily-menu.html) ke liye Google Sheet CSV link
+export const DAILY_MENU_SHEET_URL = "https://docs.google.com/spreadsheets/d/1c_vMjVzWcmbfUDJFbGWBZ_LR3PnRwYma6uSPgo2XkVw/export?format=csv";

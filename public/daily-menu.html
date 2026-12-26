@@ -3,166 +3,668 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Today's Special Menu | Bachhrawan Swad</title>
-    
-    <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+    <title>Daily Special Menu | Bachhrawan Swad</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
 
     <style>
         :root {
-            --primary: #e67e22;
-            --secondary: #2e7d32;
-            --dark: #3e3026;
-            --bg: #fcf8ed;
+            --brand-orange: #d35400;
+            --brand-green: #27ae60;
+            --brand-gold: #c59b27;
+            --brand-dark: #231812;
+            --brand-maroon: #6e1a24;
+            --bg-cream: #fbf7ee;
+            --white: #ffffff;
+            --border-soft: #ebdccb;
+            --text-muted: #6e5e54;
+            --shadow-sm: 0 4px 15px rgba(43, 33, 24, 0.05);
+            --shadow-md: 0 10px 30px rgba(43, 33, 24, 0.08);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--dark); }
-
-        .menu-wrapper { max-width: 800px; margin: 0 auto; padding: 60px 20px; text-align: center; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--brand-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: inherit; cursor: pointer; border: none; }
+        .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
         /* HEADER */
-        .menu-header { margin-bottom: 50px; }
-        .menu-header h1 { font-family: 'Cinzel'; font-size: clamp(30px, 6vw, 45px); color: var(--primary); text-transform: uppercase; margin-bottom: 10px; }
-        .menu-date { font-size: 14px; color: #888; font-weight: 600; letter-spacing: 1px; }
-
-        /* CATEGORY TITLE */
-        .category-header { 
-            background: var(--dark); color: #fff; padding: 10px 25px; 
-            border-radius: 50px; display: inline-block; margin: 40px 0 20px; 
-            font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+        .site-header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 74px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-soft);
+            z-index: 1000; display: flex; align-items: center;
+        }
+        .header-content { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .hamburger-btn {
+            background: none; font-size: 22px; color: var(--brand-dark);
+            display: flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; border-radius: 8px; transition: 0.2s;
+        }
+        .hamburger-btn:hover { background: rgba(0,0,0,0.04); color: var(--brand-orange); }
+        .brand-logo { display: flex; align-items: center; gap: 12px; }
+        .brand-logo-text {
+            font-family: 'Cinzel', serif; font-size: 19px; font-weight: 900;
+            color: var(--brand-dark); letter-spacing: 1px; line-height: 1.1;
+        }
+        .brand-logo-text span {
+            display: block; font-size: 11px; font-family: 'Poppins', sans-serif;
+            font-weight: 600; color: var(--brand-orange); letter-spacing: 2px;
+        }
+        .header-right { display: flex; align-items: center; gap: 12px; }
+        .header-btn {
+            padding: 8px 18px; font-size: 12px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.5px; border-radius: 50px;
+            transition: 0.3s; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-outline { background: transparent; color: var(--brand-dark); border: 1.5px solid #dfd3c3; }
+        .btn-outline:hover { border-color: var(--brand-orange); color: var(--brand-orange); background: #fff; }
+        .header-btn.logged-in { padding: 4px 14px 4px 5px; border-color: var(--brand-green); background: #f5fbf5; }
+        .header-avatar {
+            width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
+            border: 1.5px solid var(--brand-green); display: block;
+        }
+        .cart-trigger {
+            background: var(--brand-dark); color: #fff; padding: 8px 16px; border-radius: 50px;
+            display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; transition: 0.3s;
+        }
+        .cart-trigger:hover { background: var(--brand-orange); transform: translateY(-2px); }
+        .cart-badge {
+            background: var(--brand-orange); color: #fff; font-size: 10px; font-weight: 800;
+            padding: 2px 7px; border-radius: 20px;
         }
 
-        /* MENU ITEM CARD */
-        .menu-item { 
-            background: #fff; padding: 20px; border-radius: 20px; 
-            display: flex; justify-content: space-between; align-items: center; 
-            margin-bottom: 15px; text-align: left; 
-            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
-            border-left: 6px solid var(--primary);
-            transition: 0.3s;
+        /* SIDEBAR */
+        .sidebar-overlay {
+            position: fixed; inset: 0; background: rgba(18, 12, 8, 0.6); backdrop-filter: blur(4px);
+            z-index: 99998; opacity: 0; visibility: hidden; transition: all 0.3s ease;
         }
-        .menu-item:hover { transform: scale(1.02); box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+        .sidebar-overlay.active { opacity: 1; visibility: visible; }
+        .sidebar-panel {
+            position: fixed; top: 0; left: -320px; width: 300px; height: 100%;
+            background: var(--white); z-index: 99999; box-shadow: 10px 0 35px rgba(0, 0, 0, 0.15);
+            transition: left 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex; flex-direction: column; overflow-y: auto;
+        }
+        .sidebar-panel.active { left: 0; }
+        .sidebar-head {
+            padding: 22px 20px; border-bottom: 1px solid var(--border-soft);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .sidebar-close {
+            background: none; font-size: 24px; color: var(--brand-dark);
+            width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; transition: 0.2s;
+        }
+        .sidebar-close:hover { background: #f5ebe0; color: var(--brand-orange); }
+        .sidebar-menu { list-style: none; padding: 15px 0; flex: 1; }
+        .sidebar-menu li a {
+            display: flex; align-items: center; gap: 14px; padding: 14px 24px;
+            font-size: 14px; font-weight: 500; color: var(--brand-dark); transition: 0.2s;
+        }
+        .sidebar-menu li a i { width: 20px; text-align: center; color: var(--brand-orange); font-size: 16px; }
+        .sidebar-menu li a:hover, .sidebar-menu li a.active-nav {
+            background: var(--bg-cream); color: var(--brand-orange); font-weight: 600;
+        }
+        .sidebar-footer {
+            padding: 20px; border-top: 1px solid var(--border-soft);
+            font-size: 12px; color: var(--text-muted); text-align: center;
+        }
 
-        .item-details h3 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 5px; }
-        .item-details p { font-size: 13px; color: #777; font-style: italic; }
-        
-        .item-price { font-size: 20px; font-weight: 800; color: var(--secondary); min-width: 90px; text-align: right; }
+        /* MAIN */
+        .main-wrapper { margin-top: 74px; padding-bottom: 80px; }
 
-        /* LOADING SPINNER */
-        .loader-box { padding: 100px 0; font-size: 18px; color: #aaa; }
-        .loader-box i { font-size: 40px; color: var(--primary); margin-bottom: 15px; }
+        .menu-hero {
+            background: linear-gradient(135deg, #fffdf9 0%, #f9eedc 100%);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 36px 0 30px;
+        }
+        .menu-hero-inner {
+            display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+        }
+        .menu-eyebrow {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: #eafaf1; color: #1e8449; border: 1px solid #bce8ce;
+            font-size: 11.5px; font-weight: 700; padding: 4px 12px; border-radius: 50px;
+            margin-bottom: 8px;
+        }
+        .menu-title {
+            font-family: 'Cinzel', serif; font-size: clamp(24px, 5vw, 34px); font-weight: 900;
+            color: var(--brand-dark); line-height: 1.2;
+        }
+        .menu-sub { font-size: 13.5px; color: var(--text-muted); margin-top: 6px; }
+        .menu-date-pill {
+            background: var(--white); border: 1.5px solid var(--border-soft);
+            padding: 10px 16px; border-radius: 16px; text-align: right;
+            font-size: 12.5px; color: var(--text-muted);
+        }
+        .menu-date-pill strong { display: block; color: var(--brand-dark); font-size: 13.5px; }
 
-        /* ORDER BUTTON */
+        /* CONTROLS */
+        .menu-controls {
+            background: var(--white); border: 1px solid var(--border-soft);
+            border-radius: 18px; padding: 16px 18px; margin: 24px 0 18px;
+            box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;
+        }
+        .controls-row {
+            display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        }
+        .search-wrap { flex: 1; min-width: 210px; position: relative; }
+        .search-wrap i {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted);
+        }
+        .search-wrap input {
+            width: 100%; padding: 10px 14px 10px 38px; border: 1.5px solid var(--border-soft);
+            border-radius: 50px; font-family: inherit; font-size: 13.5px;
+            background: var(--bg-cream); color: var(--brand-dark);
+        }
+        .search-wrap input:focus { border-color: var(--brand-orange); background: var(--white); }
+
+        .avail-toggle {
+            padding: 10px 16px; border-radius: 50px; font-size: 12.5px; font-weight: 700;
+            background: var(--bg-cream); border: 1.5px solid var(--border-soft); color: var(--brand-dark);
+            display: inline-flex; align-items: center; gap: 7px; transition: 0.2s;
+        }
+        .avail-toggle.active {
+            background: #eafaf1; border-color: var(--brand-green); color: #1e8449;
+        }
+        .refresh-btn {
+            width: 40px; height: 40px; border-radius: 50%; background: var(--bg-cream);
+            border: 1.5px solid var(--border-soft); color: var(--brand-dark);
+            display: inline-flex; align-items: center; justify-content: center; transition: 0.2s;
+        }
+        .refresh-btn:hover { background: var(--brand-orange); color: var(--white); border-color: var(--brand-orange); }
+
+        .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .cat-pill {
+            padding: 7px 15px; border-radius: 50px; font-size: 12.5px; font-weight: 600;
+            background: var(--bg-cream); border: 1px solid var(--border-soft); color: var(--brand-dark);
+            transition: 0.2s;
+        }
+        .cat-pill:hover { border-color: var(--brand-orange); color: var(--brand-orange); }
+        .cat-pill.active { background: var(--brand-orange); color: var(--white); border-color: var(--brand-orange); }
+
+        /* SECTIONS & CARDS */
+        .menu-section { margin-top: 26px; }
+        .menu-sec-head {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--border-soft);
+        }
+        .menu-sec-title {
+            font-family: 'Cinzel', serif; font-size: 20px; font-weight: 900; color: var(--brand-dark);
+        }
+        .menu-sec-badge {
+            font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 50px;
+            background: var(--white); border: 1px solid var(--border-soft); color: var(--text-muted);
+        }
+
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+        }
+        .m-card {
+            background: var(--white); border: 1px solid var(--border-soft);
+            border-left: 5px solid var(--brand-green);
+            border-radius: 18px; padding: 18px; box-shadow: var(--shadow-sm);
+            display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .m-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        .m-card.is-soldout { border-left-color: var(--brand-maroon); opacity: 0.85; }
+
+        .m-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .m-name { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 800; color: var(--brand-dark); }
+        .m-status {
+            font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 50px; white-space: nowrap;
+        }
+        .m-status.avail { background: #eafaf1; color: #1e8449; border: 1px solid #bce8ce; }
+        .m-status.out { background: #f6eff0; color: var(--brand-maroon); border: 1px solid #e6c8cc; }
+
+        .m-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+        .m-bottom {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding-top: 10px; border-top: 1px dashed var(--border-soft); flex-wrap: wrap;
+        }
+        .m-price { font-size: 14.5px; font-weight: 800; color: var(--brand-orange); }
+        .m-price.ask { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+
+        .m-wa-btn {
+            background: #eafaf1; color: #1e8449; border: 1.5px solid #bce8ce;
+            padding: 7px 14px; border-radius: 50px; font-size: 12px; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+        }
+        .m-wa-btn:hover { background: var(--brand-green); color: var(--white); border-color: var(--brand-green); }
+
+        .state-card {
+            background: var(--white); border: 1px solid var(--border-soft); border-radius: 18px;
+            padding: 40px 20px; text-align: center; color: var(--text-muted); margin-top: 20px;
+        }
+
+        /* FLOATING WHATSAPP */
         .order-btn-float {
-            position: fixed; bottom: 30px; right: 30px; 
-            background: #25d366; color: white; padding: 15px 30px; 
-            border-radius: 50px; font-weight: 800; text-decoration: none;
-            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
-            display: flex; align-items: center; gap: 10px; z-index: 1000;
-            transition: 0.3s;
+            position: fixed; bottom: 22px; right: 20px;
+            background: #25d366; color: white; padding: 13px 22px;
+            border-radius: 50px; font-weight: 700; font-size: 13.5px;
+            box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35);
+            display: inline-flex; align-items: center; gap: 9px; z-index: 999; transition: 0.2s;
         }
-        .order-btn-float:hover { transform: translateY(-5px); background: #128c7e; }
+        .order-btn-float:hover { transform: translateY(-3px); background: #128c7e; }
 
-        @media (max-width: 600px) {
-            .menu-item { padding: 15px; }
-            .item-details h3 { font-size: 16px; }
-            .item-price { font-size: 18px; }
+        /* FOOTER */
+        .site-footer {
+            background: var(--brand-dark); color: rgba(255,255,255,0.8);
+            padding: 42px 0 22px; border-top: 4px solid var(--brand-gold);
+        }
+        .footer-bottom { text-align: center; font-size: 12px; opacity: 0.8; }
+
+        @media (max-width: 768px) {
+            .site-header { height: 64px; }
+            .main-wrapper { margin-top: 64px; }
+            .brand-logo-text { display: none; }
+            .header-btn span { display: none; }
+            .header-btn { padding: 8px 12px; }
+            .header-btn.logged-in { padding: 3px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .menu-date-pill { width: 100%; text-align: left; }
+            .order-btn-float { bottom: 14px; right: 14px; padding: 11px 16px; font-size: 12.5px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="menu-wrapper">
-        <div class="menu-header">
-            <p style="color: var(--secondary); font-weight: 800; letter-spacing: 2px;">HANDCRAFTED TASTE</p>
-            <h1>Special Menu</h1>
-            <div class="menu-date" id="today-date">---</div>
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Open Menu">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                    <a href="index.html" class="brand-logo">
+                        <img src="logo.png" alt="Bachhrawan Swad"
+                             style="height: clamp(38px, 6vw, 50px); width: auto; max-width: 140px; object-fit: contain; flex-shrink: 0;">
+                        <div class="brand-logo-text">
+                            बछरावाँ स्वाद
+                            <span>PURE &amp; FRESH</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="header-right">
+                    <a href="auth.html" id="header-auth-btn" class="header-btn btn-outline">
+                        <i class="fa-regular fa-user" id="header-auth-icon"></i>
+                        <img id="header-auth-avatar" class="header-avatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile" style="display:none;">
+                        <span id="header-auth-text">Sign In</span>
+                    </a>
+                    <a href="cart.html" class="cart-trigger">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="header-cart-count" class="cart-badge">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- OFF-CANVAS SIDEBAR -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar-panel" id="sidebarPanel">
+        <div class="sidebar-head">
+            <div style="font-family:'Cinzel', serif; font-weight:900; color:var(--brand-orange); font-size:18px;">
+                BACHHRAWAN SWAD
+            </div>
+            <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Close Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
 
-        <div id="menu-loading" class="loader-box">
-            <i class="fa-solid fa-utensils fa-spin"></i><br>
-            Preparing Today's Delights...
-        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="shop.html"><i class="fa-solid fa-store"></i> Shop / All Products</a></li>
+            <li><a href="daily-menu.html" class="active-nav"><i class="fa-solid fa-utensils"></i> Daily Special Menu</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-wallet"></i> Swad Wallet</a></li>
+            <li><a href="track-order.html"><i class="fa-solid fa-truck-fast"></i> Track Your Order</a></li>
+            <li><a href="token.html"><i class="fa-solid fa-ticket"></i> Counter Token</a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> My Bag</a></li>
+            <li><a href="auth.html" id="sidebar-auth-link"><i class="fa-solid fa-arrow-right-to-bracket"></i> <span>Login / Register</span></a></li>
+        </ul>
 
-        <div id="menu-container">
-            <!-- Data from Google Sheets will load here -->
+        <div class="sidebar-footer">
+            <p>लालगंज रोड, बछरावाँ, रायबरेली</p>
+            <p style="font-weight:700; color:var(--brand-dark); margin-top:4px;">जहाँ हर कौर में अपनापन है</p>
         </div>
+    </aside>
 
-        <div style="margin-top: 60px; opacity: 0.5; font-size: 12px;">
-            <p>* Prices are inclusive of all taxes.</p>
-            <p>* Freshly prepared in our hygienic village kitchen.</p>
-        </div>
-    </div>
+    <!-- MAIN -->
+    <main class="main-wrapper">
+        <section class="menu-hero">
+            <div class="container">
+                <div class="menu-hero-inner">
+                    <div>
+                        <span class="menu-eyebrow"><i class="fa-solid fa-circle" style="font-size:8px;"></i> Google Sheets से लाइव</span>
+                        <h1 class="menu-title">आज का स्पेशल मेन्यू</h1>
+                        <p class="menu-sub">ताज़ा नाश्ता, कुल्हड़ चाय, फ़ास्ट फ़ूड, देसी भोजन और शुद्ध मिठाइयाँ</p>
+                    </div>
+                    <div class="menu-date-pill">
+                        <strong id="today-date">---</strong>
+                        <span id="last-sync-text">लोड हो रहा है...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="menu-controls">
+                <div class="controls-row">
+                    <div class="search-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="menu-search" placeholder="मेन्यू में खोजें (जैसे समोसा, चाय, मोमोस, लड्डू)..." aria-label="Search menu">
+                    </div>
+                    <button type="button" class="avail-toggle" id="avail-only-btn">
+                        <i class="fa-regular fa-circle-check"></i> सिर्फ़ Available
+                    </button>
+                    <button type="button" class="refresh-btn" id="refresh-menu-btn" title="ताज़ा करें" aria-label="ताज़ा करें">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+                <div class="cat-pills" id="cat-pills">
+                    <button type="button" class="cat-pill active" data-cat="All">All Menu</button>
+                </div>
+            </div>
+
+            <div id="menu-container">
+                <div class="state-card">
+                    <i class="fa-solid fa-utensils fa-spin" style="font-size:28px; color:var(--brand-orange); margin-bottom:10px;"></i>
+                    <p>आज का मेन्यू लोड हो रहा है...</p>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Floating WhatsApp Order -->
-    <a href="https://wa.me/919140743445" class="order-btn-float" id="wa-link">
-        <i class="fa-brands fa-whatsapp" style="font-size: 24px;"></i> ORDER ON WHATSAPP
+    <a href="https://wa.me/919140743445" class="order-btn-float" id="wa-link" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp" style="font-size:20px;"></i> WhatsApp पर ऑर्डर / पूछें
     </a>
 
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p style="font-weight:700; color:#fff; margin-bottom:4px;">Bachhrawan Swad (जायका-ए-बछरावाँ)</p>
+                <p>लालगंज रोड, बछरावाँ, रायबरेली, उत्तर प्रदेश • स्वाद ऐसा जो दिल में बस जाए...</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebarPanel').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+    </script>
+
     <script type="module">
-        import { scriptURL } from "./firebase-config.js";
+        import { auth, db } from "./firebase-config.js";
+        import { BUSINESS, DAILY_MENU_SHEET_URL } from "./app-config.js";
         import { esc, whatsappLink } from "./utils.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-        // Set Real-time Date
-        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-        document.getElementById('today-date').innerText = new Date().toLocaleDateString('en-IN', dateOptions);
+        const container = document.getElementById("menu-container");
+        const catPillsEl = document.getElementById("cat-pills");
+        const searchInput = document.getElementById("menu-search");
+        const availBtn = document.getElementById("avail-only-btn");
+        const refreshBtn = document.getElementById("refresh-menu-btn");
+        const lastSyncEl = document.getElementById("last-sync-text");
 
-        // Fetch Data from Google Sheet
-        async function fetchMenu() {
-            const container = document.getElementById('menu-container');
-            const loader = document.getElementById('menu-loading');
+        let allItems = [];
+        let activeCat = "All";
+        let onlyAvailable = false;
+        let searchQuery = "";
 
-            try {
-                // IMPORTANT: scriptURL comes from firebase-config.js
-                const response = await fetch(scriptURL);
-                const data = await response.json();
+        // IST Date
+        document.getElementById("today-date").textContent = new Date().toLocaleDateString("hi-IN", {
+            timeZone: "Asia/Kolkata",
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
 
-                loader.style.display = 'none';
-                container.innerHTML = '';
+        // Update floating WhatsApp link
+        document.getElementById("wa-link").href = whatsappLink(
+            BUSINESS.whatsapp,
+            "नमस्ते Bachhrawan Swad! 🙏\nमुझे आज के स्पेशल मेन्यू के बारे में पूछना है।"
+        );
 
-                // Group by Category
-                const groups = {};
-                data.forEach(item => {
-                    if (!groups[item.category]) groups[item.category] = [];
-                    groups[item.category].push(item);
+        // Cart badge
+        try {
+            const cart = JSON.parse(localStorage.getItem("myCart")) || [];
+            const count = cart.reduce((acc, it) => acc + (Number(it.qty) || 1), 0);
+            const badge = document.getElementById("header-cart-count");
+            if (badge) badge.textContent = count;
+        } catch (e) {}
+
+        function parseCSV(text) {
+            const clean = String(text || "").replace(/^\uFEFF/, "");
+            const rows = [];
+            let row = [], field = "", inQuotes = false;
+            for (let i = 0; i < clean.length; i++) {
+                const ch = clean[i];
+                if (inQuotes) {
+                    if (ch === '"') {
+                        if (clean[i + 1] === '"') { field += '"'; i++; }
+                        else { inQuotes = false; }
+                    } else { field += ch; }
+                } else {
+                    if (ch === '"') { inQuotes = true; }
+                    else if (ch === ",") { row.push(field.trim()); field = ""; }
+                    else if (ch === "\r" || ch === "\n") {
+                        if (ch === "\r" && clean[i + 1] === "\n") i++;
+                        row.push(field.trim());
+                        if (row.some((c) => c !== "")) rows.push(row);
+                        row = []; field = "";
+                    } else { field += ch; }
+                }
+            }
+            if (field !== "" || row.length > 0) {
+                row.push(field.trim());
+                if (row.some((c) => c !== "")) rows.push(row);
+            }
+            return rows;
+        }
+
+        function buildCategoryPills() {
+            const cats = ["All", ...new Set(allItems.map((i) => i.category).filter(Boolean))];
+            catPillsEl.innerHTML = "";
+            cats.forEach((cat) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `cat-pill${cat === activeCat ? " active" : ""}`;
+                btn.textContent = cat === "All" ? "All Menu" : cat;
+                btn.addEventListener("click", () => {
+                    activeCat = cat;
+                    buildCategoryPills();
+                    renderMenu();
                 });
+                catPillsEl.appendChild(btn);
+            });
+        }
 
-                // Generate HTML
-                for (const [category, items] of Object.entries(groups)) {
-                    // Category Header
-                    container.innerHTML += `<div class="category-header">${esc(category)}</div>`;
-                    
-                    // Items
-                    items.forEach(item => {
-                        container.innerHTML += `
-                            <div class="menu-item">
-                                <div class="item-details">
-                                    <h3>${esc(item.name)}</h3>
-                                    <p>${esc(item.desc)}</p>
+        function renderMenu() {
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = allItems.filter((it) => {
+                const matchCat = activeCat === "All" || it.category === activeCat;
+                const matchAvail = !onlyAvailable || it.available;
+                const matchQ = !q || it.item.toLowerCase().includes(q) || it.desc.toLowerCase().includes(q) || it.category.toLowerCase().includes(q);
+                return matchCat && matchAvail && matchQ;
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="state-card">इस फ़िल्टर में कोई आइटम नहीं मिला। कृपया अन्य श्रेणी देखें या WhatsApp पर कन्फ़र्म करें।</div>`;
+                return;
+            }
+
+            const groups = {};
+            filtered.forEach((it) => {
+                const cat = it.category || "Special";
+                if (!groups[cat]) groups[cat] = [];
+                groups[cat].push(it);
+            });
+
+            container.innerHTML = Object.entries(groups).map(([cat, items]) => {
+                const cardsHtml = items.map((it) => {
+                    const waHref = whatsappLink(
+                        BUSINESS.whatsapp,
+                        `नमस्ते Bachhrawan Swad! 🙏\nमुझे *${it.item}* के बारे में जानकारी / ऑर्डर करना है।`
+                    );
+                    return `
+                        <article class="m-card${it.available ? "" : " is-soldout"}">
+                            <div>
+                                <div class="m-top">
+                                    <h3 class="m-name">${esc(it.item)}</h3>
+                                    <span class="m-status ${it.available ? "avail" : "out"}">
+                                        ${it.available ? "अभी उपलब्ध" : "खत्म / बंद"}
+                                    </span>
                                 </div>
-                                <div class="item-price">₹${esc(item.price)}</div>
+                                ${it.desc ? `<p class="m-desc" style="margin-top:6px;">${esc(it.desc)}</p>` : ""}
                             </div>
-                        `;
+                            <div class="m-bottom">
+                                ${it.price
+                                    ? `<span class="m-price">${esc(it.price)}</span>`
+                                    : `<span class="m-price ask">रेट कन्फ़र्म करें</span>`
+                                }
+                                <a href="${esc(waHref)}" target="_blank" rel="noopener noreferrer" class="m-wa-btn">
+                                    <i class="fa-brands fa-whatsapp"></i> पूछें / ऑर्डर करें
+                                </a>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+
+                return `
+                    <section class="menu-section">
+                        <div class="menu-sec-head">
+                            <h2 class="menu-sec-title">${esc(cat)}</h2>
+                            <span class="menu-sec-badge">${items.length} आइटम</span>
+                        </div>
+                        <div class="menu-grid">${cardsHtml}</div>
+                    </section>
+                `;
+            }).join("");
+        }
+
+        async function loadMenu(isManual = false) {
+            if (isManual) refreshBtn.querySelector("i").classList.add("fa-spin");
+            try {
+                const sep = DAILY_MENU_SHEET_URL.includes("?") ? "&" : "?";
+                const res = await fetch(`${DAILY_MENU_SHEET_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const rows = parseCSV(await res.text());
+                if (rows.length < 2) throw new Error("Empty sheet");
+
+                const headers = rows[0].map((h) => h.toLowerCase().replace(/\s+/g, " ").trim());
+                const iCat = headers.indexOf("category");
+                const iItem = headers.indexOf("item");
+                const iPrice = headers.indexOf("price");
+                const iDesc = headers.indexOf("description");
+                const iAvail = headers.indexOf("available");
+
+                if (iItem === -1) throw new Error("Missing Item column");
+
+                allItems = [];
+                for (let i = 1; i < rows.length; i++) {
+                    const r = rows[i];
+                    const item = (r[iItem] || "").trim();
+                    if (!item) continue;
+                    const availRaw = iAvail !== -1 ? (r[iAvail] || "").trim().toLowerCase() : "true";
+                    allItems.push({
+                        category: iCat !== -1 && r[iCat] ? r[iCat].trim() : "Special",
+                        item,
+                        price: iPrice !== -1 ? (r[iPrice] || "").trim() : "",
+                        desc: iDesc !== -1 ? (r[iDesc] || "").trim() : "",
+                        available: availRaw === "true" || availRaw === "yes" || availRaw === "1" || availRaw === "available"
                     });
                 }
 
-                // Update WhatsApp Link with Menu Context
-                const waLink = document.getElementById('wa-link');
-                const menuUrl = window.location.href;
-                waLink.href = whatsappLink(
-                    "919140743445",
-                    `Namaste Bachhrawan Swad! 🙏\nMujhe aaj ke *Special Menu* se kuch order karna hai.\n\nMenu Link: ${menuUrl}`
-                );
-
-            } catch (error) {
-                console.error("Menu Fetch Error:", error);
-                loader.innerHTML = `<p style="color:red;">Menu load nahi ho paya. Kripya refresh karein!</p>`;
+                const timeStr = new Date().toLocaleTimeString("en-GB", {
+                    timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false
+                });
+                lastSyncEl.textContent = `आख़िरी अपडेट: ${timeStr} IST`;
+                buildCategoryPills();
+                renderMenu();
+            } catch (err) {
+                console.error("Daily menu fetch error:", err);
+                lastSyncEl.textContent = "कन्फ़र्म करें";
+                container.innerHTML = `<div class="state-card">मेन्यू लोड नहीं हो सका। कृपया ताज़ा स्थिति जानने के लिए WhatsApp पर संपर्क करें।</div>`;
+            } finally {
+                refreshBtn.querySelector("i").classList.remove("fa-spin");
             }
         }
 
-        fetchMenu();
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderMenu();
+        });
+
+        availBtn.addEventListener("click", () => {
+            onlyAvailable = !onlyAvailable;
+            availBtn.classList.toggle("active", onlyAvailable);
+            renderMenu();
+        });
+
+        refreshBtn.addEventListener("click", () => loadMenu(true));
+
+        // Header Auth Avatar Sync
+        const DEFAULT_AVATAR = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+        const authBtn = document.getElementById("header-auth-btn");
+        const authIcon = document.getElementById("header-auth-icon");
+        const authAvatar = document.getElementById("header-auth-avatar");
+        const authText = document.getElementById("header-auth-text");
+        const sidebarAuthLink = document.getElementById("sidebar-auth-link");
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                let photoURL = user.photoURL || "";
+                let displayName = user.displayName || "";
+                try {
+                    const snap = await getDoc(doc(db, "users", user.uid));
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data.photoURL) photoURL = data.photoURL;
+                        if (data.name) displayName = data.name;
+                    }
+                } catch (e) {}
+
+                authBtn.href = "dashboard.html";
+                authBtn.classList.add("logged-in");
+                authIcon.style.display = "none";
+                authAvatar.src = photoURL || DEFAULT_AVATAR;
+                authAvatar.style.display = "block";
+                authText.textContent = displayName ? displayName.split(" ")[0] : "Dashboard";
+
+                if (sidebarAuthLink) {
+                    sidebarAuthLink.href = "dashboard.html";
+                    const span = sidebarAuthLink.querySelector("span");
+                    if (span) span.textContent = "My Dashboard";
+                }
+            }
+        });
+
+        loadMenu(false);
     </script>
 </body>
 </html>
