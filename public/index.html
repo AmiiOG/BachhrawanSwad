@@ -1679,14 +1679,18 @@
                 .bs-status-wrap { padding: 14px 20px 0; }
                 .bs-status-bar {
                     max-width: 1200px; margin: 0 auto;
-                    background: var(--white, #ffffff);
+                    background: linear-gradient(135deg, #ffffff 0%, #fffaf2 100%);
                     border: 1.5px solid var(--border-soft, #ebdccb);
-                    border-radius: 18px; padding: 14px 20px;
-                    box-shadow: 0 6px 20px rgba(43, 33, 24, 0.06);
+                    border-radius: 20px; padding: 14px 20px;
+                    box-shadow: 0 8px 24px rgba(43, 33, 24, 0.07);
                     display: flex; align-items: center; justify-content: space-between;
-                    gap: 14px; flex-wrap: wrap;
+                    gap: 14px; flex-wrap: wrap; position: relative; overflow: hidden;
                 }
-                .bs-status-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+                .bs-status-bar::before {
+                    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+                    background: linear-gradient(180deg, var(--brand-green, #27ae60), var(--brand-orange, #d35400));
+                }
+                .bs-status-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; padding-left: 6px; }
                 .bs-open-pill {
                     display: inline-flex; align-items: center; gap: 7px;
                     padding: 5px 12px; border-radius: 50px;
@@ -1698,12 +1702,18 @@
                 }
                 .bs-status-dot {
                     width: 8px; height: 8px; border-radius: 50%; background: #27ae60;
+                    animation: bsDotPulse 1.6s infinite;
                 }
-                .bs-open-pill.is-closed .bs-status-dot { background: #6e1a24; }
+                .bs-open-pill.is-closed .bs-status-dot { background: #6e1a24; animation: none; }
+                @keyframes bsDotPulse {
+                    0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.6); }
+                    70% { box-shadow: 0 0 0 7px rgba(39, 174, 96, 0); }
+                    100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+                }
                 .bs-status-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
                 .bs-status-main {
                     font-family: 'Cinzel', 'Rozha One', serif;
-                    font-size: 17px; font-weight: 700; color: var(--brand-dark, #231812); line-height: 1.3;
+                    font-size: 17.5px; font-weight: 700; color: var(--brand-dark, #231812); line-height: 1.3;
                 }
                 .bs-status-sub {
                     font-size: 12.5px; color: var(--text-muted, #6e5e54); line-height: 1.45;
@@ -1712,15 +1722,32 @@
                     display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
                 }
                 .bs-timer-chip {
-                    background: #fff4e6; color: var(--brand-orange, #d35400);
-                    border: 1px solid #f5cba7; padding: 7px 14px; border-radius: 50px;
+                    background: linear-gradient(135deg, #fff4e6 0%, #fde6cc 100%);
+                    color: var(--brand-orange, #d35400);
+                    border: 1.5px solid #f5cba7; padding: 7px 14px; border-radius: 50px;
                     font-size: 12.5px; font-weight: 700; white-space: nowrap;
                     display: inline-flex; align-items: center; gap: 7px;
+                    font-variant-numeric: tabular-nums;
+                    animation: bsTimerGlow 2.4s ease-in-out infinite;
                 }
-                .bs-ist-chip {
-                    font-size: 11.5px; font-weight: 600; color: var(--text-muted, #6e5e54);
+                @keyframes bsTimerGlow {
+                    0%, 100% { box-shadow: 0 0 0 0 rgba(211, 84, 0, 0.14); }
+                    50% { box-shadow: 0 0 0 5px rgba(211, 84, 0, 0.04); }
+                }
+                .bs-timer-tick {
+                    display: inline-block;
+                    animation: bsTickBeat 1s infinite;
+                }
+                @keyframes bsTickBeat {
+                    0%, 100% { transform: scale(1); }
+                    50% { transform: scale(1.12); }
+                }
+                .bs-date-chip {
+                    font-size: 11.5px; font-weight: 600; color: var(--brand-dark, #231812);
                     background: var(--bg-cream, #fbf7ee); border: 1px solid var(--border-soft, #ebdccb);
-                    padding: 6px 11px; border-radius: 50px; white-space: nowrap;
+                    padding: 6px 12px; border-radius: 50px; white-space: nowrap;
+                    font-variant-numeric: tabular-nums;
+                    display: inline-flex; align-items: center; gap: 6px;
                 }
                 @media (max-width: 700px) {
                     .bs-status-wrap { padding: 12px 14px 0; }
@@ -1728,6 +1755,7 @@
                     .bs-status-main { font-size: 15.5px; }
                     .bs-status-right { width: 100%; justify-content: space-between; }
                     .bs-timer-chip { font-size: 12px; padding: 6px 12px; }
+                    .bs-date-chip { font-size: 11px; padding: 5px 10px; }
                 }
             </style>
             <div class="bs-status-bar">
@@ -1738,90 +1766,195 @@
                     </span>
                     <div class="bs-status-info">
                         <div class="bs-status-main" id="bs-status-main">Bachhrawan Swad</div>
-                        <div class="bs-status-sub" id="bs-status-sub">ताज़ा नाश्ता व कुल्हड़ चाय</div>
+                        <div class="bs-status-sub" id="bs-status-sub">सुबह 5:00 से रात 8:30 बजे तक</div>
                     </div>
                 </div>
                 <div class="bs-status-right">
                     <span class="bs-timer-chip" id="bs-timer-chip">
-                        <i class="fa-regular fa-clock"></i>
+                        <i class="fa-regular fa-clock bs-timer-tick"></i>
                         <span id="bs-timer-text">—</span>
                     </span>
-                    <span class="bs-ist-chip" id="bs-ist-clock">— IST</span>
+                    <span class="bs-date-chip" id="bs-ist-clock">—</span>
                 </div>
             </div>
-            <script>
-                (function () {
-                    const pill = document.getElementById("bs-open-pill");
-                    const openText = document.getElementById("bs-open-text");
-                    const mainEl = document.getElementById("bs-status-main");
-                    const subEl = document.getElementById("bs-status-sub");
-                    const timerText = document.getElementById("bs-timer-text");
-                    const clockEl = document.getElementById("bs-ist-clock");
+            <script type="module">
+                import { SHOP_TIMINGS_SHEET_URL } from "./app-config.js";
 
-                    function getISTParts() {
-                        const parts = new Intl.DateTimeFormat("en-GB", {
-                            timeZone: "Asia/Kolkata",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                            hour12: false
-                        }).formatToParts(new Date());
-                        const map = {};
-                        parts.forEach(function (p) { map[p.type] = p.value; });
-                        const h = parseInt(map.hour, 10) % 24;
-                        const m = parseInt(map.minute, 10);
-                        const pad = function (n) { return String(n).padStart(2, "0"); };
-                        return { minutes: h * 60 + m, label: pad(h) + ":" + pad(m) + " IST" };
-                    }
+                const pill = document.getElementById("bs-open-pill");
+                const openText = document.getElementById("bs-open-text");
+                const mainEl = document.getElementById("bs-status-main");
+                const subEl = document.getElementById("bs-status-sub");
+                const timerText = document.getElementById("bs-timer-text");
+                const clockEl = document.getElementById("bs-ist-clock");
 
-                    function fmtDuration(mins) {
-                        const h = Math.floor(mins / 60);
-                        const m = mins % 60;
-                        if (h > 0 && m > 0) return h + " घंटे " + m + " मिनट";
-                        if (h > 0) return h + " घंटे";
-                        return m + " मिनट";
-                    }
+                let configRows = [
+                    { key: "shop_hours", start: "05:00", end: "20:30", message: "दुकान अभी खुली है", sub: "सुबह 5:00 से रात 8:30 बजे तक", mode: "AUTO" },
+                    { key: "morning_chai", start: "05:00", end: "08:00", message: "सुबह की गरमा-गरम कुल्हड़ चाय तैयार है", sub: "गेंद पकौड़ा सुबह 8:00 बजे से शुरू होगा ☕", mode: "TRUE" },
+                    { key: "gend_pakoda", start: "08:00", end: "13:00", message: "गेंद पकौड़ा का समय चल रहा है (सुबह 8 से दोपहर 1)", sub: "गरमा-गरम गेंद पकौड़ा, कुल्हड़ चाय व नाश्ता तैयार है ☕", mode: "TRUE" },
+                    { key: "prep_break", start: "13:00", end: "14:00", message: "दोपहर के फ़ास्ट फ़ूड की तैयारी चल रही है", sub: "2:00 बजे से अन्य फ़ास्ट फ़ूड मिलेंगे • कुल्हड़ चाय उपलब्ध ☕", mode: "TRUE" },
+                    { key: "fast_food", start: "14:00", end: "20:30", message: "फ़ास्ट फ़ूड व शाम का नाश्ता उपलब्ध है", sub: "2:00 बजे से चाउमीन, मोमोस, स्प्रिंग रोल व कुल्हड़ चाय तैयार है 🍽️", mode: "TRUE" }
+                ];
 
-                    function updateStatus() {
-                        const ist = getISTParts();
-                        const now = ist.minutes;
-                        clockEl.textContent = ist.label;
-
-                        const GEND_START = 8 * 60;   // 08:00
-                        const GEND_END = 13 * 60;    // 13:00 (1:00 PM)
-                        const FAST_START = 14 * 60;  // 14:00 (2:00 PM)
-                        const CLOSE_TIME = 21 * 60 + 30; // 21:30 (9:30 PM)
-
-                        if (now >= GEND_START && now < GEND_END) {
-                            pill.classList.remove("is-closed");
-                            openText.textContent = "दुकान अभी खुली है";
-                            mainEl.textContent = "गेंद पकौड़ा का समय चल रहा है (सुबह 8 से दोपहर 1)";
-                            subEl.textContent = "गरमा-गरम गेंद पकौड़ा, कुल्हड़ चाय व नाश्ता तैयार है ☕";
-                            timerText.textContent = fmtDuration(GEND_END - now) + " बाकी";
-                        } else if (now >= GEND_END && now < FAST_START) {
-                            pill.classList.remove("is-closed");
-                            openText.textContent = "दुकान अभी खुली है";
-                            mainEl.textContent = "दोपहर के फ़ास्ट फ़ूड की तैयारी चल रही है";
-                            subEl.textContent = "2:00 बजे से अन्य फ़ास्ट फ़ूड मिलेंगे • कुल्हड़ चाय व मिठाई उपलब्ध ☕";
-                            timerText.textContent = "फ़ास्ट फ़ूड में " + fmtDuration(FAST_START - now) + " बाकी";
-                        } else if (now >= FAST_START && now < CLOSE_TIME) {
-                            pill.classList.remove("is-closed");
-                            openText.textContent = "दुकान अभी खुली है";
-                            mainEl.textContent = "फ़ास्ट फ़ूड व शाम का नाश्ता उपलब्ध है";
-                            subEl.textContent = "2:00 बजे से चाउमीन, मोमोस, स्प्रिंग रोल व कुल्हड़ चाय तैयार है 🍽️";
-                            timerText.textContent = "गेंद पकौड़ा कल सुबह 8 बजे";
+                function parseCSV(text) {
+                    const clean = String(text || "").replace(/^\uFEFF/, "");
+                    const rows = [];
+                    let row = [], field = "", inQuotes = false;
+                    for (let i = 0; i < clean.length; i++) {
+                        const ch = clean[i];
+                        if (inQuotes) {
+                            if (ch === '"') {
+                                if (clean[i + 1] === '"') { field += '"'; i++; }
+                                else { inQuotes = false; }
+                            } else { field += ch; }
                         } else {
-                            pill.classList.add("is-closed");
-                            openText.textContent = "दुकान अभी बंद है";
-                            mainEl.textContent = "कल सुबह 8:00 बजे फिर मिलेंगे";
-                            subEl.textContent = "सुबह 8:00 से 1:00 तक गेंद पकौड़ा और 2:00 बजे से फ़ास्ट फ़ूड मिलता है 😊";
-                            const minsToOpen = now < GEND_START ? (GEND_START - now) : ((24 * 60 - now) + GEND_START);
-                            timerText.textContent = "खुलने में " + fmtDuration(minsToOpen);
+                            if (ch === '"') { inQuotes = true; }
+                            else if (ch === ",") { row.push(field.trim()); field = ""; }
+                            else if (ch === "\r" || ch === "\n") {
+                                if (ch === "\r" && clean[i + 1] === "\n") i++;
+                                row.push(field.trim());
+                                if (row.some((c) => c !== "")) rows.push(row);
+                                row = []; field = "";
+                            } else { field += ch; }
+                        }
+                    }
+                    if (field !== "" || row.length > 0) {
+                        row.push(field.trim());
+                        if (row.some((c) => c !== "")) rows.push(row);
+                    }
+                    return rows;
+                }
+
+                function parseHHMM(str) {
+                    const m = String(str || "").trim().match(/^(\d{1,2}):(\d{2})$/);
+                    if (!m) return null;
+                    const h = parseInt(m[1], 10), min = parseInt(m[2], 10);
+                    if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+                    return h * 3600 + min * 60;
+                }
+
+                function fmtHMS(totalSecs) {
+                    const s = Math.max(0, Math.floor(totalSecs));
+                    const hh = Math.floor(s / 3600);
+                    const mm = Math.floor((s % 3600) / 60);
+                    const ss = s % 60;
+                    const pad = (n) => String(n).padStart(2, "0");
+                    return `${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+                }
+
+                function getISTNow() {
+                    const d = new Date();
+                    const parts = new Intl.DateTimeFormat("en-GB", {
+                        timeZone: "Asia/Kolkata",
+                        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+                    }).formatToParts(d);
+                    const map = {};
+                    parts.forEach((p) => { map[p.type] = p.value; });
+                    const h = parseInt(map.hour, 10) % 24;
+                    const m = parseInt(map.minute, 10);
+                    const s = parseInt(map.second, 10);
+                    const pad = (n) => String(n).padStart(2, "0");
+                    const dateHindi = d.toLocaleDateString("hi-IN", {
+                        timeZone: "Asia/Kolkata",
+                        weekday: "long", day: "numeric", month: "short", year: "numeric"
+                    });
+                    return {
+                        secs: h * 3600 + m * 60 + s,
+                        dateLabel: `${dateHindi} • ${pad(h)}:${pad(m)}:${pad(s)} IST`
+                    };
+                }
+
+                function renderStatus() {
+                    const ist = getISTNow();
+                    const now = ist.secs;
+                    clockEl.textContent = ist.dateLabel;
+
+                    const shopRow = configRows.find((r) => r.key === "shop_hours") || { start: "05:00", end: "20:30", message: "दुकान अभी खुली है", sub: "सुबह 5:00 से रात 8:30 बजे तक", mode: "AUTO" };
+                    const openSec = parseHHMM(shopRow.start) ?? (5 * 3600);
+                    const closeSec = parseHHMM(shopRow.end) ?? (20 * 3600 + 1800);
+                    const mode = String(shopRow.mode || "AUTO").trim().toUpperCase();
+
+                    const isOpen = mode === "FORCE_OPEN" ? true : (mode === "FORCE_CLOSED" ? false : (now >= openSec && now < closeSec));
+
+                    if (!isOpen) {
+                        pill.classList.add("is-closed");
+                        openText.textContent = "दुकान अभी बंद है";
+                        mainEl.textContent = mode === "FORCE_CLOSED" ? "आज दुकान बंद है" : `कल सुबह ${shopRow.start} बजे फिर मिलेंगे`;
+                        subEl.textContent = shopRow.sub || "सुबह 5:00 से रात 8:30 बजे तक • गेंद पकौड़ा 8:00 से 1:00 और फ़ास्ट फ़ूड 2:00 से";
+                        const secsToOpen = now < openSec ? (openSec - now) : ((86400 - now) + openSec);
+                        timerText.textContent = mode === "FORCE_CLOSED" ? "जल्द खुलेंगे" : `खुलने में ${fmtHMS(secsToOpen)}`;
+                        return;
+                    }
+
+                    pill.classList.remove("is-closed");
+                    openText.textContent = shopRow.message || "दुकान अभी खुली है";
+
+                    const batches = configRows.filter((r) => r.key !== "shop_hours" && String(r.mode || "TRUE").trim().toUpperCase() === "TRUE");
+                    let activeBatch = null;
+                    for (const b of batches) {
+                        const s = parseHHMM(b.start), e = parseHHMM(b.end);
+                        if (s !== null && e !== null && now >= s && now < e) {
+                            activeBatch = { ...b, s, e };
+                            break;
                         }
                     }
 
-                    updateStatus();
-                    setInterval(updateStatus, 30000);
-                })();
+                    if (activeBatch) {
+                        mainEl.textContent = activeBatch.message;
+                        subEl.textContent = activeBatch.sub;
+                        timerText.textContent = `${fmtHMS(activeBatch.e - now)} बाकी`;
+                    } else {
+                        mainEl.textContent = "दुकान खुली है — ताज़ा चाय व मिठाई तैयार है";
+                        subEl.textContent = shopRow.sub || "सुबह 5:00 से रात 8:30 बजे तक";
+                        const secsToClose = now < closeSec ? (closeSec - now) : 0;
+                        timerText.textContent = secsToClose > 0 ? `बंद होने में ${fmtHMS(secsToClose)}` : "खुली है";
+                    }
+                }
+
+                async function syncSheet() {
+                    const url = String(SHOP_TIMINGS_SHEET_URL || "").trim();
+                    if (!url) return;
+                    try {
+                        const sep = url.includes("?") ? "&" : "?";
+                        const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
+                        if (!res.ok) return;
+                        const rows = parseCSV(await res.text());
+                        if (rows.length < 2) return;
+                        const headers = rows[0].map((h) => h.toLowerCase().trim());
+                        const iKey = headers.indexOf("key");
+                        const iStart = headers.indexOf("start");
+                        const iEnd = headers.indexOf("end");
+                        const iMsg = headers.indexOf("message");
+                        const iSub = headers.indexOf("submessage");
+                        const iMode = headers.indexOf("mode");
+                        if (iKey === -1) return;
+
+                        const parsed = [];
+                        for (let i = 1; i < rows.length; i++) {
+                            const r = rows[i];
+                            const key = (r[iKey] || "").trim();
+                            if (!key) continue;
+                            parsed.push({
+                                key,
+                                start: iStart !== -1 ? (r[iStart] || "").trim() : "",
+                                end: iEnd !== -1 ? (r[iEnd] || "").trim() : "",
+                                message: iMsg !== -1 ? (r[iMsg] || "").trim() : "",
+                                sub: iSub !== -1 ? (r[iSub] || "").trim() : "",
+                                mode: iMode !== -1 ? (r[iMode] || "").trim() : "TRUE"
+                            });
+                        }
+                        if (parsed.length) {
+                            configRows = parsed;
+                            renderStatus();
+                        }
+                    } catch (e) {
+                        console.warn("Shop timings sheet fallback:", e);
+                    }
+                }
+
+                renderStatus();
+                setInterval(renderStatus, 1000);
+                syncSheet();
+                setInterval(syncSheet, 60000);
             </script>
         </section>
 

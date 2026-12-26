@@ -15,3 +15,6 @@ export const SHEET_URL = "https://docs.google.com/spreadsheets/d/1C1ll2gHyGXHzTD
 
 // BS Daily Menu page (daily-menu.html) ke liye Google Sheet CSV link
 export const DAILY_MENU_SHEET_URL = "https://docs.google.com/spreadsheets/d/1c_vMjVzWcmbfUDJFbGWBZ_LR3PnRwYma6uSPgo2XkVw/export?format=csv";
+
+// Shop Timings & Live Status Banner ke liye Google Sheet CSV link
+export const SHOP_TIMINGS_SHEET_URL = "https://docs.google.com/spreadsheets/d/1f6dDVHnPu4UDgXzFX-NZOl_fx1qJeHbRKdC0ZC59uZ4/export?format=csv";
