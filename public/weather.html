@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>बछरावाँ का मौसम | Bachhrawan Swad</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --brand-orange: #d35400;
+            --brand-green: #27ae60;
+            --brand-gold: #c59b27;
+            --brand-dark: #231812;
+            --brand-maroon: #6e1a24;
+            --bg-cream: #fbf7ee;
+            --white: #ffffff;
+            --border-soft: #ebdccb;
+            --text-muted: #6e5e54;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(160deg, #1b2438 0%, #2a3a5c 42%, #3a2b22 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        h1, h2, h3, h4, .brand-logo-text, .w-title, .w-sec-title {
+            font-family: 'Cinzel', 'Rozha One', serif;
+        }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: inherit; cursor: pointer; border: none; }
+        .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER */
+        .site-header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 74px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-soft);
+            z-index: 1000; display: flex; align-items: center; color: var(--brand-dark);
+        }
+        .header-content { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .hamburger-btn {
+            background: none; font-size: 22px; color: var(--brand-dark);
+            display: flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; border-radius: 8px; transition: 0.2s;
+        }
+        .hamburger-btn:hover { background: rgba(0,0,0,0.04); color: var(--brand-orange); }
+        .brand-logo { display: flex; align-items: center; gap: 12px; }
+        .brand-logo-text { font-size: 19px; font-weight: 900; color: var(--brand-dark); letter-spacing: 1px; line-height: 1.1; }
+        .brand-logo-text span {
+            display: block; font-size: 11px; font-family: 'Poppins', sans-serif;
+            font-weight: 600; color: var(--brand-orange); letter-spacing: 2px;
+        }
+        .header-right { display: flex; align-items: center; gap: 12px; }
+        .header-btn {
+            padding: 8px 18px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.5px; border-radius: 50px; transition: 0.3s;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-outline { background: transparent; color: var(--brand-dark); border: 1.5px solid #dfd3c3; }
+        .btn-outline:hover { border-color: var(--brand-orange); color: var(--brand-orange); background: #fff; }
+        .header-btn.logged-in { padding: 4px 14px 4px 5px; border-color: var(--brand-green); background: #f5fbf5; }
+        .header-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--brand-green); display: block; }
+        .cart-trigger {
+            background: var(--brand-dark); color: #fff; padding: 8px 16px; border-radius: 50px;
+            display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; transition: 0.3s;
+        }
+        .cart-trigger:hover { background: var(--brand-orange); }
+        .cart-badge { background: var(--brand-orange); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 20px; }
+
+        /* SIDEBAR */
+        .sidebar-overlay {
+            position: fixed; inset: 0; background: rgba(18, 12, 8, 0.6); backdrop-filter: blur(4px);
+            z-index: 99998; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .sidebar-overlay.active { opacity: 1; visibility: visible; }
+        .sidebar-panel {
+            position: fixed; top: 0; left: -320px; width: 300px; height: 100%;
+            background: var(--white); color: var(--brand-dark); z-index: 99999;
+            box-shadow: 10px 0 35px rgba(0, 0, 0, 0.15); transition: left 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex; flex-direction: column; overflow-y: auto;
+        }
+        .sidebar-panel.active { left: 0; }
+        .sidebar-head { padding: 22px 20px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; }
+        .sidebar-close { background: none; font-size: 24px; color: var(--brand-dark); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .sidebar-menu { list-style: none; padding: 15px 0; flex: 1; }
+        .sidebar-menu li a { display: flex; align-items: center; gap: 14px; padding: 14px 24px; font-size: 14px; font-weight: 500; color: var(--brand-dark); }
+        .sidebar-menu li a i { width: 20px; text-align: center; color: var(--brand-orange); font-size: 16px; }
+        .sidebar-menu li a:hover, .sidebar-menu li a.active-nav { background: var(--bg-cream); color: var(--brand-orange); font-weight: 600; }
+        .sidebar-footer { padding: 20px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted); text-align: center; }
+
+        /* 3D IPHONE GLASSMORPHISM WEATHER UI */
+        .main-wrapper { margin-top: 74px; padding: 28px 0 60px; position: relative; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            border-radius: 26px;
+        }
+
+        .w-top-bar {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            flex-wrap: wrap; margin-bottom: 18px;
+        }
+        .w-back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff; padding: 8px 16px; border-radius: 50px; font-size: 12.5px; font-weight: 600;
+            backdrop-filter: blur(12px); transition: 0.2s;
+        }
+        .w-back-btn:hover { background: rgba(255, 255, 255, 0.24); }
+        .w-refresh-btn {
+            background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff; padding: 8px 15px; border-radius: 50px; font-size: 12.5px; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 7px;
+        }
+
+        .w-hero {
+            padding: 28px 26px;
+            display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: center;
+            margin-bottom: 22px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.16) 0%, rgba(211,84,0,0.18) 100%);
+        }
+        .w-loc { font-size: 13px; font-weight: 600; color: #ffd9b3; display: flex; align-items: center; gap: 7px; }
+        .w-temp-row { display: flex; align-items: center; gap: 18px; margin: 10px 0; }
+        .w-icon-3d {
+            font-size: 56px;
+            filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+            animation: wFloat 3.2s ease-in-out infinite;
+        }
+        @keyframes wFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-6px) scale(1.04); }
+        }
+        .w-temp-big { font-size: clamp(44px, 8vw, 64px); font-weight: 800; line-height: 1; }
+        .w-cond { font-size: 18px; font-weight: 600; color: #fff; }
+        .w-feels { font-size: 13px; color: rgba(255, 255, 255, 0.8); margin-top: 4px; }
+
+        .w-mood-box {
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px; padding: 18px 20px;
+        }
+        .w-mood-tag { font-size: 11.5px; font-weight: 700; color: #ffd9b3; text-transform: uppercase; letter-spacing: 0.7px; }
+        .w-mood-text { font-size: 16px; font-weight: 600; margin-top: 6px; line-height: 1.55; }
+
+        /* METRICS GRID */
+        .w-metrics {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px;
+        }
+        .w-metric {
+            padding: 18px; border-radius: 20px;
+            background: rgba(255, 255, 255, 0.11);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+        }
+        .w-metric-label { font-size: 12px; color: rgba(255, 255, 255, 0.75); display: flex; align-items: center; gap: 7px; }
+        .w-metric-val { font-size: 22px; font-weight: 800; margin-top: 6px; }
+        .w-metric-sub { font-size: 11.5px; color: rgba(255, 255, 255, 0.72); margin-top: 2px; }
+
+        /* SECTION BLOCKS */
+        .w-sec { padding: 22px; margin-bottom: 22px; }
+        .w-sec-head {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .w-sec-title { font-size: 20px; font-weight: 800; }
+
+        /* HOURLY SCROLL */
+        .w-hourly-scroll {
+            display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px;
+        }
+        .w-hour-card {
+            min-width: 92px; padding: 14px 10px; border-radius: 18px; text-align: center;
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+            flex-shrink: 0;
+        }
+        .w-hour-time { font-size: 11.5px; color: rgba(255, 255, 255, 0.78); }
+        .w-hour-icon { font-size: 22px; margin: 8px 0; }
+        .w-hour-temp { font-size: 16px; font-weight: 700; }
+        .w-hour-rain { font-size: 11px; color: #93c5fd; margin-top: 2px; }
+
+        /* TABS FOR HISTORY & 7-DAY FORECAST */
+        .w-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .w-tab-btn {
+            padding: 8px 16px; border-radius: 50px; font-size: 12.5px; font-weight: 700;
+            background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.2); transition: 0.2s;
+        }
+        .w-tab-btn.active { background: var(--brand-orange); color: #fff; border-color: var(--brand-orange); }
+
+        .w-day-list { display: flex; flex-direction: column; gap: 10px; }
+        .w-day-row {
+            display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 10px; align-items: center;
+            padding: 12px 16px; border-radius: 16px;
+            background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 13.5px;
+        }
+        .w-day-name { font-weight: 700; }
+        .w-day-cond { display: flex; align-items: center; gap: 8px; color: rgba(255, 255, 255, 0.9); }
+        .w-day-temps { font-weight: 700; text-align: right; }
+        .w-day-sun { font-size: 12px; color: #fde68a; text-align: right; }
+
+        .site-footer {
+            background: rgba(18, 12, 8, 0.85); color: rgba(255,255,255,0.8);
+            padding: 28px 20px; border-top: 3px solid var(--brand-gold); text-align: center; font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .site-header { height: 64px; }
+            .main-wrapper { margin-top: 64px; padding: 20px 0 40px; }
+            .brand-logo-text { display: none; }
+            .header-btn span { display: none; }
+            .header-btn { padding: 8px 12px; }
+            .header-btn.logged-in { padding: 3px; }
+            .w-hero { grid-template-columns: 1fr; padding: 20px 18px; }
+            .w-metrics { grid-template-columns: repeat(2, 1fr); }
+            .w-day-row { grid-template-columns: 1.3fr 1fr auto; }
+            .w-day-sun { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Open Menu">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                    <a href="index.html" class="brand-logo">
+                        <img src="logo.png" alt="Bachhrawan Swad"
+                             style="height: clamp(38px, 6vw, 50px); width: auto; max-width: 140px; object-fit: contain; flex-shrink: 0;">
+                        <div class="brand-logo-text">
+                            बछरावाँ स्वाद
+                            <span>PURE &amp; FRESH</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="header-right">
+                    <a href="auth.html" id="header-auth-btn" class="header-btn btn-outline">
+                        <i class="fa-regular fa-user" id="header-auth-icon"></i>
+                        <img id="header-auth-avatar" class="header-avatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile" style="display:none;">
+                        <span id="header-auth-text">Sign In</span>
+                    </a>
+                    <a href="cart.html" class="cart-trigger">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="header-cart-count" class="cart-badge">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar-panel" id="sidebarPanel">
+        <div class="sidebar-head">
+            <div style="font-family:'Cinzel', 'Rozha One', serif; font-weight:900; color:var(--brand-orange); font-size:18px;">
+                BACHHRAWAN SWAD
+            </div>
+            <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Close Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="shop.html"><i class="fa-solid fa-store"></i> Shop / All Products</a></li>
+            <li><a href="daily-menu.html"><i class="fa-solid fa-utensils"></i> Daily Special Menu</a></li>
+            <li><a href="weather.html" class="active-nav"><i class="fa-solid fa-cloud-sun"></i> बछरावाँ का मौसम</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-wallet"></i> Swad Wallet</a></li>
+            <li><a href="track-order.html"><i class="fa-solid fa-truck-fast"></i> Track Your Order</a></li>
+            <li><a href="token.html"><i class="fa-solid fa-ticket"></i> Counter Token</a></li>
+            <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i> My Bag</a></li>
+            <li><a href="auth.html" id="sidebar-auth-link"><i class="fa-solid fa-arrow-right-to-bracket"></i> <span>Login / Register</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <p>लालगंज रोड, बछरावाँ, रायबरेली</p>
+            <p style="font-weight:700; color:var(--brand-dark); margin-top:4px;">जहाँ हर कौर में अपनापन है</p>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        <div class="container">
+            <div class="w-top-bar">
+                <a href="index.html" class="w-back-btn"><i class="fa-solid fa-arrow-left"></i> होमपेज पर वापस</a>
+                <button type="button" class="w-refresh-btn" id="w-refresh-btn">
+                    <i class="fa-solid fa-rotate-right"></i> <span id="w-updated-at">ताज़ा करें</span>
+                </button>
+            </div>
+
+            <!-- HERO 3D GLASS CARD -->
+            <section class="glass-card w-hero" aria-label="लाइव मौसम">
+                <div>
+                    <div class="w-loc"><i class="fa-solid fa-location-dot"></i> बछरावाँ, रायबरेली, उत्तर प्रदेश</div>
+                    <div class="w-temp-row">
+                        <div class="w-icon-3d" id="w-hero-icon">🌤️</div>
+                        <div>
+                            <div class="w-temp-big" id="w-temp-big">--°C</div>
+                            <div class="w-cond" id="w-cond-text">मौसम लोड हो रहा है...</div>
+                            <div class="w-feels" id="w-feels-text">महसूस तापमान: --°C</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-mood-box">
+                    <div class="w-mood-tag">☕ आज का चाय मूड</div>
+                    <p class="w-mood-text" id="w-mood-text">बछरावाँ के मौसम के हिसाब से ताज़ा सुझाव तैयार हो रहा है...</p>
+                </div>
+            </section>
+
+            <!-- METRICS GRID -->
+            <section class="w-metrics" aria-label="मौसम विवरण">
+                <div class="w-metric">
+                    <div class="w-metric-label"><i class="fa-solid fa-droplet"></i> नमी (Humidity)</div>
+                    <div class="w-metric-val" id="w-humidity">--%</div>
+                    <div class="w-metric-sub">हवा में नमी</div>
+                </div>
+                <div class="w-metric">
+                    <div class="w-metric-label"><i class="fa-solid fa-wind"></i> हवा की रफ़्तार</div>
+                    <div class="w-metric-val" id="w-wind">-- km/h</div>
+                    <div class="w-metric-sub">सतह की हवा</div>
+                </div>
+                <div class="w-metric">
+                    <div class="w-metric-label"><i class="fa-solid fa-cloud-rain"></i> बारिश / बादल</div>
+                    <div class="w-metric-val" id="w-cloud">--%</div>
+                    <div class="w-metric-sub" id="w-precip">बारिश: -- mm</div>
+                </div>
+                <div class="w-metric">
+                    <div class="w-metric-label"><i class="fa-solid fa-lungs"></i> वायु गुणवत्ता (AQI)</div>
+                    <div class="w-metric-val" id="w-aqi">--</div>
+                    <div class="w-metric-sub" id="w-aqi-sub">PM2.5: --</div>
+                </div>
+                <div class="w-metric">
+                    <div class="w-metric-label"><i class="fa-regular fa-sun"></i> सूर्योदय / सूर्यास्त</div>
+                    <div class="w-metric-val" id="w-sunrise" style="font-size:18px;">--:--</div>
+                    <div class="w-metric-sub" id="w-sunset">सूर्यास्त: --:--</div>
+                </div>
+                <div class="w-metric">
+                    <div class="w-metric-label"><i class="fa-solid fa-sun"></i> UV इंडेक्स</div>
+                    <div class="w-metric-val" id="w-uv">--</div>
+                    <div class="w-metric-sub" id="w-uv-sub">धूप का स्तर</div>
+                </div>
+            </section>
+
+            <!-- HOURLY FORECAST -->
+            <section class="glass-card w-sec" aria-label="घंटेवार मौसम">
+                <div class="w-sec-head">
+                    <h2 class="w-sec-title">अगले 24 घंटे का मौसम</h2>
+                    <span style="font-size:12px; color:rgba(255,255,255,0.75);">IST समय</span>
+                </div>
+                <div class="w-hourly-scroll" id="w-hourly-list">
+                    <div style="opacity:0.75; font-size:13px;">लोड हो रहा है...</div>
+                </div>
+            </section>
+
+            <!-- HISTORY & 7-DAY FORECAST -->
+            <section class="glass-card w-sec" aria-label="मौसम इतिहास और अनुमान">
+                <div class="w-sec-head">
+                    <h2 class="w-sec-title" id="w-list-heading">आने वाले 7 दिन</h2>
+                    <div class="w-tabs">
+                        <button type="button" class="w-tab-btn active" id="tab-forecast-btn">आने वाले 7 दिन</button>
+                        <button type="button" class="w-tab-btn" id="tab-history-btn">पिछले 5 दिन (History)</button>
+                    </div>
+                </div>
+                <div class="w-day-list" id="w-day-list">
+                    <div style="opacity:0.75; font-size:13px;">लोड हो रहा है...</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p style="font-weight:700; color:#fff; margin-bottom:4px;">Bachhrawan Swad (जायका-ए-बछरावाँ)</p>
+        <p>लालगंज रोड, बछरावाँ, रायबरेली, उत्तर प्रदेश • स्वाद ऐसा जो दिल में बस जाए...</p>
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebarPanel').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+    </script>
+
+    <script type="module">
+        import { auth, db } from "./firebase-config.js";
+        import { esc } from "./utils.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const LAT = 26.4730;
+        const LON = 81.1160;
+
+        function weatherInfo(code, isDay = 1) {
+            if (code === 0) return { icon: isDay ? "☀️" : "🌙", text: isDay ? "साफ़ आसमान" : "साफ़ रात" };
+            if (code <= 3) return { icon: isDay ? "⛅" : "☁️", text: "हल्के बादल" };
+            if (code === 45 || code === 48) return { icon: "🌫️", text: "कोहरा / धुंध" };
+            if (code >= 51 && code <= 67) return { icon: "🌧️", text: "हल्की / मध्यम बारिश" };
+            if (code >= 71 && code <= 77) return { icon: "❄️", text: "ठंडी हवा" };
+            if (code >= 80 && code <= 82) return { icon: "🌦️", text: "तेज़ बारिश के आसार" };
+            if (code >= 95) return { icon: "⛈️", text: "गरज-चमक के साथ बारिश" };
+            return { icon: "🌤️", text: "सुहावना मौसम" };
+        }
+
+        function getMoodText(temp, code) {
+            if (code >= 51) return "बछरावाँ में बारिश का मौसम है — गरमा-गरम कुल्हड़ चाय और पकौड़े का असली मज़ा ☕";
+            if (temp <= 18) return "मौसम में अच्छी ठंडक है — एक गरम कुल्हड़ अदरक चाय तो बनती है ☕❤️";
+            if (temp >= 34) return "बाहर तेज़ धूप और गर्मी है — ताज़ा दही और हल्का नाश्ता बढ़िया रहेगा 😊";
+            return "बछरावाँ में मौसम सुहावना है — अपनों के साथ चाय और ताज़ा नाश्ते का बढ़िया समय ☕";
+        }
+
+        function aqiLabel(aqi) {
+            if (aqi <= 50) return "अच्छा (Good)";
+            if (aqi <= 100) return "संतोषजनक";
+            if (aqi <= 150) return "मध्यम";
+            return "ख़राब — मास्क/सावधानी रखें";
+        }
+
+        let dailyForecast = [];
+        let dailyHistory = [];
+        let activeView = "forecast";
+
+        function renderDailyList() {
+            const listEl = document.getElementById("w-day-list");
+            const heading = document.getElementById("w-list-heading");
+            const rows = activeView === "forecast" ? dailyForecast : dailyHistory;
+            heading.textContent = activeView === "forecast" ? "आने वाले 7 दिन" : "पिछले 5 दिन (History)";
+
+            if (!rows.length) {
+                listEl.innerHTML = `<div style="opacity:0.8;">डेटा उपलब्ध नहीं है।</div>`;
+                return;
+            }
+
+            listEl.innerHTML = rows.map((r) => {
+                const info = weatherInfo(r.code, 1);
+                return `
+                    <div class="w-day-row">
+                        <div class="w-day-name">${esc(r.dateLabel)}</div>
+                        <div class="w-day-cond"><span>${info.icon}</span><span>${esc(info.text)}</span></div>
+                        <div class="w-day-sun">🌅 ${esc(r.sunrise)} / 🌇 ${esc(r.sunset)}</div>
+                        <div class="w-day-temps">${Math.round(r.max)}° / ${Math.round(r.min)}°</div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        document.getElementById("tab-forecast-btn").addEventListener("click", (e) => {
+            activeView = "forecast";
+            e.target.classList.add("active");
+            document.getElementById("tab-history-btn").classList.remove("active");
+            renderDailyList();
+        });
+
+        document.getElementById("tab-history-btn").addEventListener("click", (e) => {
+            activeView = "history";
+            e.target.classList.add("active");
+            document.getElementById("tab-forecast-btn").classList.remove("active");
+            renderDailyList();
+        });
+
+        async function loadWeather() {
+            const refreshIcon = document.querySelector("#w-refresh-btn i");
+            refreshIcon.classList.add("fa-spin");
+            try {
+                const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum&past_days=5&forecast_days=7&timezone=Asia%2FKolkata`;
+                const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=us_aqi,pm2_5,pm10&timezone=Asia%2FKolkata`;
+
+                const [wRes, aqiRes] = await Promise.all([
+                    fetch(wUrl, { cache: "no-store" }),
+                    fetch(aqiUrl, { cache: "no-store" }).catch(() => null)
+                ]);
+
+                if (!wRes.ok) throw new Error("Weather HTTP " + wRes.status);
+                const w = await wRes.json();
+                const cur = w.current;
+                const info = weatherInfo(cur.weather_code, cur.is_day);
+
+                document.getElementById("w-hero-icon").textContent = info.icon;
+                document.getElementById("w-temp-big").textContent = `${Math.round(cur.temperature_2m)}°C`;
+                document.getElementById("w-cond-text").textContent = info.text;
+                document.getElementById("w-feels-text").textContent = `महसूस तापमान: ${Math.round(cur.apparent_temperature)}°C`;
+                document.getElementById("w-mood-text").textContent = getMoodText(cur.temperature_2m, cur.weather_code);
+
+                document.getElementById("w-humidity").textContent = `${cur.relative_humidity_2m}%`;
+                document.getElementById("w-wind").textContent = `${Math.round(cur.wind_speed_10m)} km/h`;
+                document.getElementById("w-cloud").textContent = `${cur.cloud_cover}%`;
+                document.getElementById("w-precip").textContent = `बारिश: ${cur.precipitation} mm`;
+
+                const todayKey = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+                const todayIdx = Math.max(0, w.daily.time.indexOf(todayKey));
+                const sr = (w.daily.sunrise[todayIdx] || "").split("T")[1] || "--:--";
+                const ss = (w.daily.sunset[todayIdx] || "").split("T")[1] || "--:--";
+                const uv = w.daily.uv_index_max[todayIdx];
+
+                document.getElementById("w-sunrise").textContent = sr;
+                document.getElementById("w-sunset").textContent = `सूर्यास्त: ${ss}`;
+                document.getElementById("w-uv").textContent = uv != null ? uv.toFixed(1) : "--";
+                document.getElementById("w-uv-sub").textContent = uv >= 6 ? "तेज़ धूप" : (uv >= 3 ? "मध्यम धूप" : "हल्की धूप");
+
+                if (aqiRes && aqiRes.ok) {
+                    const aqiData = await aqiRes.json();
+                    const aqi = aqiData.current?.us_aqi;
+                    const pm25 = aqiData.current?.pm2_5;
+                    document.getElementById("w-aqi").textContent = aqi != null ? `${aqi} (${aqiLabel(aqi)})` : "--";
+                    document.getElementById("w-aqi-sub").textContent = pm25 != null ? `PM2.5: ${pm25} µg/m³` : "वायु गुणवत्ता";
+                }
+
+                // Hourly (next 24 hours from current IST hour)
+                const nowIsoHour = new Date().toLocaleString("sv-SE", { timeZone: "Asia/Kolkata" }).slice(0, 13).replace(" ", "T") + ":00";
+                let startH = w.hourly.time.findIndex((t) => t >= nowIsoHour);
+                if (startH === -1) startH = 0;
+                const hourlyEl = document.getElementById("w-hourly-list");
+                const hourCards = [];
+                for (let i = startH; i < Math.min(startH + 24, w.hourly.time.length); i++) {
+                    const hh = w.hourly.time[i].split("T")[1];
+                    const hInfo = weatherInfo(w.hourly.weather_code[i], 1);
+                    const prob = w.hourly.precipitation_probability?.[i];
+                    hourCards.push(`
+                        <div class="w-hour-card">
+                            <div class="w-hour-time">${esc(hh)}</div>
+                            <div class="w-hour-icon">${hInfo.icon}</div>
+                            <div class="w-hour-temp">${Math.round(w.hourly.temperature_2m[i])}°</div>
+                            ${prob != null ? `<div class="w-hour-rain">💧 ${prob}%</div>` : ""}
+                        </div>
+                    `);
+                }
+                hourlyEl.innerHTML = hourCards.join("");
+
+                // Split History (before today) & Forecast (today + next 6 days)
+                dailyHistory = [];
+                dailyForecast = [];
+                w.daily.time.forEach((dStr, idx) => {
+                    const dObj = new Date(dStr + "T12:00:00+05:30");
+                    const label = dStr === todayKey
+                        ? "आज"
+                        : dObj.toLocaleDateString("hi-IN", { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short" });
+                    const row = {
+                        dateLabel: label,
+                        code: w.daily.weather_code[idx],
+                        max: w.daily.temperature_2m_max[idx],
+                        min: w.daily.temperature_2m_min[idx],
+                        sunrise: (w.daily.sunrise[idx] || "").split("T")[1] || "--:--",
+                        sunset: (w.daily.sunset[idx] || "").split("T")[1] || "--:--"
+                    };
+                    if (dStr < todayKey) dailyHistory.unshift(row);
+                    else dailyForecast.push(row);
+                });
+
+                renderDailyList();
+                const syncTime = new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false });
+                document.getElementById("w-updated-at").textContent = `अपडेट: ${syncTime} IST`;
+            } catch (err) {
+                console.error("Weather load error:", err);
+                document.getElementById("w-cond-text").textContent = "मौसम लोड नहीं हो सका";
+                document.getElementById("w-mood-text").textContent = "इंटरनेट जांचें या थोड़ी देर बाद दोबारा देखें ☕";
+            } finally {
+                refreshIcon.classList.remove("fa-spin");
+            }
+        }
+
+        document.getElementById("w-refresh-btn").addEventListener("click", loadWeather);
+
+        // Cart badge & Header Auth Avatar
+        try {
+            const cart = JSON.parse(localStorage.getItem("myCart")) || [];
+            const count = cart.reduce((acc, it) => acc + (Number(it.qty) || 1), 0);
+            const badge = document.getElementById("header-cart-count");
+            if (badge) badge.textContent = count;
+        } catch (e) {}
+
+        const DEFAULT_AVATAR = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+        const authBtn = document.getElementById("header-auth-btn");
+        const authIcon = document.getElementById("header-auth-icon");
+        const authAvatar = document.getElementById("header-auth-avatar");
+        const authText = document.getElementById("header-auth-text");
+        const sidebarAuthLink = document.getElementById("sidebar-auth-link");
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                let photoURL = user.photoURL || "";
+                let displayName = user.displayName || "";
+                try {
+                    const snap = await getDoc(doc(db, "users", user.uid));
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data.photoURL) photoURL = data.photoURL;
+                        if (data.name) displayName = data.name;
+                    }
+                } catch (e) {}
+                authBtn.href = "dashboard.html";
+                authBtn.classList.add("logged-in");
+                authIcon.style.display = "none";
+                authAvatar.src = photoURL || DEFAULT_AVATAR;
+                authAvatar.style.display = "block";
+                authText.textContent = displayName ? displayName.split(" ")[0] : "Dashboard";
+                if (sidebarAuthLink) {
+                    sidebarAuthLink.href = "dashboard.html";
+                    const span = sidebarAuthLink.querySelector("span");
+                    if (span) span.textContent = "My Dashboard";
+                }
+            }
+        });
+
+        loadWeather();
+    </script>
+</body>
+</html>

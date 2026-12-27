@@ -1650,6 +1650,7 @@
             <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
             <li><a href="shop.html"><i class="fa-solid fa-store"></i> Shop / All Products</a></li>
             <li><a href="daily-menu.html"><i class="fa-solid fa-utensils"></i> Daily Special Menu</a></li>
+            <li><a href="weather.html"><i class="fa-solid fa-cloud-sun"></i> बछरावाँ का मौसम</a></li>
             <li><a href="dashboard.html"><i class="fa-solid fa-wallet"></i> Swad Wallet</a></li>
             <li><a href="track-order.html"><i class="fa-solid fa-truck-fast"></i> Track Your Order</a></li>
             <li><a href="token.html"><i class="fa-solid fa-ticket"></i> Counter Token</a></li>
@@ -1672,6 +1673,127 @@
                 Bachhrawan Swad | <span class="ticker-highlight">100% Pure Desi Ghee & Fresh Homemade Snacks</span> | Garma Garam Samosa, Pakode & Traditional Mithai | Instant Local Delivery & Counter Pickup!
             </marquee>
         </div>
+
+        <!-- === 3D IPHONE GLASS WEATHER STRIP === -->
+        <section class="bs-wstrip-wrap" id="weather-glass-strip" aria-label="बछरावाँ का लाइव मौसम">
+            <style>
+                .bs-wstrip-wrap { padding: 14px 20px 0; perspective: 900px; }
+                .bs-wstrip-link {
+                    max-width: 1200px; margin: 0 auto;
+                    display: flex; align-items: center; justify-content: space-between;
+                    gap: 14px; flex-wrap: wrap; text-decoration: none;
+                    padding: 13px 20px; border-radius: 20px;
+                    background: linear-gradient(135deg, rgba(28, 43, 75, 0.88) 0%, rgba(56, 39, 30, 0.88) 100%);
+                    backdrop-filter: blur(18px);
+                    -webkit-backdrop-filter: blur(18px);
+                    border: 1px solid rgba(255, 255, 255, 0.28);
+                    box-shadow: 0 14px 32px rgba(20, 16, 12, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+                    color: #ffffff; position: relative; overflow: hidden;
+                    transform: translateZ(0);
+                    transition: transform 0.28s ease, box-shadow 0.28s ease;
+                }
+                .bs-wstrip-link::after {
+                    content: ""; position: absolute; top: -40%; left: -60%; width: 45%; height: 180%;
+                    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
+                    transform: rotate(22deg);
+                    animation: bsGlassSheen 5.5s ease-in-out infinite;
+                    pointer-events: none;
+                }
+                @keyframes bsGlassSheen {
+                    0%, 60% { left: -60%; }
+                    100% { left: 130%; }
+                }
+                .bs-wstrip-link:hover {
+                    transform: translateY(-2px) rotateX(2deg);
+                    box-shadow: 0 18px 38px rgba(20, 16, 12, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+                }
+                .bs-wstrip-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex-wrap: wrap; }
+                .bs-wstrip-icon {
+                    font-size: 32px; line-height: 1; flex-shrink: 0;
+                    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.35));
+                    animation: bsWIconFloat 3s ease-in-out infinite;
+                }
+                @keyframes bsWIconFloat {
+                    0%, 100% { transform: translateY(0px); }
+                    50% { transform: translateY(-4px); }
+                }
+                .bs-wstrip-temp {
+                    font-size: 22px; font-weight: 800; line-height: 1.1; color: #ffffff;
+                }
+                .bs-wstrip-loc {
+                    font-size: 11.5px; color: #ffd9b3; font-weight: 600;
+                }
+                .bs-wstrip-mood {
+                    font-family: 'Cinzel', 'Rozha One', serif;
+                    font-size: 15.5px; color: #fffaf2; font-weight: 600;
+                    border-left: 1px solid rgba(255,255,255,0.22); padding-left: 14px;
+                }
+                .bs-wstrip-cta {
+                    background: rgba(255, 255, 255, 0.16);
+                    border: 1px solid rgba(255, 255, 255, 0.3);
+                    color: #ffffff; padding: 7px 14px; border-radius: 50px;
+                    font-size: 12px; font-weight: 700; white-space: nowrap;
+                    display: inline-flex; align-items: center; gap: 6px;
+                }
+                @media (max-width: 700px) {
+                    .bs-wstrip-wrap { padding: 12px 14px 0; }
+                    .bs-wstrip-link { padding: 12px 14px; gap: 10px; }
+                    .bs-wstrip-mood { border-left: none; padding-left: 0; font-size: 14px; width: 100%; }
+                    .bs-wstrip-cta { width: 100%; justify-content: center; }
+                }
+            </style>
+            <a href="weather.html" class="bs-wstrip-link">
+                <div class="bs-wstrip-left">
+                    <span class="bs-wstrip-icon" id="bs-wstrip-icon">🌤️</span>
+                    <div>
+                        <div class="bs-wstrip-temp" id="bs-wstrip-temp">--°C</div>
+                        <div class="bs-wstrip-loc" id="bs-wstrip-cond">बछरावाँ का मौसम</div>
+                    </div>
+                    <div class="bs-wstrip-mood" id="bs-wstrip-mood">ताज़ा मौसम और चाय मूड देखने के लिए क्लिक करें ☕</div>
+                </div>
+                <span class="bs-wstrip-cta">पूरा मौसम व इतिहास देखें <i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+            <script>
+                (function () {
+                    const iconEl = document.getElementById("bs-wstrip-icon");
+                    const tempEl = document.getElementById("bs-wstrip-temp");
+                    const condEl = document.getElementById("bs-wstrip-cond");
+                    const moodEl = document.getElementById("bs-wstrip-mood");
+
+                    function getIconAndText(code, isDay) {
+                        if (code === 0) return { icon: isDay ? "☀️" : "🌙", text: isDay ? "साफ़ आसमान" : "साफ़ रात" };
+                        if (code <= 3) return { icon: isDay ? "⛅" : "☁️", text: "हल्के बादल" };
+                        if (code === 45 || code === 48) return { icon: "🌫️", text: "कोहरा / धुंध" };
+                        if (code >= 51 && code <= 67) return { icon: "🌧️", text: "बारिश" };
+                        if (code >= 80 && code <= 82) return { icon: "🌦️", text: "तेज़ बारिश" };
+                        if (code >= 95) return { icon: "⛈️", text: "गरज-चमक" };
+                        return { icon: "🌤️", text: "सुहावना मौसम" };
+                    }
+
+                    function getMood(temp, code) {
+                        if (code >= 51) return "बछरावाँ में बारिश है — गरमा-गरम कुल्हड़ चाय और पकौड़े का मज़ा लें ☕";
+                        if (temp <= 18) return "हल्की ठंड है — एक गरम कुल्हड़ चाय तो बनती है ☕❤️";
+                        if (temp >= 34) return "बाहर तेज़ धूप है — ताज़ा दही और हल्के नाश्ते का सही समय 😊";
+                        return "बछरावाँ में मौसम सुहावना है — चाय व ताज़ा नाश्ते का बढ़िया समय ☕";
+                    }
+
+                    fetch("https://api.open-meteo.com/v1/forecast?latitude=26.4730&longitude=81.1160&current=temperature_2m,is_day,weather_code&timezone=Asia%2FKolkata", { cache: "no-store" })
+                        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+                        .then(function (d) {
+                            const c = d.current;
+                            const info = getIconAndText(c.weather_code, c.is_day);
+                            iconEl.textContent = info.icon;
+                            tempEl.textContent = Math.round(c.temperature_2m) + "°C";
+                            condEl.textContent = "बछरावाँ • " + info.text;
+                            moodEl.textContent = getMood(c.temperature_2m, c.weather_code);
+                        })
+                        .catch(function () {
+                            condEl.textContent = "बछरावाँ, रायबरेली";
+                            moodEl.textContent = "एक प्यारी सी कुल्हड़ चाय के लिए हमेशा सही समय ☕";
+                        });
+                })();
+            </script>
+        </section>
 
         <!-- === TOP LIVE SHOP STATUS & BATCH TIMER BANNER === -->
         <section class="bs-status-wrap" id="shop-status-banner" aria-label="दुकान का लाइव समय">
