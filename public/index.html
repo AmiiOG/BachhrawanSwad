@@ -1651,6 +1651,8 @@
             <li><a href="shop.html"><i class="fa-solid fa-store"></i> Shop / All Products</a></li>
             <li><a href="daily-menu.html"><i class="fa-solid fa-utensils"></i> Daily Special Menu</a></li>
             <li><a href="weather.html"><i class="fa-solid fa-cloud-sun"></i> बछरावाँ का मौसम</a></li>
+            <li><a href="quiz.html"><i class="fa-solid fa-mug-hot"></i> चाय टाइम क्विज़</a></li>
+            <li><a href="wishes.html"><i class="fa-solid fa-cake-candles"></i> बछरावाँ विश बोर्ड</a></li>
             <li><a href="dashboard.html"><i class="fa-solid fa-wallet"></i> Swad Wallet</a></li>
             <li><a href="track-order.html"><i class="fa-solid fa-truck-fast"></i> Track Your Order</a></li>
             <li><a href="token.html"><i class="fa-solid fa-ticket"></i> Counter Token</a></li>
@@ -2606,6 +2608,45 @@
             </script>
         </section>
 
+        <!-- === CHAI TIME QUIZ PROMO CARD === -->
+        <section class="bs-promo-wrap" id="quiz-promo-card" aria-label="चाय टाइम क्विज़">
+            <style>
+                .bs-promo-wrap { padding: 10px 20px 30px; }
+                .bs-promo-box {
+                    max-width: 860px; margin: 0 auto;
+                    background: linear-gradient(135deg, #fffdf8 0%, #f8ebd5 100%);
+                    border: 1.5px solid var(--border-soft, #ebdccb);
+                    border-radius: 22px; padding: 22px 24px;
+                    box-shadow: 0 10px 28px rgba(43, 33, 24, 0.07);
+                    display: flex; align-items: center; justify-content: space-between;
+                    gap: 16px; flex-wrap: wrap;
+                }
+                .bs-promo-title {
+                    font-family: 'Cinzel', 'Rozha One', serif;
+                    font-size: 21px; font-weight: 800; color: var(--brand-dark, #231812);
+                }
+                .bs-promo-sub { font-size: 13px; color: var(--text-muted, #6e5e54); margin-top: 3px; }
+                .bs-promo-btn {
+                    background: var(--brand-orange, #d35400); color: #ffffff;
+                    padding: 11px 22px; border-radius: 50px; font-size: 13.5px; font-weight: 700;
+                    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+                    white-space: nowrap; transition: 0.2s;
+                }
+                .bs-promo-btn:hover { background: #b94a00; transform: translateY(-1px); }
+                @media (max-width: 600px) {
+                    .bs-promo-box { padding: 18px 16px; }
+                    .bs-promo-btn { width: 100%; justify-content: center; }
+                }
+            </style>
+            <div class="bs-promo-box">
+                <div>
+                    <div class="bs-promo-title">☕ चाय टाइम क्विज़ — आज के 3 मज़ेदार सवाल</div>
+                    <p class="bs-promo-sub">बछरावाँ और देसी स्वाद से जुड़े आसान सवाल खेलें और दोस्तों को स्कोर भेजें!</p>
+                </div>
+                <a href="quiz.html" class="bs-promo-btn">क्विज़ खेलें <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </section>
+
         <!-- CHEF & KITCHEN HERITAGE -->
         <section class="chef-story-section">
             <div class="container">
@@ -2832,6 +2873,45 @@
                     loadBaatein();
                 })();
             </script>
+        </section>
+
+        <!-- === BACHHRAWAN WISH BOARD PROMO CARD === -->
+        <section class="bs-wish-promo" id="wishes-promo-card" aria-label="बछरावाँ विश बोर्ड">
+            <style>
+                .bs-wish-promo { padding: 0 20px 10px; }
+                .bs-wish-promo-box {
+                    max-width: 1200px; margin: 0 auto;
+                    background: linear-gradient(135deg, #fffdf9 0%, #eafaf1 100%);
+                    border: 1.5px solid #bce8ce;
+                    border-radius: 22px; padding: 24px 24px;
+                    box-shadow: 0 10px 28px rgba(30, 132, 73, 0.08);
+                    display: flex; align-items: center; justify-content: space-between;
+                    gap: 16px; flex-wrap: wrap;
+                }
+                .bs-wish-promo-title {
+                    font-family: 'Cinzel', 'Rozha One', serif;
+                    font-size: 22px; font-weight: 800; color: var(--brand-dark, #231812);
+                }
+                .bs-wish-promo-sub { font-size: 13px; color: var(--text-muted, #6e5e54); margin-top: 4px; }
+                .bs-wish-promo-btn {
+                    background: var(--brand-green, #27ae60); color: #ffffff;
+                    padding: 11px 22px; border-radius: 50px; font-size: 13.5px; font-weight: 700;
+                    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+                    white-space: nowrap; transition: 0.2s;
+                }
+                .bs-wish-promo-btn:hover { background: #1e8449; transform: translateY(-1px); }
+                @media (max-width: 600px) {
+                    .bs-wish-promo-box { padding: 18px 16px; }
+                    .bs-wish-promo-btn { width: 100%; justify-content: center; }
+                }
+            </style>
+            <div class="bs-wish-promo-box">
+                <div>
+                    <div class="bs-wish-promo-title">🎉 बछरावाँ विश बोर्ड — अपनों को भेजें बधाई</div>
+                    <p class="bs-wish-promo-sub">जन्मदिन, सालगिरह या ख़ुशी के पल पर दोस्तों और परिवार के लिए प्यारा संदेश साझा करें ❤️</p>
+                </div>
+                <a href="wishes.html" class="bs-wish-promo-btn">विश बोर्ड खोलें <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
         </section>
 
         <!-- === GUIDED ORDER & BULK / PARTY ORDER SECTION === -->

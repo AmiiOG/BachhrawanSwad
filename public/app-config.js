@@ -18,3 +18,6 @@ export const DAILY_MENU_SHEET_URL = "https://docs.google.com/spreadsheets/d/1c_v
 
 // Shop Timings & Live Status Banner ke liye Google Sheet CSV link
 export const SHOP_TIMINGS_SHEET_URL = "https://docs.google.com/spreadsheets/d/1f6dDVHnPu4UDgXzFX-NZOl_fx1qJeHbRKdC0ZC59uZ4/export?format=csv";
+
+// Bachhrawan Wish Board (wishes.html) ke liye Google Sheet CSV link
+export const WISH_BOARD_SHEET_URL = "https://docs.google.com/spreadsheets/d/1xMzq1CQty1-yhL1VF9sLYruIWpLIrCiB01FOnzwY59Y/export?format=csv";

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>बछरावाँ विश बोर्ड | Bachhrawan Swad</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --brand-orange: #d35400;
+            --brand-green: #27ae60;
+            --brand-gold: #c59b27;
+            --brand-dark: #231812;
+            --brand-maroon: #6e1a24;
+            --bg-cream: #fbf7ee;
+            --white: #ffffff;
+            --border-soft: #ebdccb;
+            --text-muted: #6e5e54;
+            --shadow-sm: 0 4px 15px rgba(43, 33, 24, 0.05);
+            --shadow-md: 0 10px 30px rgba(43, 33, 24, 0.08);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--brand-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        h1, h2, h3, h4, .brand-logo-text, .w-title, .wish-to {
+            font-family: 'Cinzel', 'Rozha One', serif;
+        }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: inherit; cursor: pointer; border: none; }
+        .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER */
+        .site-header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 74px;
+            background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-soft); z-index: 1000; display: flex; align-items: center;
+        }
+        .header-content { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .hamburger-btn {
+            background: none; font-size: 22px; color: var(--brand-dark);
+            display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px;
+        }
+        .brand-logo { display: flex; align-items: center; gap: 12px; }
+        .brand-logo-text { font-size: 19px; font-weight: 900; color: var(--brand-dark); letter-spacing: 1px; line-height: 1.1; }
+        .brand-logo-text span {
+            display: block; font-size: 11px; font-family: 'Poppins', sans-serif;
+            font-weight: 600; color: var(--brand-orange); letter-spacing: 2px;
+        }
+        .header-right { display: flex; align-items: center; gap: 12px; }
+        .header-btn {
+            padding: 8px 18px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+            border-radius: 50px; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-outline { background: transparent; color: var(--brand-dark); border: 1.5px solid #dfd3c3; }
+        .header-btn.logged-in { padding: 4px 14px 4px 5px; border-color: var(--brand-green); background: #f5fbf5; }
+        .header-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--brand-green); display: block; }
+        .cart-trigger {
+            background: var(--brand-dark); color: #fff; padding: 8px 16px; border-radius: 50px;
+            display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;
+        }
+        .cart-badge { background: var(--brand-orange); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 20px; }
+
+        /* SIDEBAR */
+        .sidebar-overlay {
+            position: fixed; inset: 0; background: rgba(18, 12, 8, 0.6); backdrop-filter: blur(4px);
+            z-index: 99998; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .sidebar-overlay.active { opacity: 1; visibility: visible; }
+        .sidebar-panel {
+            position: fixed; top: 0; left: -320px; width: 300px; height: 100%;
+            background: var(--white); z-index: 99999; box-shadow: 10px 0 35px rgba(0,0,0,0.15);
+            transition: left 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex; flex-direction: column; overflow-y: auto;
+        }
+        .sidebar-panel.active { left: 0; }
+        .sidebar-head { padding: 22px 20px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; }
+        .sidebar-close { background: none; font-size: 24px; color: var(--brand-dark); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .sidebar-menu { list-style: none; padding: 15px 0; flex: 1; }
+        .sidebar-menu li a { display: flex; align-items: center; gap: 14px; padding: 14px 24px; font-size: 14px; font-weight: 500; color: var(--brand-dark); }
+        .sidebar-menu li a i { width: 20px; text-align: center; color: var(--brand-orange); font-size: 16px; }
+        .sidebar-menu li a:hover, .sidebar-menu li a.active-nav { background: var(--bg-cream); color: var(--brand-orange); font-weight: 600; }
+        .sidebar-footer { padding: 20px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted); text-align: center; }
+
+        /* MAIN */
+        .main-wrapper { margin-top: 74px; padding-bottom: 70px; }
+        .wish-hero {
+            background: linear-gradient(135deg, #fffdf9 0%, #f9eedc 100%);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 36px 0 30px; text-align: center;
+        }
+        .w-badge {
+            display: inline-block; background: #fce8d5; color: var(--brand-orange);
+            font-size: 11.5px; font-weight: 700; padding: 5px 14px; border-radius: 50px; margin-bottom: 10px;
+        }
+        .w-title { font-size: clamp(24px, 5vw, 34px); font-weight: 900; color: var(--brand-dark); }
+        .w-sub { font-size: 14px; color: var(--text-muted); margin-top: 6px; max-width: 620px; margin-left: auto; margin-right: auto; }
+
+        .wish-layout {
+            display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; margin-top: 28px; align-items: start;
+        }
+        .wish-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .wish-card {
+            background: var(--white); border: 1.5px solid var(--border-soft);
+            border-top: 5px solid var(--brand-gold);
+            border-radius: 20px; padding: 20px; box-shadow: var(--shadow-sm);
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .wish-occ {
+            display: inline-block; width: fit-content; background: #fff4e6; color: var(--brand-orange);
+            font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 50px;
+        }
+        .wish-to { font-size: 18px; font-weight: 800; color: var(--brand-dark); }
+        .wish-msg { font-size: 13.5px; color: var(--brand-dark); line-height: 1.6; }
+        .wish-meta {
+            margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border-soft);
+            font-size: 12px; color: var(--text-muted); display: flex; justify-content: space-between;
+        }
+        .wish-empty {
+            grid-column: 1 / -1; background: var(--white); border: 1.5px dashed var(--border-soft);
+            border-radius: 20px; padding: 36px 20px; text-align: center; color: var(--text-muted); font-size: 14.5px;
+        }
+
+        /* SUBMIT FORM */
+        .wish-form-card {
+            background: var(--white); border: 1.5px solid var(--border-soft);
+            border-radius: 22px; padding: 24px; box-shadow: var(--shadow-md);
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .wf-field { display: flex; flex-direction: column; gap: 5px; }
+        .wf-field label { font-size: 12px; font-weight: 700; color: var(--brand-dark); }
+        .wf-field input, .wf-field select, .wf-field textarea {
+            width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-soft);
+            border-radius: 12px; font-family: inherit; font-size: 13px; background: var(--bg-cream);
+        }
+        .wf-field input:focus, .wf-field select:focus, .wf-field textarea:focus {
+            border-color: var(--brand-orange); background: var(--white);
+        }
+        .wf-btn {
+            background: var(--brand-green); color: #fff; padding: 12px 20px; border-radius: 50px;
+            font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .wf-btn:hover { background: #1e8449; }
+
+        .site-footer {
+            background: var(--brand-dark); color: rgba(255,255,255,0.8);
+            padding: 32px 20px; border-top: 4px solid var(--brand-gold); text-align: center; font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .wish-layout { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .site-header { height: 64px; }
+            .main-wrapper { margin-top: 64px; }
+            .brand-logo-text { display: none; }
+            .header-btn span { display: none; }
+            .header-btn { padding: 8px 12px; }
+            .header-btn.logged-in { padding: 3px; }
+            .wish-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Open Menu">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                    <a href="index.html" class="brand-logo">
+                        <img src="logo.png" alt="Bachhrawan Swad"
+                             style="height: clamp(38px, 6vw, 50px); width: auto; max-width: 140px; object-fit: contain; flex-shrink: 0;">
+                        <div class="brand-logo-text">
+                            बछरावाँ स्वाद
+                            <span>PURE &amp; FRESH</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="header-right">
+                    <a href="auth.html" id="header-auth-btn" class="header-btn btn-outline">
+                        <i class="fa-regular fa-user" id="header-auth-icon"></i>
+                        <img id="header-auth-avatar" class="header-avatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile" style="display:none;">
+                        <span id="header-auth-text">Sign In</span>
+                    </a>
+                    <a href="cart.html" class="cart-trigger">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="header-cart-count" class="cart-badge">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar-panel" id="sidebarPanel">
+        <div class="sidebar-head">
+            <div style="font-family:'Cinzel', 'Rozha One', serif; font-weight:900; color:var(--brand-orange); font-size:18px;">
+                BACHHRAWAN SWAD
+            </div>
+            <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Close Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="shop.html"><i class="fa-solid fa-store"></i> Shop / All Products</a></li>
+            <li><a href="daily-menu.html"><i class="fa-solid fa-utensils"></i> Daily Special Menu</a></li>
+            <li><a href="weather.html"><i class="fa-solid fa-cloud-sun"></i> बछरावाँ का मौसम</a></li>
+            <li><a href="quiz.html"><i class="fa-solid fa-mug-hot"></i> चाय टाइम क्विज़</a></li>
+            <li><a href="wishes.html" class="active-nav"><i class="fa-solid fa-cake-candles"></i> बछरावाँ विश बोर्ड</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-wallet"></i> Swad Wallet</a></li>
+            <li><a href="auth.html" id="sidebar-auth-link"><i class="fa-solid fa-arrow-right-to-bracket"></i> <span>Login / Register</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>लालगंज रोड, बछरावाँ, रायबरेली</p>
+            <p style="font-weight:700; color:var(--brand-dark); margin-top:4px;">जहाँ हर कौर में अपनापन है</p>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        <section class="wish-hero">
+            <div class="container">
+                <span class="w-badge">🎉 जन्मदिन • सालगिरह • ख़ुशी के पल</span>
+                <h1 class="w-title">बछरावाँ विश बोर्ड</h1>
+                <p class="w-sub">अपने दोस्तों और परिवार को ख़ास दिन की बधाई भेजें — हमारी टीम की स्वीकृति के बाद आपका संदेश यहाँ दिखेगा ❤️</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="wish-layout">
+                <div class="wish-grid" id="wish-grid">
+                    <div class="wish-empty">बधाई संदेश लोड हो रहे हैं...</div>
+                </div>
+
+                <form class="wish-form-card" id="wish-form" novalidate>
+                    <h2 class="w-title" style="font-size:21px;">अपना बधाई संदेश भेजें</h2>
+                    <p style="font-size:12.5px; color:var(--text-muted);">नीचे जानकारी भरें और WhatsApp पर भेजें।</p>
+                    <div class="wf-field">
+                        <label for="wf-from">आपका नाम *</label>
+                        <input type="text" id="wf-from" placeholder="जैसे: रोहित" required>
+                    </div>
+                    <div class="wf-field">
+                        <label for="wf-to">किसके लिए बधाई है *</label>
+                        <input type="text" id="wf-to" placeholder="जैसे: अमन भाई" required>
+                    </div>
+                    <div class="wf-field">
+                        <label for="wf-occ">अवसर *</label>
+                        <select id="wf-occ">
+                            <option value="जन्मदिन की बधाई 🎂">जन्मदिन की बधाई 🎂</option>
+                            <option value="सालगिरह मुबारक 💐">सालगिरह मुबारक 💐</option>
+                            <option value="सफलता की बधाई 🏆">सफलता की बधाई 🏆</option>
+                            <option value="त्यौहार की शुभकामनाएँ ✨">त्यौहार की शुभकामनाएँ ✨</option>
+                        </select>
+                    </div>
+                    <div class="wf-field">
+                        <label for="wf-msg">आपका संदेश *</label>
+                        <textarea id="wf-msg" rows="3" placeholder="2 लाइन का प्यारा सा बधाई संदेश लिखें..." required></textarea>
+                    </div>
+                    <p id="wf-err" style="font-size:12px; color:var(--brand-maroon); font-weight:600; min-height:16px;"></p>
+                    <button type="submit" class="wf-btn">
+                        <i class="fa-brands fa-whatsapp"></i> विश बोर्ड पर भेजें
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p style="font-weight:700; color:#fff; margin-bottom:4px;">Bachhrawan Swad (जायका-ए-बछरावाँ)</p>
+        <p>लालगंज रोड, बछरावाँ, रायबरेली, उत्तर प्रदेश • स्वाद ऐसा जो दिल में बस जाए...</p>
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebarPanel').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+    </script>
+
+    <script type="module">
+        import { auth, db } from "./firebase-config.js";
+        import { BUSINESS, WISH_BOARD_SHEET_URL } from "./app-config.js";
+        import { esc, whatsappLink } from "./utils.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const wishGrid = document.getElementById("wish-grid");
+
+        function parseCSV(text) {
+            const clean = String(text || "").replace(/^\uFEFF/, "");
+            const rows = [];
+            let row = [], field = "", inQuotes = false;
+            for (let i = 0; i < clean.length; i++) {
+                const ch = clean[i];
+                if (inQuotes) {
+                    if (ch === '"') {
+                        if (clean[i + 1] === '"') { field += '"'; i++; }
+                        else { inQuotes = false; }
+                    } else { field += ch; }
+                } else {
+                    if (ch === '"') { inQuotes = true; }
+                    else if (ch === ",") { row.push(field.trim()); field = ""; }
+                    else if (ch === "\r" || ch === "\n") {
+                        if (ch === "\r" && clean[i + 1] === "\n") i++;
+                        row.push(field.trim());
+                        if (row.some((c) => c !== "")) rows.push(row);
+                        row = []; field = "";
+                    } else { field += ch; }
+                }
+            }
+            if (field !== "" || row.length > 0) {
+                row.push(field.trim());
+                if (row.some((c) => c !== "")) rows.push(row);
+            }
+            return rows;
+        }
+
+        function showEmpty() {
+            wishGrid.innerHTML = `<div class="wish-empty">अभी कोई नया बधाई संदेश नहीं है — अपनों को पहली बधाई भेजने के लिए फ़ॉर्म भरें 🎉</div>`;
+        }
+
+        async function loadWishes() {
+            const url = String(WISH_BOARD_SHEET_URL || "").trim();
+            if (!url) { showEmpty(); return; }
+            try {
+                const sep = url.includes("?") ? "&" : "?";
+                const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const rows = parseCSV(await res.text());
+                if (rows.length < 2) { showEmpty(); return; }
+
+                const headers = rows[0].map((h) => h.toLowerCase().trim());
+                const iName = headers.indexOf("name");
+                const iOcc = headers.indexOf("occasion");
+                const iTo = headers.indexOf("to");
+                const iMsg = headers.indexOf("message");
+                const iDate = headers.indexOf("date");
+                const iShow = headers.indexOf("show");
+
+                const cards = [];
+                for (let i = 1; i < rows.length; i++) {
+                    const r = rows[i];
+                    const showVal = iShow !== -1 ? (r[iShow] || "").trim().toLowerCase() : "true";
+                    if (showVal !== "true" && showVal !== "yes" && showVal !== "1") continue;
+                    const msg = iMsg !== -1 ? (r[iMsg] || "").trim() : "";
+                    if (!msg) continue;
+                    const from = iName !== -1 ? (r[iName] || "").trim() : "बछरावाँ वासी";
+                    const occ = iOcc !== -1 ? (r[iOcc] || "").trim() : "शुभकामनाएँ";
+                    const to = iTo !== -1 ? (r[iTo] || "").trim() : "";
+                    const dt = iDate !== -1 ? (r[iDate] || "").trim() : "";
+
+                    cards.push(`
+                        <article class="wish-card">
+                            <span class="wish-occ">${esc(occ)}</span>
+                            <h3 class="wish-to">${to ? esc(to) + " के लिए" : "बधाई संदेश"}</h3>
+                            <p class="wish-msg">“${esc(msg)}”</p>
+                            <div class="wish-meta">
+                                <span>— ${esc(from)}</span>
+                                <span>${esc(dt)}</span>
+                            </div>
+                        </article>
+                    `);
+                }
+                if (!cards.length) showEmpty();
+                else wishGrid.innerHTML = cards.join("");
+            } catch (err) {
+                console.warn("Wish board load error:", err);
+                showEmpty();
+            }
+        }
+
+        document.getElementById("wish-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const from = document.getElementById("wf-from").value.trim();
+            const to = document.getElementById("wf-to").value.trim();
+            const occ = document.getElementById("wf-occ").value;
+            const msg = document.getElementById("wf-msg").value.trim();
+            const errEl = document.getElementById("wf-err");
+
+            if (!from || !to || !msg) {
+                errEl.textContent = "कृपया नाम, किसके लिए है और संदेश भरें।";
+                return;
+            }
+            errEl.textContent = "";
+            const text = `नमस्ते Bachhrawan Swad! 🎉\n*बछरावाँ विश बोर्ड के लिए बधाई संदेश:*\n• भेजने वाले: ${from}\n• किसके लिए: ${to}\n• अवसर: ${occ}\n• संदेश: ${msg}`;
+            window.open(whatsappLink(BUSINESS.whatsapp, text), "_blank", "noopener,noreferrer");
+        });
+
+        // Cart badge & Header Auth Avatar
+        try {
+            const cart = JSON.parse(localStorage.getItem("myCart")) || [];
+            const count = cart.reduce((acc, it) => acc + (Number(it.qty) || 1), 0);
+            const badge = document.getElementById("header-cart-count");
+            if (badge) badge.textContent = count;
+        } catch (e) {}
+
+        const DEFAULT_AVATAR = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+        const authBtn = document.getElementById("header-auth-btn");
+        const authIcon = document.getElementById("header-auth-icon");
+        const authAvatar = document.getElementById("header-auth-avatar");
+        const authText = document.getElementById("header-auth-text");
+        const sidebarAuthLink = document.getElementById("sidebar-auth-link");
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                let photoURL = user.photoURL || "";
+                let displayName = user.displayName || "";
+                try {
+                    const snap = await getDoc(doc(db, "users", user.uid));
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data.photoURL) photoURL = data.photoURL;
+                        if (data.name) displayName = data.name;
+                    }
+                } catch (e) {}
+                authBtn.href = "dashboard.html";
+                authBtn.classList.add("logged-in");
+                authIcon.style.display = "none";
+                authAvatar.src = photoURL || DEFAULT_AVATAR;
+                authAvatar.style.display = "block";
+                authText.textContent = displayName ? displayName.split(" ")[0] : "Dashboard";
+                if (sidebarAuthLink) {
+                    sidebarAuthLink.href = "dashboard.html";
+                    const span = sidebarAuthLink.querySelector("span");
+                    if (span) span.textContent = "My Dashboard";
+                }
+            }
+        });
+
+        loadWishes();
+    </script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>चाय टाइम क्विज़ | Bachhrawan Swad</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --brand-orange: #d35400;
+            --brand-green: #27ae60;
+            --brand-gold: #c59b27;
+            --brand-dark: #231812;
+            --brand-maroon: #6e1a24;
+            --bg-cream: #fbf7ee;
+            --white: #ffffff;
+            --border-soft: #ebdccb;
+            --text-muted: #6e5e54;
+            --shadow-sm: 0 4px 15px rgba(43, 33, 24, 0.05);
+            --shadow-md: 0 10px 30px rgba(43, 33, 24, 0.08);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--brand-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        h1, h2, h3, h4, .brand-logo-text, .q-title, .q-question {
+            font-family: 'Cinzel', 'Rozha One', serif;
+        }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: inherit; cursor: pointer; border: none; }
+        .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER */
+        .site-header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 74px;
+            background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-soft); z-index: 1000; display: flex; align-items: center;
+        }
+        .header-content { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .hamburger-btn {
+            background: none; font-size: 22px; color: var(--brand-dark);
+            display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px;
+        }
+        .brand-logo { display: flex; align-items: center; gap: 12px; }
+        .brand-logo-text { font-size: 19px; font-weight: 900; color: var(--brand-dark); letter-spacing: 1px; line-height: 1.1; }
+        .brand-logo-text span {
+            display: block; font-size: 11px; font-family: 'Poppins', sans-serif;
+            font-weight: 600; color: var(--brand-orange); letter-spacing: 2px;
+        }
+        .header-right { display: flex; align-items: center; gap: 12px; }
+        .header-btn {
+            padding: 8px 18px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+            border-radius: 50px; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-outline { background: transparent; color: var(--brand-dark); border: 1.5px solid #dfd3c3; }
+        .header-btn.logged-in { padding: 4px 14px 4px 5px; border-color: var(--brand-green); background: #f5fbf5; }
+        .header-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--brand-green); display: block; }
+        .cart-trigger {
+            background: var(--brand-dark); color: #fff; padding: 8px 16px; border-radius: 50px;
+            display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;
+        }
+        .cart-badge { background: var(--brand-orange); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 20px; }
+
+        /* SIDEBAR */
+        .sidebar-overlay {
+            position: fixed; inset: 0; background: rgba(18, 12, 8, 0.6); backdrop-filter: blur(4px);
+            z-index: 99998; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+        }
+        .sidebar-overlay.active { opacity: 1; visibility: visible; }
+        .sidebar-panel {
+            position: fixed; top: 0; left: -320px; width: 300px; height: 100%;
+            background: var(--white); z-index: 99999; box-shadow: 10px 0 35px rgba(0,0,0,0.15);
+            transition: left 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex; flex-direction: column; overflow-y: auto;
+        }
+        .sidebar-panel.active { left: 0; }
+        .sidebar-head { padding: 22px 20px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; }
+        .sidebar-close { background: none; font-size: 24px; color: var(--brand-dark); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .sidebar-menu { list-style: none; padding: 15px 0; flex: 1; }
+        .sidebar-menu li a { display: flex; align-items: center; gap: 14px; padding: 14px 24px; font-size: 14px; font-weight: 500; color: var(--brand-dark); }
+        .sidebar-menu li a i { width: 20px; text-align: center; color: var(--brand-orange); font-size: 16px; }
+        .sidebar-menu li a:hover, .sidebar-menu li a.active-nav { background: var(--bg-cream); color: var(--brand-orange); font-weight: 600; }
+        .sidebar-footer { padding: 20px; border-top: 1px solid var(--border-soft); font-size: 12px; color: var(--text-muted); text-align: center; }
+
+        /* QUIZ LAYOUT */
+        .main-wrapper { margin-top: 74px; padding: 34px 0 70px; }
+        .quiz-shell { max-width: 720px; margin: 0 auto; }
+        .quiz-card {
+            background: var(--white); border: 1.5px solid var(--border-soft);
+            border-radius: 24px; padding: 30px 26px; box-shadow: var(--shadow-md);
+        }
+        .q-badge {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: #fff4e6; color: var(--brand-orange); border: 1px solid #f5cba7;
+            padding: 5px 14px; border-radius: 50px; font-size: 12px; font-weight: 700; margin-bottom: 12px;
+        }
+        .q-title { font-size: clamp(24px, 5vw, 32px); font-weight: 900; color: var(--brand-dark); margin-bottom: 6px; }
+        .q-sub { font-size: 13.5px; color: var(--text-muted); margin-bottom: 22px; }
+
+        .q-progress-row {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;
+        }
+        .q-progress-bar {
+            width: 100%; height: 8px; background: var(--bg-cream); border-radius: 50px; overflow: hidden; margin-bottom: 22px;
+        }
+        .q-progress-fill { height: 100%; background: linear-gradient(90deg, var(--brand-orange), var(--brand-gold)); width: 0%; transition: width 0.3s; }
+
+        .q-question { font-size: 20px; font-weight: 700; color: var(--brand-dark); margin-bottom: 18px; line-height: 1.45; }
+        .q-options { display: flex; flex-direction: column; gap: 11px; }
+        .q-opt {
+            width: 100%; text-align: left; padding: 14px 18px; border-radius: 14px;
+            background: var(--bg-cream); border: 1.5px solid var(--border-soft);
+            font-size: 14.5px; font-weight: 600; color: var(--brand-dark); transition: 0.2s;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .q-opt:hover:not(:disabled) { border-color: var(--brand-orange); background: #fff; }
+        .q-opt.correct { background: #eafaf1; border-color: var(--brand-green); color: #1e8449; }
+        .q-opt.wrong { background: #f6eff0; border-color: var(--brand-maroon); color: var(--brand-maroon); }
+
+        .q-fact {
+            margin-top: 16px; padding: 12px 15px; border-radius: 12px;
+            background: #fffaf2; border-left: 4px solid var(--brand-gold);
+            font-size: 13px; color: var(--brand-dark); display: none;
+        }
+        .q-next-btn {
+            margin-top: 18px; width: 100%; padding: 13px 20px; border-radius: 50px;
+            background: var(--brand-dark); color: var(--white); font-size: 14px; font-weight: 700;
+            display: none; align-items: center; justify-content: center; gap: 8px;
+        }
+        .q-next-btn:hover { background: var(--brand-orange); }
+
+        .q-result { text-align: center; display: none; }
+        .q-score-circle {
+            width: 110px; height: 110px; border-radius: 50%; margin: 10px auto 16px;
+            background: linear-gradient(135deg, var(--brand-orange), var(--brand-gold));
+            color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: 30px; font-weight: 900; box-shadow: 0 12px 26px rgba(211, 84, 0, 0.25);
+        }
+        .q-res-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+        .q-btn-wa {
+            background: #eafaf1; color: #1e8449; border: 1.5px solid #bce8ce;
+            padding: 12px 22px; border-radius: 50px; font-size: 13.5px; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .q-btn-wa:hover { background: var(--brand-green); color: #fff; border-color: var(--brand-green); }
+        .q-btn-retry {
+            background: var(--brand-dark); color: #fff; padding: 12px 22px; border-radius: 50px;
+            font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
+        }
+        .q-btn-retry:hover { background: var(--brand-orange); }
+
+        .site-footer {
+            background: var(--brand-dark); color: rgba(255,255,255,0.8);
+            padding: 32px 20px; border-top: 4px solid var(--brand-gold); text-align: center; font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .site-header { height: 64px; }
+            .main-wrapper { margin-top: 64px; padding: 20px 0 50px; }
+            .brand-logo-text { display: none; }
+            .header-btn span { display: none; }
+            .header-btn { padding: 8px 12px; }
+            .header-btn.logged-in { padding: 3px; }
+            .quiz-card { padding: 22px 16px; }
+            .q-question { font-size: 17.5px; }
+            .q-btn-wa, .q-btn-retry { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <button class="hamburger-btn" onclick="toggleSidebar()" aria-label="Open Menu">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                    <a href="index.html" class="brand-logo">
+                        <img src="logo.png" alt="Bachhrawan Swad"
+                             style="height: clamp(38px, 6vw, 50px); width: auto; max-width: 140px; object-fit: contain; flex-shrink: 0;">
+                        <div class="brand-logo-text">
+                            बछरावाँ स्वाद
+                            <span>PURE &amp; FRESH</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="header-right">
+                    <a href="auth.html" id="header-auth-btn" class="header-btn btn-outline">
+                        <i class="fa-regular fa-user" id="header-auth-icon"></i>
+                        <img id="header-auth-avatar" class="header-avatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile" style="display:none;">
+                        <span id="header-auth-text">Sign In</span>
+                    </a>
+                    <a href="cart.html" class="cart-trigger">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span id="header-cart-count" class="cart-badge">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar-panel" id="sidebarPanel">
+        <div class="sidebar-head">
+            <div style="font-family:'Cinzel', 'Rozha One', serif; font-weight:900; color:var(--brand-orange); font-size:18px;">
+                BACHHRAWAN SWAD
+            </div>
+            <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Close Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="shop.html"><i class="fa-solid fa-store"></i> Shop / All Products</a></li>
+            <li><a href="daily-menu.html"><i class="fa-solid fa-utensils"></i> Daily Special Menu</a></li>
+            <li><a href="weather.html"><i class="fa-solid fa-cloud-sun"></i> बछरावाँ का मौसम</a></li>
+            <li><a href="quiz.html" class="active-nav"><i class="fa-solid fa-mug-hot"></i> चाय टाइम क्विज़</a></li>
+            <li><a href="wishes.html"><i class="fa-solid fa-cake-candles"></i> बछरावाँ विश बोर्ड</a></li>
+            <li><a href="dashboard.html"><i class="fa-solid fa-wallet"></i> Swad Wallet</a></li>
+            <li><a href="auth.html" id="sidebar-auth-link"><i class="fa-solid fa-arrow-right-to-bracket"></i> <span>Login / Register</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>लालगंज रोड, बछरावाँ, रायबरेली</p>
+            <p style="font-weight:700; color:var(--brand-dark); margin-top:4px;">जहाँ हर कौर में अपनापन है</p>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        <div class="container">
+            <div class="quiz-shell">
+                <div class="quiz-card">
+                    <span class="q-badge">☕ चाय टाइम क्विज़</span>
+                    <h1 class="q-title">चाय के साथ 3 मज़ेदार सवाल</h1>
+                    <p class="q-sub" id="q-mode-label">बछरावाँ, रायबरेली और देसी स्वाद से जुड़ा आज का विशेष क्विज़</p>
+
+                    <div id="q-play-area">
+                        <div class="q-progress-row">
+                            <span id="q-step-text">सवाल 1 / 3</span>
+                            <span id="q-score-live">स्कोर: 0</span>
+                        </div>
+                        <div class="q-progress-bar">
+                            <div class="q-progress-fill" id="q-progress-fill"></div>
+                        </div>
+
+                        <h2 class="q-question" id="q-question">---</h2>
+                        <div class="q-options" id="q-options"></div>
+                        <div class="q-fact" id="q-fact"></div>
+                        <button type="button" class="q-next-btn" id="q-next-btn">
+                            अगला सवाल <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="q-result" id="q-result">
+                        <div class="q-score-circle">
+                            <span id="q-final-score">0/3</span>
+                            <small style="font-size:11px; font-weight:600;">स्कोर</small>
+                        </div>
+                        <h2 class="q-question" id="q-res-title" style="margin-bottom:8px;">शाबाश!</h2>
+                        <p id="q-res-sub" style="font-size:14px; color:var(--text-muted);"></p>
+                        <div class="q-res-actions">
+                            <a href="#" class="q-btn-wa" id="q-share-wa" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-whatsapp"></i> WhatsApp पर स्कोर शेयर करें
+                            </a>
+                            <button type="button" class="q-btn-retry" id="q-new-round-btn">
+                                <i class="fa-solid fa-shuffle"></i> नया क्विज़ खेलें
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p style="font-weight:700; color:#fff; margin-bottom:4px;">Bachhrawan Swad (जायका-ए-बछरावाँ)</p>
+        <p>लालगंज रोड, बछरावाँ, रायबरेली, उत्तर प्रदेश • स्वाद ऐसा जो दिल में बस जाए...</p>
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebarPanel').classList.toggle('active');
+            document.getElementById('sidebarOverlay').classList.toggle('active');
+        }
+    </script>
+
+    <script type="module">
+        import { auth, db } from "./firebase-config.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const QUESTIONS = [
+            { q: "बछरावाँ किस जिले का एक प्रमुख कस्बा है?", opts: ["रायबरेली", "कानपुर", "प्रयागराज", "आगरा"], ans: 0, fact: "बछरावाँ, उत्तर प्रदेश के रायबरेली जिले में स्थित है और लखनऊ-रायबरेली मार्ग पर प्रमुख केंद्र है।" },
+            { q: "Bachhrawan Swad का ख़ास सुबह वाला 'गेंद पकौड़ा' किस समय मिलता है?", opts: ["सुबह 8 से दोपहर 1 बजे तक", "शाम 6 से रात 10 बजे तक", "सिर्फ़ रात 9 बजे", "दोपहर 3 से 5 बजे तक"], ans: 0, fact: "ताज़ा गेंद पकौड़ा सुबह 8:00 से दोपहर 1:00 बजे तक मिलता है!" },
+            { q: "मिट्टी के किस बर्तन में चाय पीने से सोंधी खुशबू आती है?", opts: ["कुल्हड़", "प्लास्टिक कप", "स्टील गिलास", "काँच का जार"], ans: 0, fact: "कुल्हड़ की मिट्टी गर्म चाय के साथ मिलकर अनोखी सोंधी खुशबू देती है।" },
+            { q: "समोसे का बाहरी खोल क्रिस्पी बनाने के लिए आटे में क्या मिलाया जाता है?", opts: ["मोयन (घी/तेल) और अजवाइन", "चीनी", "नींबू का रस", "दही"], ans: 0, fact: "सही मोयन और अजवाइन से समोसा बाहर से खस्ता और खुशबूदार बनता है।" },
+            { q: "अवध और रायबरेली क्षेत्र में कौन सी प्रसिद्ध नदी बहती है?", opts: ["सई नदी", "कावेरी", "नर्मदा", "ताप्ती"], ans: 0, fact: "रायबरेली शहर सई नदी के किनारे बसा हुआ है।" },
+            { q: "चाय में अदरक के साथ कौन सा मसाला सर्दियों में सबसे ज़्यादा पसंद किया जाता है?", opts: ["हरी इलायची", "हल्दी", "सरसों", "हींग"], ans: 0, fact: "अदरक और हरी इलायची वाली कुल्हड़ चाय सर्दियों में मन खुश कर देती है।" },
+            { q: "जलेबी को चाशनी में डालने से पहले क्या बनाया जाता है?", opts: ["ख़मीर उठा हुआ मैदा घोल तलकर", "उबले आलू", "पनीर टिक्का", "चावल का आटा"], ans: 0, fact: "ख़मीर उठे घोल को गरम तेल/घी में तलकर केसर चाशनी में डुबोया जाता है।" },
+            { q: "नमक पारा को हिंदी/अवधी में प्यार से क्या कहते हैं?", opts: ["खस्ता सलोनी / नमक पारा", "रसगुल्ला", "लस्सी", "दलिया"], ans: 0, fact: "चाय के साथ कुरकुरे नमक पारे या सलोनी हर घर की पसंद हैं।" },
+            { q: "देसी घी के बूंदी लड्डू में किस मेवे का इस्तेमाल ख़ास स्वाद बढ़ाता है?", opts: ["काजू व इलायची", "इमली", "कच्चा आम", "पुदीना"], ans: 0, fact: "शुद्ध देसी घी की बूंदी में काजू और इलायची की महक लाजवाब होती है।" },
+            { q: "Bachhrawan Swad की दुकान बछरावाँ में किस रोड पर है?", opts: ["लालगंज रोड", "आगरा एक्सप्रेसवे", "मरीन ड्राइव", "जीटी रोड"], ans: 0, fact: "हमारा पता है: लालगंज रोड, बछरावाँ, रायबरेली!" },
+            { q: "ताज़ा दही खाने के लिए दिन का सबसे बढ़िया समय कौन सा माना जाता है?", opts: ["सुबह या दोपहर का समय", "आधी रात", "देर रात 12 बजे", "सिर्फ़ तड़के 3 बजे"], ans: 0, fact: "सुबह और दोपहर में ताज़ा दही सेहत और स्वाद दोनों के लिए बेहतरीन रहता है।" },
+            { q: "Bachhrawan Swad में फ़ास्ट फ़ूड किस समय से शुरू होता है?", opts: ["दोपहर 2:00 बजे से", "सुबह 5:00 बजे से", "रात 11:00 बजे से", "सिर्फ़ रविवार को"], ans: 0, fact: "दोपहर 2:00 बजे से चाउमीन, मोमोस और स्प्रिंग रोल मिलने लगते हैं।" }
+        ];
+
+        function getISTSeed() {
+            const ist = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+            let h = 0;
+            for (let i = 0; i < ist.length; i++) h = (h * 31 + ist.charCodeAt(i)) % 1000003;
+            return h;
+        }
+
+        function pickThree(seedOffset = 0) {
+            const arr = [...QUESTIONS];
+            const start = (getISTSeed() + seedOffset * 3) % arr.length;
+            const out = [];
+            for (let i = 0; i < 3; i++) out.push(arr[(start + i) % arr.length]);
+            return out;
+        }
+
+        let roundOffset = 0;
+        let currentSet = pickThree(0);
+        let qIndex = 0;
+        let score = 0;
+
+        const playArea = document.getElementById("q-play-area");
+        const resultArea = document.getElementById("q-result");
+        const stepText = document.getElementById("q-step-text");
+        const scoreLive = document.getElementById("q-score-live");
+        const progressFill = document.getElementById("q-progress-fill");
+        const qText = document.getElementById("q-question");
+        const optsEl = document.getElementById("q-options");
+        const factEl = document.getElementById("q-fact");
+        const nextBtn = document.getElementById("q-next-btn");
+
+        function renderQuestion() {
+            const item = currentSet[qIndex];
+            stepText.textContent = `सवाल ${qIndex + 1} / 3`;
+            scoreLive.textContent = `स्कोर: ${score}`;
+            progressFill.style.width = `${((qIndex + 1) / 3) * 100}%`;
+            qText.textContent = item.q;
+            factEl.style.display = "none";
+            nextBtn.style.display = "none";
+            optsEl.innerHTML = "";
+
+            item.opts.forEach((optText, i) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "q-opt";
+                btn.textContent = optText;
+                btn.addEventListener("click", () => handleAnswer(i, btn));
+                optsEl.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedIdx, clickedBtn) {
+            const item = currentSet[qIndex];
+            const buttons = optsEl.querySelectorAll(".q-opt");
+            buttons.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.ans) b.classList.add("correct");
+            });
+
+            if (selectedIdx === item.ans) {
+                score++;
+                scoreLive.textContent = `स्कोर: ${score}`;
+            } else {
+                clickedBtn.classList.add("wrong");
+            }
+
+            factEl.textContent = "💡 " + item.fact;
+            factEl.style.display = "block";
+            nextBtn.innerHTML = qIndex < 2
+                ? `अगला सवाल <i class="fa-solid fa-arrow-right"></i>`
+                : `नतीजा देखें <i class="fa-solid fa-trophy"></i>`;
+            nextBtn.style.display = "inline-flex";
+        }
+
+        nextBtn.addEventListener("click", () => {
+            if (qIndex < 2) {
+                qIndex++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        function showResult() {
+            playArea.style.display = "none";
+            resultArea.style.display = "block";
+            document.getElementById("q-final-score").textContent = `${score}/3`;
+            document.getElementById("q-res-title").textContent = score === 3 ? "कमाल कर दिया! 🎉" : (score === 2 ? "बहुत बढ़िया! ☕" : "अच्छा प्रयास! 😊");
+            document.getElementById("q-res-sub").textContent = `आपने आज के चाय टाइम क्विज़ में 3 में से ${score} सही जवाब दिए।`;
+            const shareMsg = `मैंने Bachhrawan Swad के चाय टाइम क्विज़ में ${score}/3 स्कोर किया! ☕🎉\nआप भी खेलिए: ${location.href}`;
+            document.getElementById("q-share-wa").href = "https://wa.me/?text=" + encodeURIComponent(shareMsg);
+        }
+
+        document.getElementById("q-new-round-btn").addEventListener("click", () => {
+            roundOffset++;
+            currentSet = pickThree(roundOffset);
+            qIndex = 0;
+            score = 0;
+            resultArea.style.display = "none";
+            playArea.style.display = "block";
+            document.getElementById("q-mode-label").textContent = `राउंड #${roundOffset + 1} — मज़ेदार 3 सवाल`;
+            renderQuestion();
+        });
+
+        // Cart badge & Header Auth Avatar
+        try {
+            const cart = JSON.parse(localStorage.getItem("myCart")) || [];
+            const count = cart.reduce((acc, it) => acc + (Number(it.qty) || 1), 0);
+            const badge = document.getElementById("header-cart-count");
+            if (badge) badge.textContent = count;
+        } catch (e) {}
+
+        const DEFAULT_AVATAR = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+        const authBtn = document.getElementById("header-auth-btn");
+        const authIcon = document.getElementById("header-auth-icon");
+        const authAvatar = document.getElementById("header-auth-avatar");
+        const authText = document.getElementById("header-auth-text");
+        const sidebarAuthLink = document.getElementById("sidebar-auth-link");
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                let photoURL = user.photoURL || "";
+                let displayName = user.displayName || "";
+                try {
+                    const snap = await getDoc(doc(db, "users", user.uid));
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (data.photoURL) photoURL = data.photoURL;
+                        if (data.name) displayName = data.name;
+                    }
+                } catch (e) {}
+                authBtn.href = "dashboard.html";
+                authBtn.classList.add("logged-in");
+                authIcon.style.display = "none";
+                authAvatar.src = photoURL || DEFAULT_AVATAR;
+                authAvatar.style.display = "block";
+                authText.textContent = displayName ? displayName.split(" ")[0] : "Dashboard";
+                if (sidebarAuthLink) {
+                    sidebarAuthLink.href = "dashboard.html";
+                    const span = sidebarAuthLink.querySelector("span");
+                    if (span) span.textContent = "My Dashboard";
+                }
+            }
+        });
+
+        renderQuestion();
+    </script>
+</body>
+</html>
