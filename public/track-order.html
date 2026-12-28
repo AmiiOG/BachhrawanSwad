@@ -193,6 +193,12 @@
                 bar.style.width = '100%';
             }
         }
+
+        const initialOrderId = new URLSearchParams(location.search).get('id');
+        if (initialOrderId) {
+            inputField.value = initialOrderId;
+            searchBtn.click();
+        }
     </script>
     <script src="site-footer.js" defer></script>
 </body>

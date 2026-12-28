@@ -109,6 +109,106 @@
             .chai-stamps-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
         }
 
+        /* AMAZON / FLIPKART STYLE ORDER HISTORY */
+        .orders-toolbar {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+        }
+        .orders-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .ord-filter-btn {
+            padding: 7px 14px; border-radius: 50px; font-size: 12px; font-weight: 600;
+            background: #fcf8ed; border: 1px solid #ebdccb; color: #555; cursor: pointer; transition: 0.2s;
+        }
+        .ord-filter-btn.active {
+            background: var(--brand-orange); color: #fff; border-color: var(--brand-orange);
+        }
+        .orders-count { font-size: 12.5px; color: #777; font-weight: 600; }
+
+        .order-card {
+            background: #fff; border: 1.5px solid #ebdccb; border-radius: 18px;
+            overflow: hidden; margin-bottom: 18px; box-shadow: 0 6px 18px rgba(43,33,24,0.05);
+        }
+        .order-card-head {
+            background: #fcf8ed; padding: 14px 18px; border-bottom: 1px solid #ebdccb;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        .order-meta-group { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+        .order-meta-item small { display: block; font-size: 10.5px; color: #888; text-transform: uppercase; font-weight: 700; }
+        .order-meta-item strong { font-size: 13.5px; color: #231812; }
+
+        .ord-status-pill {
+            padding: 5px 12px; border-radius: 50px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+        }
+        .ord-st-processing { background: #fff3e0; color: #d35400; border: 1px solid #f5cba7; }
+        .ord-st-shipped { background: #e8f4fd; color: #1976d2; border: 1px solid #bbdefb; }
+        .ord-st-out { background: #f3e5f5; color: #7b1fa2; border: 1px solid #e1bee7; }
+        .ord-st-delivered { background: #e8f5e9; color: #2e7d32; border: 1px solid #bce8ce; }
+
+        .order-progress {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+            padding: 10px 18px; background: #fffdf9; border-bottom: 1px dashed #ebdccb;
+            font-size: 11px; color: #999; text-align: center;
+        }
+        .ord-step { padding: 4px 6px; border-radius: 8px; font-weight: 600; }
+        .ord-step.done { background: #eafaf1; color: #1e8449; font-weight: 700; }
+
+        .order-items-list { padding: 12px 18px; display: flex; flex-direction: column; gap: 10px; }
+        .order-item-link {
+            display: flex; align-items: center; gap: 14px; padding: 10px 12px;
+            border-radius: 14px; background: #fcf8ed; border: 1px solid #ebdccb;
+            text-decoration: none; color: inherit; transition: 0.2s;
+        }
+        .order-item-link:hover {
+            border-color: var(--brand-orange); background: #fff; transform: translateX(2px);
+        }
+        .order-item-img {
+            width: 58px; height: 58px; border-radius: 12px; object-fit: cover;
+            background: #eee; flex-shrink: 0; border: 1px solid #ebdccb;
+        }
+        .order-item-info { flex: 1; min-width: 0; }
+        .order-item-name { font-size: 14.5px; font-weight: 700; color: #231812; }
+        .order-item-sub { font-size: 12px; color: #6e5e54; margin-top: 2px; }
+        .order-item-view { font-size: 11.5px; font-weight: 700; color: var(--brand-orange); margin-top: 2px; display: inline-block; }
+        .order-item-price { text-align: right; font-weight: 800; font-size: 14.5px; color: #231812; white-space: nowrap; }
+
+        .order-card-foot {
+            padding: 12px 18px; background: #fffaf2; border-top: 1px solid #ebdccb;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        .order-foot-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-ord-track {
+            padding: 7px 14px; border-radius: 50px; font-size: 12px; font-weight: 700;
+            background: #fff; border: 1.5px solid #dfd3c3; color: #231812; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-ord-track:hover { border-color: var(--brand-orange); color: var(--brand-orange); }
+        .btn-ord-rebuy {
+            padding: 7px 15px; border-radius: 50px; font-size: 12px; font-weight: 700;
+            background: var(--brand-green); color: #fff; border: none; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-ord-rebuy:hover { background: #1e8449; }
+
+        .orders-pagination {
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            margin-top: 22px; flex-wrap: wrap;
+        }
+        .ord-page-btn {
+            padding: 9px 16px; border-radius: 50px; background: #fff;
+            border: 1.5px solid #ebdccb; color: #231812; font-size: 12.5px; font-weight: 700;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .ord-page-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .ord-page-btn:hover:not(:disabled) { border-color: var(--brand-orange); color: var(--brand-orange); }
+        .ord-page-info { font-size: 12.5px; font-weight: 700; color: #6e5e54; padding: 0 6px; }
+
+        @media (max-width: 600px) {
+            .order-meta-group { gap: 12px; }
+            .order-progress { font-size: 10px; padding: 8px 10px; }
+            .order-item-link { gap: 10px; padding: 9px; }
+            .order-item-img { width: 48px; height: 48px; }
+        }
+
         /* MOBILE SIDEBAR OVERLAY & CONTROLS (MATCHING HOMEPAGE) */
         .dash-hamburger-btn {
             display: none;
@@ -368,11 +468,21 @@
 
             <!-- ORDERS TAB -->
             <section id="tab-orders" class="tab-panel">
-                <h2 style="font-family: 'Cinzel', 'Rozha One', serif; margin-bottom: 25px;">Recent Orders</h2>
+                <h2 style="font-family: 'Cinzel', 'Rozha One', serif; margin-bottom: 16px;">My Product Orders</h2>
+                <div class="orders-toolbar">
+                    <div class="orders-filters" id="orders-filters">
+                        <button type="button" class="ord-filter-btn active" data-st="All">All</button>
+                        <button type="button" class="ord-filter-btn" data-st="Processing">Processing</button>
+                        <button type="button" class="ord-filter-btn" data-st="Shipped">Shipped</button>
+                        <button type="button" class="ord-filter-btn" data-st="Delivered">Delivered</button>
+                    </div>
+                    <span class="orders-count" id="orders-count-label"></span>
+                </div>
                 <div id="order-list-container">
                     <!-- Dynamic Orders will load here -->
                     <p style="color: #999; text-align: center; padding: 40px;">No orders found.</p>
                 </div>
+                <div class="orders-pagination" id="orders-pagination"></div>
             </section>
 
         </main>
@@ -381,7 +491,7 @@
     <!-- JS MODULES -->
     <script type="module">
         import { auth, db } from "./firebase-config.js";
-        import { esc } from "./utils.js";
+        import { esc, inr } from "./utils.js";
         import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
         import { doc, getDoc, updateDoc, setDoc, collection, query, where, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
@@ -395,7 +505,7 @@
                 loadWallet(user.uid);
                 loadChaiPass(user.uid);
                 loadHistory("daily_tokens", "token-list-container", "userId");
-                loadHistory("orders", "order-list-container", "userId");
+                loadOrderHistory(user.uid);
             } else {
                 location.href = "auth.html";
             }
@@ -495,6 +605,200 @@
                             </div>
                         </div>`;
                 });
+            });
+        }
+
+        // 4B. ADVANCE PRODUCT ORDERS HISTORY (AMAZON / FLIPKART STYLE + PAGINATION)
+        function safeUrl(u, fallback) {
+            const s = String(u || "").trim();
+            if (/^https?:\/\//i.test(s) || (s.startsWith("/") && !s.startsWith("//")) || /^[a-z0-9_-]+\.html(\?.*)?$/i.test(s)) {
+                return s;
+            }
+            return fallback;
+        }
+
+        function formatOrderDateTime(data) {
+            if (data.timestamp && typeof data.timestamp.toDate === "function") {
+                const dt = data.timestamp.toDate();
+                return dt.toLocaleString("hi-IN", {
+                    timeZone: "Asia/Kolkata",
+                    day: "numeric", month: "short", year: "numeric",
+                    hour: "2-digit", minute: "2-digit", hour12: true
+                }) + " IST";
+            }
+            return data.date || "Recent";
+        }
+
+        function statusBadgeClass(status) {
+            const s = String(status || "").toLowerCase();
+            if (s === "delivered") return "ord-st-delivered";
+            if (s === "out for delivery") return "ord-st-out";
+            if (s === "shipped") return "ord-st-shipped";
+            return "ord-st-processing";
+        }
+
+        function statusStepLevel(status) {
+            const s = String(status || "").toLowerCase();
+            if (s === "delivered") return 4;
+            if (s === "out for delivery") return 3;
+            if (s === "shipped") return 2;
+            return 1;
+        }
+
+        const ORDERS_PAGE_SIZE = 4;
+        let allOrders = [];
+        let orderFilter = "All";
+        let orderPage = 1;
+
+        function renderOrdersPage() {
+            const container = document.getElementById("order-list-container");
+            const pagEl = document.getElementById("orders-pagination");
+            const countEl = document.getElementById("orders-count-label");
+
+            const filtered = allOrders.filter(o => orderFilter === "All" || String(o.status || "Processing").toLowerCase() === orderFilter.toLowerCase());
+            const total = filtered.length;
+            const totalPages = Math.max(1, Math.ceil(total / ORDERS_PAGE_SIZE));
+            if (orderPage > totalPages) orderPage = totalPages;
+            if (orderPage < 1) orderPage = 1;
+
+            const startIdx = (orderPage - 1) * ORDERS_PAGE_SIZE;
+            const slice = filtered.slice(startIdx, startIdx + ORDERS_PAGE_SIZE);
+
+            countEl.textContent = total ? `Showing ${startIdx + 1}–${startIdx + slice.length} of ${total} orders` : "0 orders";
+            container.innerHTML = "";
+            pagEl.innerHTML = "";
+
+            if (!slice.length) {
+                container.innerHTML = "<p style='text-align:center;color:#999;padding:30px;'>Koi product order nahi mila.</p>";
+                return;
+            }
+
+            slice.forEach((data) => {
+                const items = Array.isArray(data.items) ? data.items : [];
+                const lvl = statusStepLevel(data.status);
+                const card = document.createElement("article");
+                card.className = "order-card";
+
+                const itemsHtml = items.map((it) => {
+                    const qty = Number(it.qty || 1);
+                    const unitPrice = Number(it.price || 0);
+                    const sub = unitPrice * qty;
+                    const prodLink = safeUrl(it.url, `shop.html?q=${encodeURIComponent(it.name || "")}`);
+                    const imgSrc = safeUrl(it.img, "logo.png");
+                    return `
+                        <a href="${esc(prodLink)}" class="order-item-link">
+                            <img src="${esc(imgSrc)}" alt="${esc(it.name)}" class="order-item-img" loading="lazy">
+                            <div class="order-item-info">
+                                <div class="order-item-name">${esc(it.name)}</div>
+                                <div class="order-item-sub">Qty: ${esc(qty)} × ${esc(inr(unitPrice))}</div>
+                                <span class="order-item-view">Product देखें →</span>
+                            </div>
+                            <div class="order-item-price">${esc(inr(sub))}</div>
+                        </a>
+                    `;
+                }).join("");
+
+                card.innerHTML = `
+                    <div class="order-card-head">
+                        <div class="order-meta-group">
+                            <div class="order-meta-item">
+                                <small>Order ID</small>
+                                <strong>#${esc(data.orderId || data.id)}</strong>
+                            </div>
+                            <div class="order-meta-item">
+                                <small>Date &amp; Time</small>
+                                <strong>${esc(formatOrderDateTime(data))}</strong>
+                            </div>
+                            <div class="order-meta-item">
+                                <small>Total Paid</small>
+                                <strong style="color:var(--brand-orange);">${esc(inr(data.total || 0))}</strong>
+                            </div>
+                        </div>
+                        <span class="ord-status-pill ${statusBadgeClass(data.status)}">${esc(data.status || "Processing")}</span>
+                    </div>
+                    <div class="order-progress">
+                        <div class="ord-step ${lvl >= 1 ? "done" : ""}">✓ Placed</div>
+                        <div class="ord-step ${lvl >= 2 ? "done" : ""}">${lvl >= 2 ? "✓ " : ""}Shipped</div>
+                        <div class="ord-step ${lvl >= 3 ? "done" : ""}">${lvl >= 3 ? "✓ " : ""}Out for Delivery</div>
+                        <div class="ord-step ${lvl >= 4 ? "done" : ""}">${lvl >= 4 ? "✓ " : ""}Delivered</div>
+                    </div>
+                    <div class="order-items-list">${itemsHtml || "<p style='color:#888;font-size:13px;'>Items detail uplabdh nahi hai.</p>"}</div>
+                    <div class="order-card-foot">
+                        <span style="font-size:12px; color:#6e5e54;">${items.length} item${items.length === 1 ? "" : "s"}</span>
+                        <div class="order-foot-actions">
+                            <a href="track-order.html?id=${encodeURIComponent(data.orderId || "")}" class="btn-ord-track">
+                                <i class="fa-solid fa-truck-fast"></i> Track Order
+                            </a>
+                            <button type="button" class="btn-ord-rebuy">
+                                <i class="fa-solid fa-rotate-left"></i> Buy Again
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                card.querySelector(".btn-ord-rebuy").addEventListener("click", () => {
+                    if (!items.length) return;
+                    const cart = JSON.parse(localStorage.getItem("myCart")) || [];
+                    items.forEach((it) => {
+                        const ex = cart.find(c => c.name === it.name);
+                        if (ex) ex.qty = (Number(ex.qty) || 1) + (Number(it.qty) || 1);
+                        else cart.push({
+                            name: it.name,
+                            price: Number(it.price || 0),
+                            img: it.img || "logo.png",
+                            qty: Number(it.qty || 1),
+                            url: it.url || `shop.html?q=${encodeURIComponent(it.name || "")}`
+                        });
+                    });
+                    localStorage.setItem("myCart", JSON.stringify(cart));
+                    location.href = "cart.html";
+                });
+
+                container.appendChild(card);
+            });
+
+            if (totalPages > 1) {
+                const prevBtn = document.createElement("button");
+                prevBtn.type = "button";
+                prevBtn.className = "ord-page-btn";
+                prevBtn.id = "orders-prev-btn";
+                prevBtn.disabled = orderPage <= 1;
+                prevBtn.innerHTML = `<i class="fa-solid fa-chevron-left"></i> Previous`;
+                prevBtn.addEventListener("click", () => { orderPage--; renderOrdersPage(); });
+                pagEl.appendChild(prevBtn);
+
+                const info = document.createElement("span");
+                info.className = "ord-page-info";
+                info.textContent = `Page ${orderPage} of ${totalPages}`;
+                pagEl.appendChild(info);
+
+                const nextBtn = document.createElement("button");
+                nextBtn.type = "button";
+                nextBtn.className = "ord-page-btn";
+                nextBtn.id = "orders-next-btn";
+                nextBtn.disabled = orderPage >= totalPages;
+                nextBtn.innerHTML = `Next <i class="fa-solid fa-chevron-right"></i>`;
+                nextBtn.addEventListener("click", () => { orderPage++; renderOrdersPage(); });
+                pagEl.appendChild(nextBtn);
+            }
+        }
+
+        document.querySelectorAll("#orders-filters .ord-filter-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("#orders-filters .ord-filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                orderFilter = btn.dataset.st;
+                orderPage = 1;
+                renderOrdersPage();
+            });
+        });
+
+        function loadOrderHistory(uid) {
+            const q = query(collection(db, "orders"), where("userId", "==", uid), orderBy("timestamp", "desc"));
+            onSnapshot(q, (snapshot) => {
+                allOrders = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                orderPage = 1;
+                renderOrdersPage();
             });
         }
 

@@ -3250,7 +3250,7 @@
             if (existing) {
                 existing.qty = (existing.qty || 1) + 1;
             } else {
-                cart.push({ name, price: Number(price), img, qty: 1 });
+                cart.push({ name, price: Number(price), img, qty: 1, url: 'shop.html?q=' + encodeURIComponent(name) });
             }
             localStorage.setItem('myCart', JSON.stringify(cart));
             updateCartBadge();

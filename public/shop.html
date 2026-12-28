@@ -550,7 +550,13 @@
             if (existing) {
                 existing.qty = (Number(existing.qty) || 1) + 1;
             } else {
-                cart.push({ name: product.name, price: Number(product.price), img: product.img, qty: 1 });
+                cart.push({
+                    name: product.name,
+                    price: Number(product.price),
+                    img: product.img,
+                    qty: 1,
+                    url: `shop.html?q=${encodeURIComponent(product.name)}`
+                });
             }
             localStorage.setItem("myCart", JSON.stringify(cart));
             updateCartBadge();
@@ -728,6 +734,13 @@
                 }
             }
         });
+
+        const initialQ = new URLSearchParams(location.search).get("q");
+        if (initialQ) {
+            searchQuery = initialQ;
+            const sInput = document.getElementById("shop-search");
+            if (sInput) sInput.value = initialQ;
+        }
 
         updateCartBadge();
         renderShop();
