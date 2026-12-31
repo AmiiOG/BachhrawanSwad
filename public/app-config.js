@@ -2,7 +2,7 @@
 export const BUSINESS = {
   name: "Bachhrawan Swad",
   whatsapp: "919140743445",          // country code ke saath, + ke bina
-  upiId: "ogami1201@okhdfcbank",
+  upiId: "amiog@ptyes",
   upiName: "Bachhrawan Swad",
   walletBonusPercent: 5,             // recharge par bonus %
   rechargeOptions: [10, 20, 50, 100, 200, 500],
