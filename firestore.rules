@@ -142,6 +142,18 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+    match /app_products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /app_announcements/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /app_config/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
 
     // Baaki sab kuch band.
   }
